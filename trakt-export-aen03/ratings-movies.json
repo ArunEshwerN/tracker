@@ -1,0 +1,2792 @@
+[
+  {
+    "rated_at": "2026-03-14T10:18:19.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "The Notebook",
+      "year": 2004,
+      "ids": {
+        "trakt": 6173,
+        "slug": "the-notebook-2004",
+        "imdb": "tt0332280",
+        "tmdb": 11036
+      }
+    }
+  },
+  {
+    "rated_at": "2026-03-08T10:58:46.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Cape Fear",
+      "year": 1991,
+      "ids": {
+        "trakt": 1053,
+        "slug": "cape-fear-1991",
+        "imdb": "tt0101540",
+        "tmdb": 1598
+      }
+    }
+  },
+  {
+    "rated_at": "2026-03-07T11:25:02.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "ids": {
+        "trakt": 216716,
+        "slug": "blade-runner-2049-2017",
+        "imdb": "tt1856101",
+        "tmdb": 335984
+      }
+    }
+  },
+  {
+    "rated_at": "2026-03-02T07:28:19.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Blade Runner",
+      "year": 1982,
+      "ids": {
+        "trakt": 48,
+        "slug": "blade-runner-1982",
+        "imdb": "tt0083658",
+        "tmdb": 78
+      }
+    }
+  },
+  {
+    "rated_at": "2026-03-01T15:48:18.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "La La Land",
+      "year": 2016,
+      "ids": {
+        "trakt": 192932,
+        "slug": "la-la-land-2016",
+        "imdb": "tt3783958",
+        "tmdb": 313369
+      }
+    }
+  },
+  {
+    "rated_at": "2026-02-15T11:23:22.000Z",
+    "rating": 10,
+    "type": "movie",
+    "movie": {
+      "title": "Drive",
+      "year": 2011,
+      "ids": {
+        "trakt": 46736,
+        "slug": "drive-2011",
+        "imdb": "tt0780504",
+        "tmdb": 64690
+      }
+    }
+  },
+  {
+    "rated_at": "2026-02-08T16:46:36.000Z",
+    "rating": 10,
+    "type": "movie",
+    "movie": {
+      "title": "Parasakthi",
+      "year": 2026,
+      "ids": {
+        "trakt": 965476,
+        "slug": "parasakthi-2026",
+        "imdb": "tt35019998",
+        "tmdb": 965483
+      }
+    }
+  },
+  {
+    "rated_at": "2026-02-07T20:18:31.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Ravenous",
+      "year": 1999,
+      "ids": {
+        "trakt": 5424,
+        "slug": "ravenous-1999",
+        "imdb": "tt0129332",
+        "tmdb": 10212
+      }
+    }
+  },
+  {
+    "rated_at": "2026-01-18T19:25:07.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Sardar",
+      "year": 2022,
+      "ids": {
+        "trakt": 686071,
+        "slug": "sardar-2022",
+        "imdb": "tt14526318",
+        "tmdb": 858080
+      }
+    }
+  },
+  {
+    "rated_at": "2026-01-11T08:15:35.000Z",
+    "rating": 10,
+    "type": "movie",
+    "movie": {
+      "title": "Jai Bhim",
+      "year": 2021,
+      "ids": {
+        "trakt": 683437,
+        "slug": "jai-bhim-2021",
+        "imdb": "tt15097216",
+        "tmdb": 855400
+      }
+    }
+  },
+  {
+    "rated_at": "2026-01-10T13:29:22.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Sirai",
+      "year": 2025,
+      "ids": {
+        "trakt": 1219353,
+        "slug": "sirai-2025",
+        "imdb": "tt35684868",
+        "tmdb": 1487142
+      }
+    }
+  },
+  {
+    "rated_at": "2025-12-26T21:00:22.000Z",
+    "rating": 10,
+    "type": "movie",
+    "movie": {
+      "title": "Wake Up Dead Man: A Knives Out Mystery",
+      "year": 2025,
+      "ids": {
+        "trakt": 646497,
+        "slug": "wake-up-dead-man-a-knives-out-mystery-2025",
+        "imdb": "tt14364480",
+        "tmdb": 812583
+      }
+    }
+  },
+  {
+    "rated_at": "2025-11-30T18:38:59.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Godfather",
+      "year": 1972,
+      "ids": {
+        "trakt": 196,
+        "slug": "the-godfather-1972",
+        "imdb": "tt0068646",
+        "tmdb": 238
+      }
+    }
+  },
+  {
+    "rated_at": "2025-11-29T21:10:09.000Z",
+    "rating": 9,
+    "type": "movie",
+    "movie": {
+      "title": "No Country for Old Men",
+      "year": 2007,
+      "ids": {
+        "trakt": 3798,
+        "slug": "no-country-for-old-men-2007",
+        "imdb": "tt0477348",
+        "tmdb": 6977
+      }
+    }
+  },
+  {
+    "rated_at": "2025-11-26T19:47:44.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Se7en",
+      "year": 1995,
+      "ids": {
+        "trakt": 650,
+        "slug": "se7en-1995",
+        "imdb": "tt0114369",
+        "tmdb": 807
+      }
+    }
+  },
+  {
+    "rated_at": "2025-11-22T20:05:32.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Pledge",
+      "year": 2001,
+      "ids": {
+        "trakt": 3403,
+        "slug": "the-pledge-2001",
+        "imdb": "tt0237572",
+        "tmdb": 5955
+      }
+    }
+  },
+  {
+    "rated_at": "2025-11-22T16:11:10.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "The Age of Disclosure",
+      "year": 2025,
+      "ids": {
+        "trakt": 1162824,
+        "slug": "the-age-of-disclosure-2025",
+        "imdb": "tt35520315",
+        "tmdb": 1422166
+      }
+    }
+  },
+  {
+    "rated_at": "2025-10-05T10:35:49.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Road to Perdition",
+      "year": 2002,
+      "ids": {
+        "trakt": 2439,
+        "slug": "road-to-perdition-2002",
+        "imdb": "tt0257044",
+        "tmdb": 4147
+      }
+    }
+  },
+  {
+    "rated_at": "2025-10-04T07:35:53.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Glass Onion: A Knives Out Mystery",
+      "year": 2022,
+      "ids": {
+        "trakt": 495668,
+        "slug": "glass-onion-a-knives-out-mystery-2022",
+        "imdb": "tt11564570",
+        "tmdb": 661374
+      }
+    }
+  },
+  {
+    "rated_at": "2025-10-03T16:10:56.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "No Time to Die",
+      "year": 2021,
+      "ids": {
+        "trakt": 254935,
+        "slug": "no-time-to-die-2021",
+        "imdb": "tt2382320",
+        "tmdb": 370172
+      }
+    }
+  },
+  {
+    "rated_at": "2025-10-03T07:19:44.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Layer Cake",
+      "year": 2004,
+      "ids": {
+        "trakt": 2819,
+        "slug": "layer-cake-2004",
+        "imdb": "tt0375912",
+        "tmdb": 4836
+      }
+    }
+  },
+  {
+    "rated_at": "2025-10-02T14:07:35.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Spectre",
+      "year": 2015,
+      "ids": {
+        "trakt": 128378,
+        "slug": "spectre-2015",
+        "imdb": "tt2379713",
+        "tmdb": 206647
+      }
+    }
+  },
+  {
+    "rated_at": "2025-10-01T13:49:44.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Searchers",
+      "year": 1956,
+      "ids": {
+        "trakt": 2088,
+        "slug": "the-searchers-1956",
+        "imdb": "tt0049730",
+        "tmdb": 3114
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-30T17:49:51.000Z",
+    "rating": 9,
+    "type": "movie",
+    "movie": {
+      "title": "Skyfall",
+      "year": 2012,
+      "ids": {
+        "trakt": 24221,
+        "slug": "skyfall-2012",
+        "imdb": "tt1074638",
+        "tmdb": 37724
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-27T19:05:14.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Passengers",
+      "year": 2008,
+      "ids": {
+        "trakt": 8315,
+        "slug": "passengers-2008",
+        "imdb": "tt0449487",
+        "tmdb": 13944
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-27T16:57:08.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Quantum of Solace",
+      "year": 2008,
+      "ids": {
+        "trakt": 5927,
+        "slug": "quantum-of-solace-2008",
+        "imdb": "tt0830515",
+        "tmdb": 10764
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-21T15:07:48.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Weapons",
+      "year": 2025,
+      "ids": {
+        "trakt": 867094,
+        "slug": "weapons-2025",
+        "imdb": "tt26581740",
+        "tmdb": 1078605
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-21T10:26:03.000Z",
+    "rating": 9,
+    "type": "movie",
+    "movie": {
+      "title": "Casino Royale",
+      "year": 2006,
+      "ids": {
+        "trakt": 23217,
+        "slug": "casino-royale-2006",
+        "imdb": "tt0381061",
+        "tmdb": 36557
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-20T19:08:00.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Midnight in the Garden of Good and Evil",
+      "year": 1997,
+      "ids": {
+        "trakt": 4066,
+        "slug": "midnight-in-the-garden-of-good-and-evil-1997",
+        "imdb": "tt0119668",
+        "tmdb": 8197
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-20T14:34:20.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Die Another Day",
+      "year": 2002,
+      "ids": {
+        "trakt": 23309,
+        "slug": "die-another-day-2002",
+        "imdb": "tt0246460",
+        "tmdb": 36669
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-20T10:29:04.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Act of Valor",
+      "year": 2012,
+      "ids": {
+        "trakt": 55799,
+        "slug": "act-of-valor-2012",
+        "imdb": "tt1591479",
+        "tmdb": 75674
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-13T10:22:37.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The World Is Not Enough",
+      "year": 1999,
+      "ids": {
+        "trakt": 23290,
+        "slug": "the-world-is-not-enough-1999",
+        "imdb": "tt0143145",
+        "tmdb": 36643
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-10T15:29:37.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "One Flew Over the Cuckoo's Nest",
+      "year": 1975,
+      "ids": {
+        "trakt": 402,
+        "slug": "one-flew-over-the-cuckoo-s-nest-1975",
+        "imdb": "tt0073486",
+        "tmdb": 510
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-08T18:21:36.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Tomorrow Never Dies",
+      "year": 1997,
+      "ids": {
+        "trakt": 586,
+        "slug": "tomorrow-never-dies-1997",
+        "imdb": "tt0120347",
+        "tmdb": 714
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-07T18:58:58.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Lone Survivor",
+      "year": 2013,
+      "ids": {
+        "trakt": 120953,
+        "slug": "lone-survivor-2013",
+        "imdb": "tt1091191",
+        "tmdb": 193756
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-07T15:47:16.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "GoldenEye",
+      "year": 1995,
+      "ids": {
+        "trakt": 582,
+        "slug": "goldeneye-1995",
+        "imdb": "tt0113189",
+        "tmdb": 710
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-07T10:13:07.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Zero Dark Thirty",
+      "year": 2012,
+      "ids": {
+        "trakt": 70890,
+        "slug": "zero-dark-thirty-2012",
+        "imdb": "tt1790885",
+        "tmdb": 97630
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-06T19:01:39.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Licence to Kill",
+      "year": 1989,
+      "ids": {
+        "trakt": 581,
+        "slug": "licence-to-kill-1989",
+        "imdb": "tt0097742",
+        "tmdb": 709
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-06T14:47:22.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "The Dry",
+      "year": 2021,
+      "ids": {
+        "trakt": 419410,
+        "slug": "the-dry-2021",
+        "imdb": "tt5144174",
+        "tmdb": 567797
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-06T10:56:36.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Living Daylights",
+      "year": 1987,
+      "ids": {
+        "trakt": 580,
+        "slug": "the-living-daylights-1987",
+        "imdb": "tt0093428",
+        "tmdb": 708
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-02T19:38:48.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "A View to a Kill",
+      "year": 1985,
+      "ids": {
+        "trakt": 579,
+        "slug": "a-view-to-a-kill-1985",
+        "imdb": "tt0090264",
+        "tmdb": 707
+      }
+    }
+  },
+  {
+    "rated_at": "2025-09-01T17:05:22.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "A Simple Plan",
+      "year": 1998,
+      "ids": {
+        "trakt": 5435,
+        "slug": "a-simple-plan-1998",
+        "imdb": "tt0120324",
+        "tmdb": 10223
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-27T18:46:47.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Never Say Never Again",
+      "year": 1983,
+      "ids": {
+        "trakt": 23310,
+        "slug": "never-say-never-again-1983",
+        "imdb": "tt0086006",
+        "tmdb": 36670
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-27T11:04:08.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "There Will Be Blood",
+      "year": 2007,
+      "ids": {
+        "trakt": 3894,
+        "slug": "there-will-be-blood-2007",
+        "imdb": "tt0469494",
+        "tmdb": 7345
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-26T19:19:10.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Octopussy",
+      "year": 1983,
+      "ids": {
+        "trakt": 572,
+        "slug": "octopussy-1983",
+        "imdb": "tt0086034",
+        "tmdb": 700
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-24T18:14:06.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Black",
+      "year": 2024,
+      "ids": {
+        "trakt": 1096433,
+        "slug": "black-2024-10-11",
+        "imdb": "tt33298502",
+        "tmdb": 1340332
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-24T12:28:59.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "For Your Eyes Only",
+      "year": 1981,
+      "ids": {
+        "trakt": 571,
+        "slug": "for-your-eyes-only-1981",
+        "imdb": "tt0082398",
+        "tmdb": 699
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-24T09:45:45.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Leave No Trace",
+      "year": 2018,
+      "ids": {
+        "trakt": 288948,
+        "slug": "leave-no-trace-2018",
+        "imdb": "tt3892172",
+        "tmdb": 443463
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-23T15:43:59.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Moonraker",
+      "year": 1979,
+      "ids": {
+        "trakt": 570,
+        "slug": "moonraker-1979",
+        "imdb": "tt0079574",
+        "tmdb": 698
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-19T19:40:55.000Z",
+    "rating": 9,
+    "type": "movie",
+    "movie": {
+      "title": "The Hateful Eight",
+      "year": 2015,
+      "ids": {
+        "trakt": 171149,
+        "slug": "the-hateful-eight-2015",
+        "imdb": "tt3460252",
+        "tmdb": 273248
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-19T15:49:29.000Z",
+    "rating": 9,
+    "type": "movie",
+    "movie": {
+      "title": "Insomnia",
+      "year": 2002,
+      "ids": {
+        "trakt": 271,
+        "slug": "insomnia-2002",
+        "imdb": "tt0278504",
+        "tmdb": 320
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-18T16:19:44.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Spy Who Loved Me",
+      "year": 1977,
+      "ids": {
+        "trakt": 563,
+        "slug": "the-spy-who-loved-me-1977",
+        "imdb": "tt0076752",
+        "tmdb": 691
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-17T18:36:41.000Z",
+    "rating": 9,
+    "type": "movie",
+    "movie": {
+      "title": "The Vanishing",
+      "year": 2019,
+      "ids": {
+        "trakt": 296203,
+        "slug": "the-vanishing-2019",
+        "imdb": "tt4131496",
+        "tmdb": 449459
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-17T13:57:30.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Man with the Golden Gun",
+      "year": 1974,
+      "ids": {
+        "trakt": 556,
+        "slug": "the-man-with-the-golden-gun-1974",
+        "imdb": "tt0071807",
+        "tmdb": 682
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-16T20:13:07.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Live and Let Die",
+      "year": 1973,
+      "ids": {
+        "trakt": 211,
+        "slug": "live-and-let-die-1973",
+        "imdb": "tt0070328",
+        "tmdb": 253
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-15T14:42:25.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Diamonds Are Forever",
+      "year": 1971,
+      "ids": {
+        "trakt": 555,
+        "slug": "diamonds-are-forever-1971",
+        "imdb": "tt0066995",
+        "tmdb": 681
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-14T18:53:04.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "On Her Majesty's Secret Service",
+      "year": 1969,
+      "ids": {
+        "trakt": 542,
+        "slug": "on-her-majesty-s-secret-service-1969",
+        "imdb": "tt0064757",
+        "tmdb": 668
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-11T16:41:24.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Nosferatu",
+      "year": 2024,
+      "ids": {
+        "trakt": 808857,
+        "slug": "nosferatu-2024",
+        "imdb": "tt5040012",
+        "tmdb": 426063
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-10T16:10:50.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Goldfinger",
+      "year": 1964,
+      "ids": {
+        "trakt": 532,
+        "slug": "goldfinger-1964",
+        "imdb": "tt0058150",
+        "tmdb": 658
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-10T16:10:42.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Thunderball",
+      "year": 1965,
+      "ids": {
+        "trakt": 534,
+        "slug": "thunderball-1965",
+        "imdb": "tt0059800",
+        "tmdb": 660
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-10T16:10:34.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "You Only Live Twice",
+      "year": 1967,
+      "ids": {
+        "trakt": 541,
+        "slug": "you-only-live-twice-1967",
+        "imdb": "tt0062512",
+        "tmdb": 667
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-09T13:43:41.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "From Russia with Love",
+      "year": 1963,
+      "ids": {
+        "trakt": 531,
+        "slug": "from-russia-with-love-1963",
+        "imdb": "tt0057076",
+        "tmdb": 657
+      }
+    }
+  },
+  {
+    "rated_at": "2025-08-09T13:43:34.000Z",
+    "rating": 9,
+    "type": "movie",
+    "movie": {
+      "title": "Dr. No",
+      "year": 1962,
+      "ids": {
+        "trakt": 521,
+        "slug": "dr-no-1962",
+        "imdb": "tt0055928",
+        "tmdb": 646
+      }
+    }
+  },
+  {
+    "rated_at": "2025-07-20T10:29:06.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "The Proposition",
+      "year": 2005,
+      "ids": {
+        "trakt": 10205,
+        "slug": "the-proposition-2005",
+        "imdb": "tt0421238",
+        "tmdb": 16608
+      }
+    }
+  },
+  {
+    "rated_at": "2025-07-13T15:50:48.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Le Samouraï",
+      "year": 1967,
+      "ids": {
+        "trakt": 3119,
+        "slug": "le-samourai-1967",
+        "imdb": "tt0062229",
+        "tmdb": 5511
+      }
+    }
+  },
+  {
+    "rated_at": "2025-07-04T19:40:16.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Hell or High Water",
+      "year": 2016,
+      "ids": {
+        "trakt": 230569,
+        "slug": "hell-or-high-water-2016",
+        "imdb": "tt2582782",
+        "tmdb": 338766
+      }
+    }
+  },
+  {
+    "rated_at": "2025-07-02T20:35:50.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Out of the Furnace",
+      "year": 2013,
+      "ids": {
+        "trakt": 105751,
+        "slug": "out-of-the-furnace-2013",
+        "imdb": "tt1206543",
+        "tmdb": 164457
+      }
+    }
+  },
+  {
+    "rated_at": "2025-07-02T17:35:32.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Witch",
+      "year": 2016,
+      "ids": {
+        "trakt": 196130,
+        "slug": "the-witch-2016",
+        "imdb": "tt4263482",
+        "tmdb": 310131
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-27T08:22:08.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Léon: The Professional",
+      "year": 1994,
+      "ids": {
+        "trakt": 70,
+        "slug": "leon-the-professional-1994",
+        "imdb": "tt0110413",
+        "tmdb": 101
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-24T12:08:59.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Avatar: The Way of Water",
+      "year": 2022,
+      "ids": {
+        "trakt": 56580,
+        "slug": "avatar-the-way-of-water-2022",
+        "imdb": "tt1630029",
+        "tmdb": 76600
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-24T11:41:16.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Avatar",
+      "year": 2009,
+      "ids": {
+        "trakt": 12269,
+        "slug": "avatar-2009",
+        "imdb": "tt0499549",
+        "tmdb": 19995
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-23T16:52:57.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "The Avengers",
+      "year": 2012,
+      "ids": {
+        "trakt": 14701,
+        "slug": "the-avengers-2012",
+        "imdb": "tt0848228",
+        "tmdb": 24428
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-22T19:56:40.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Captain America: The First Avenger",
+      "year": 2011,
+      "ids": {
+        "trakt": 1170,
+        "slug": "captain-america-the-first-avenger-2011",
+        "imdb": "tt0458339",
+        "tmdb": 1771
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-21T10:36:25.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Thor",
+      "year": 2011,
+      "ids": {
+        "trakt": 5408,
+        "slug": "thor-2011",
+        "imdb": "tt0800369",
+        "tmdb": 10195
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-19T19:11:48.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Iron Man 2",
+      "year": 2010,
+      "ids": {
+        "trakt": 5355,
+        "slug": "iron-man-2-2010",
+        "imdb": "tt1228705",
+        "tmdb": 10138
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-19T16:32:24.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Incredible Hulk",
+      "year": 2008,
+      "ids": {
+        "trakt": 1155,
+        "slug": "the-incredible-hulk-2008",
+        "imdb": "tt0800080",
+        "tmdb": 1724
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-18T17:20:04.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Iron Man",
+      "year": 2008,
+      "ids": {
+        "trakt": 1157,
+        "slug": "iron-man-2008",
+        "imdb": "tt0371746",
+        "tmdb": 1726
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-14T19:50:44.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Return of the Jedi",
+      "year": 1983,
+      "ids": {
+        "trakt": 1267,
+        "slug": "return-of-the-jedi-1983",
+        "imdb": "tt0086190",
+        "tmdb": 1892
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-14T14:47:56.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Empire Strikes Back",
+      "year": 1980,
+      "ids": {
+        "trakt": 1266,
+        "slug": "the-empire-strikes-back-1980",
+        "imdb": "tt0080684",
+        "tmdb": 1891
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-14T07:45:01.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Star Wars",
+      "year": 1977,
+      "ids": {
+        "trakt": 7,
+        "slug": "star-wars-1977",
+        "imdb": "tt0076759",
+        "tmdb": 11
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-13T13:18:21.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Joker: Folie à Deux",
+      "year": 2024,
+      "ids": {
+        "trakt": 713866,
+        "slug": "joker-folie-a-deux-2024",
+        "imdb": "tt11315808",
+        "tmdb": 889737
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-01T15:58:05.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "The Wolf of Wall Street",
+      "year": 2013,
+      "ids": {
+        "trakt": 75735,
+        "slug": "the-wolf-of-wall-street-2013",
+        "imdb": "tt0993846",
+        "tmdb": 106646
+      }
+    }
+  },
+  {
+    "rated_at": "2025-06-01T15:57:52.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Joker",
+      "year": 2019,
+      "ids": {
+        "trakt": 322988,
+        "slug": "joker-2019",
+        "imdb": "tt7286456",
+        "tmdb": 475557
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-28T17:51:02.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Inception",
+      "year": 2010,
+      "ids": {
+        "trakt": 16662,
+        "slug": "inception-2010",
+        "imdb": "tt1375666",
+        "tmdb": 27205
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:26:10.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Parking",
+      "year": 2023,
+      "ids": {
+        "trakt": 947156,
+        "slug": "parking-2023",
+        "imdb": "tt28184712",
+        "tmdb": 1174777
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:25:35.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Pale Blue Eye",
+      "year": 2022,
+      "ids": {
+        "trakt": 635822,
+        "slug": "the-pale-blue-eye-2022",
+        "imdb": "tt14138650",
+        "tmdb": 800815
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:25:05.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Butcher's Crossing",
+      "year": 2023,
+      "ids": {
+        "trakt": 674187,
+        "slug": "butcher-s-crossing-2023",
+        "imdb": "tt1462759",
+        "tmdb": 843846
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:24:28.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Bone Tomahawk",
+      "year": 2015,
+      "ids": {
+        "trakt": 195457,
+        "slug": "bone-tomahawk-2015",
+        "imdb": "tt2494362",
+        "tmdb": 294963
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:23:55.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Exorcism of Emily Rose",
+      "year": 2005,
+      "ids": {
+        "trakt": 4249,
+        "slug": "the-exorcism-of-emily-rose-2005",
+        "imdb": "tt0404032",
+        "tmdb": 8643
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:23:14.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "In a Valley of Violence",
+      "year": 2016,
+      "ids": {
+        "trakt": 188193,
+        "slug": "in-a-valley-of-violence-2016",
+        "imdb": "tt3608930",
+        "tmdb": 291356
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:22:18.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Now You See Me",
+      "year": 2013,
+      "ids": {
+        "trakt": 55786,
+        "slug": "now-you-see-me-2013",
+        "imdb": "tt1670345",
+        "tmdb": 75656
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:21:26.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Now You See Me 2",
+      "year": 2016,
+      "ids": {
+        "trakt": 188631,
+        "slug": "now-you-see-me-2-2016",
+        "imdb": "tt3110958",
+        "tmdb": 291805
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:04:43.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Jaws",
+      "year": 1975,
+      "ids": {
+        "trakt": 457,
+        "slug": "jaws-1975",
+        "imdb": "tt0073195",
+        "tmdb": 578
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:04:07.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "American Mary",
+      "year": 2013,
+      "ids": {
+        "trakt": 86698,
+        "slug": "american-mary-2013",
+        "imdb": "tt1959332",
+        "tmdb": 126277
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:03:32.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Matrix",
+      "year": 1999,
+      "ids": {
+        "trakt": 481,
+        "slug": "the-matrix-1999",
+        "imdb": "tt0133093",
+        "tmdb": 603
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:02:52.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Usual Suspects",
+      "year": 1995,
+      "ids": {
+        "trakt": 505,
+        "slug": "the-usual-suspects-1995",
+        "imdb": "tt0114814",
+        "tmdb": 629
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:02:09.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Annihilation",
+      "year": 2018,
+      "ids": {
+        "trakt": 220563,
+        "slug": "annihilation-2018",
+        "imdb": "tt2798920",
+        "tmdb": 300668
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:01:37.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Mulholland Drive",
+      "year": 2001,
+      "ids": {
+        "trakt": 827,
+        "slug": "mulholland-drive-2001",
+        "imdb": "tt0166924",
+        "tmdb": 1018
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:00:58.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Gladiator",
+      "year": 2000,
+      "ids": {
+        "trakt": 67,
+        "slug": "gladiator-2000",
+        "imdb": "tt0172495",
+        "tmdb": 98
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T12:00:12.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Primal Fear",
+      "year": 1996,
+      "ids": {
+        "trakt": 1047,
+        "slug": "primal-fear-1996",
+        "imdb": "tt0117381",
+        "tmdb": 1592
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:59:42.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Knives Out",
+      "year": 2019,
+      "ids": {
+        "trakt": 396788,
+        "slug": "knives-out-2019",
+        "imdb": "tt8946378",
+        "tmdb": 546554
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:59:09.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "A Beautiful Mind",
+      "year": 2001,
+      "ids": {
+        "trakt": 358,
+        "slug": "a-beautiful-mind-2001",
+        "imdb": "tt0268978",
+        "tmdb": 453
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:58:20.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Wind River",
+      "year": 2017,
+      "ids": {
+        "trakt": 238651,
+        "slug": "wind-river-2017",
+        "imdb": "tt5362988",
+        "tmdb": 395834
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:55:50.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Girl with the Dragon Tattoo",
+      "year": 2011,
+      "ids": {
+        "trakt": 47598,
+        "slug": "the-girl-with-the-dragon-tattoo-2011",
+        "imdb": "tt1568346",
+        "tmdb": 65754
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:54:33.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Late Night with the Devil",
+      "year": 2024,
+      "ids": {
+        "trakt": 753560,
+        "slug": "late-night-with-the-devil-2024",
+        "imdb": "tt14966898",
+        "tmdb": 938614
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:53:51.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Ritual",
+      "year": 2017,
+      "ids": {
+        "trakt": 280968,
+        "slug": "the-ritual-2017",
+        "imdb": "tt5638642",
+        "tmdb": 433808
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:53:18.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Deliverance",
+      "year": 1972,
+      "ids": {
+        "trakt": 5841,
+        "slug": "deliverance-1972",
+        "imdb": "tt0068473",
+        "tmdb": 10669
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:52:52.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Hereditary",
+      "year": 2018,
+      "ids": {
+        "trakt": 340974,
+        "slug": "hereditary-2018",
+        "imdb": "tt7784604",
+        "tmdb": 493922
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:52:18.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "The Greatest of All Time",
+      "year": 2024,
+      "ids": {
+        "trakt": 909136,
+        "slug": "the-greatest-of-all-time-2024",
+        "imdb": "tt27487934",
+        "tmdb": 1129608
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:51:37.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Longlegs",
+      "year": 2024,
+      "ids": {
+        "trakt": 991188,
+        "slug": "longlegs-2024",
+        "imdb": "tt23468450",
+        "tmdb": 1226578
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:51:10.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Civil War",
+      "year": 2024,
+      "ids": {
+        "trakt": 745438,
+        "slug": "civil-war-2024",
+        "imdb": "tt17279496",
+        "tmdb": 929590
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:50:43.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001,
+      "ids": {
+        "trakt": 88,
+        "slug": "the-lord-of-the-rings-the-fellowship-of-the-ring-2001",
+        "imdb": "tt0120737",
+        "tmdb": 120
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:49:49.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Meiyazhagan",
+      "year": 2024,
+      "ids": {
+        "trakt": 914850,
+        "slug": "meiyazhagan-2024",
+        "imdb": "tt26758372",
+        "tmdb": 1136423
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:49:28.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "The Lord of the Rings: The Two Towers",
+      "year": 2002,
+      "ids": {
+        "trakt": 89,
+        "slug": "the-lord-of-the-rings-the-two-towers-2002",
+        "imdb": "tt0167261",
+        "tmdb": 121
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:48:29.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Demonte Colony 2",
+      "year": 2024,
+      "ids": {
+        "trakt": 786886,
+        "slug": "demonte-colony-2-2024",
+        "imdb": "tt25151410",
+        "tmdb": 979250
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-04T11:48:06.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "The Lord of the Rings: The Return of the King",
+      "year": 2003,
+      "ids": {
+        "trakt": 90,
+        "slug": "the-lord-of-the-rings-the-return-of-the-king-2003",
+        "imdb": "tt0167260",
+        "tmdb": 122
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-03T09:49:03.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "To Kill a Mockingbird",
+      "year": 1962,
+      "ids": {
+        "trakt": 473,
+        "slug": "to-kill-a-mockingbird-1962",
+        "imdb": "tt0056592",
+        "tmdb": 595
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-03T09:48:12.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "3:10 to Yuma",
+      "year": 2007,
+      "ids": {
+        "trakt": 3015,
+        "slug": "3-10-to-yuma-2007",
+        "imdb": "tt0381849",
+        "tmdb": 5176
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-03T09:47:26.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Assassination of Jesse James by the Coward Robert Ford",
+      "year": 2007,
+      "ids": {
+        "trakt": 2647,
+        "slug": "the-assassination-of-jesse-james-by-the-coward-robert-ford-2007",
+        "imdb": "tt0443680",
+        "tmdb": 4512
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-03T09:46:42.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "True Crime",
+      "year": 1999,
+      "ids": {
+        "trakt": 5550,
+        "slug": "true-crime-1999",
+        "imdb": "tt0139668",
+        "tmdb": 10354
+      }
+    }
+  },
+  {
+    "rated_at": "2025-05-03T09:46:00.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Juror #2",
+      "year": 2024,
+      "ids": {
+        "trakt": 890358,
+        "slug": "juror-2-2024",
+        "imdb": "tt27403986",
+        "tmdb": 1106739
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-25T15:15:38.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Yennai Arindhaal",
+      "year": 2015,
+      "ids": {
+        "trakt": 194266,
+        "slug": "yennai-arindhaal-2015",
+        "imdb": "tt4258292",
+        "tmdb": 300983
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-22T10:36:04.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Viduthalai: Part II",
+      "year": 2024,
+      "ids": {
+        "trakt": 820139,
+        "slug": "viduthalai-part-ii-2024",
+        "imdb": "tt25434834",
+        "tmdb": 1020354
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-21T14:03:01.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Citizen Kane",
+      "year": 1941,
+      "ids": {
+        "trakt": 11,
+        "slug": "citizen-kane-1941",
+        "imdb": "tt0033467",
+        "tmdb": 15
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-13T20:12:53.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Nightcrawler",
+      "year": 2014,
+      "ids": {
+        "trakt": 147742,
+        "slug": "nightcrawler-2014",
+        "imdb": "tt2872718",
+        "tmdb": 242582
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-13T15:03:36.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Yuddham Sei",
+      "year": 2011,
+      "ids": {
+        "trakt": 52042,
+        "slug": "yuddham-sei-2011",
+        "imdb": "tt1843335",
+        "tmdb": 70988
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-13T11:15:24.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Thegidi",
+      "year": 2014,
+      "ids": {
+        "trakt": 157154,
+        "slug": "thegidi-2014",
+        "imdb": "tt3565264",
+        "tmdb": 257423
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-12T12:16:27.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Anjaam Pathiraa",
+      "year": 2020,
+      "ids": {
+        "trakt": 492014,
+        "slug": "anjaam-pathiraa-2020",
+        "imdb": "tt10717738",
+        "tmdb": 657593
+      }
+    }
+  },
+  {
+    "rated_at": "2025-04-08T18:24:06.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Mumbai Police",
+      "year": 2013,
+      "ids": {
+        "trakt": 119394,
+        "slug": "mumbai-police-2013",
+        "imdb": "tt2924472",
+        "tmdb": 190945
+      }
+    }
+  },
+  {
+    "rated_at": "2025-03-31T18:59:19.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Anweshippin Kandethum",
+      "year": 2024,
+      "ids": {
+        "trakt": 666289,
+        "slug": "anweshippin-kandethum-2024",
+        "imdb": "tt13885428",
+        "tmdb": 834664
+      }
+    }
+  },
+  {
+    "rated_at": "2025-03-31T13:12:31.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Kishkindha Kaandam",
+      "year": 2024,
+      "ids": {
+        "trakt": 824377,
+        "slug": "kishkindha-kaandam-2024",
+        "imdb": "tt15980138",
+        "tmdb": 1025125
+      }
+    }
+  },
+  {
+    "rated_at": "2025-03-30T20:41:09.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Rekhachithram",
+      "year": 2025,
+      "ids": {
+        "trakt": 1050545,
+        "slug": "rekhachithram-2025",
+        "imdb": "tt32284154",
+        "tmdb": 1290954
+      }
+    }
+  },
+  {
+    "rated_at": "2025-03-20T11:41:04.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Unforgiven",
+      "year": 1992,
+      "ids": {
+        "trakt": 27,
+        "slug": "unforgiven-1992",
+        "imdb": "tt0105695",
+        "tmdb": 33
+      }
+    }
+  },
+  {
+    "rated_at": "2025-02-08T17:01:40.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Kuruthipunal",
+      "year": 1995,
+      "ids": {
+        "trakt": 48112,
+        "slug": "kuruthipunal-1995",
+        "imdb": "tt0285665",
+        "tmdb": 66351
+      }
+    }
+  },
+  {
+    "rated_at": "2025-02-08T17:01:22.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Kaakha Kaakha",
+      "year": 2003,
+      "ids": {
+        "trakt": 211567,
+        "slug": "kaakha-kaakha-2003",
+        "imdb": "tt0375878",
+        "tmdb": 330629
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-25T07:54:22.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Trap",
+      "year": 2024,
+      "ids": {
+        "trakt": 830863,
+        "slug": "trap-2024",
+        "imdb": "tt26753003",
+        "tmdb": 1032823
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-24T04:18:33.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Watchers",
+      "year": 2024,
+      "ids": {
+        "trakt": 873670,
+        "slug": "the-watchers-2024",
+        "imdb": "tt26736843",
+        "tmdb": 1086747
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-23T15:57:02.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Rebel Ridge",
+      "year": 2024,
+      "ids": {
+        "trakt": 483193,
+        "slug": "rebel-ridge-2024",
+        "imdb": "tt11301886",
+        "tmdb": 646097
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-22T18:25:54.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Land of Bad",
+      "year": 2024,
+      "ids": {
+        "trakt": 779178,
+        "slug": "land-of-bad-2024",
+        "imdb": "tt19864802",
+        "tmdb": 969492
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-21T18:56:15.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "A Quiet Place: Day One",
+      "year": 2024,
+      "ids": {
+        "trakt": 600962,
+        "slug": "a-quiet-place-day-one-2024",
+        "imdb": "tt13433802",
+        "tmdb": 762441
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-20T12:06:21.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "A Quiet Place Part II",
+      "year": 2021,
+      "ids": {
+        "trakt": 369071,
+        "slug": "a-quiet-place-part-ii-2021",
+        "imdb": "tt8332922",
+        "tmdb": 520763
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-20T09:31:08.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "A Quiet Place",
+      "year": 2018,
+      "ids": {
+        "trakt": 293955,
+        "slug": "a-quiet-place-2018",
+        "imdb": "tt6644200",
+        "tmdb": 447332
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-19T16:26:30.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "The Beekeeper",
+      "year": 2024,
+      "ids": {
+        "trakt": 692878,
+        "slug": "the-beekeeper-2024",
+        "imdb": "tt15314262",
+        "tmdb": 866398
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-19T11:33:43.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Twisters",
+      "year": 2024,
+      "ids": {
+        "trakt": 561219,
+        "slug": "twisters-2024",
+        "imdb": "tt12584954",
+        "tmdb": 718821
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-18T09:21:56.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Wolfs",
+      "year": 2024,
+      "ids": {
+        "trakt": 702643,
+        "slug": "wolfs-2024",
+        "imdb": "tt14257582",
+        "tmdb": 877817
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-17T16:19:35.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "ids": {
+        "trakt": 537449,
+        "slug": "dune-part-two-2024",
+        "imdb": "tt15239678",
+        "tmdb": 693134
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-17T07:49:43.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Dune",
+      "year": 2021,
+      "ids": {
+        "trakt": 287071,
+        "slug": "dune-2021",
+        "imdb": "tt1160419",
+        "tmdb": 438631
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-06T18:40:44.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Conclave",
+      "year": 2024,
+      "ids": {
+        "trakt": 783046,
+        "slug": "conclave-2024",
+        "imdb": "tt20215234",
+        "tmdb": 974576
+      }
+    }
+  },
+  {
+    "rated_at": "2025-01-04T19:18:47.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Carry-On",
+      "year": 2024,
+      "ids": {
+        "trakt": 807959,
+        "slug": "carry-on-2024",
+        "imdb": "tt21382296",
+        "tmdb": 1005331
+      }
+    }
+  },
+  {
+    "rated_at": "2024-12-30T16:30:56.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "North by Northwest",
+      "year": 1959,
+      "ids": {
+        "trakt": 172,
+        "slug": "north-by-northwest-1959",
+        "imdb": "tt0053125",
+        "tmdb": 213
+      }
+    }
+  },
+  {
+    "rated_at": "2024-12-30T16:30:30.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Gladiator II",
+      "year": 2024,
+      "ids": {
+        "trakt": 409281,
+        "slug": "gladiator-ii-2024",
+        "imdb": "tt9218128",
+        "tmdb": 558449
+      }
+    }
+  },
+  {
+    "rated_at": "2024-12-30T16:30:01.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Narrow Margin",
+      "year": 1990,
+      "ids": {
+        "trakt": 20245,
+        "slug": "narrow-margin-1990",
+        "imdb": "tt0100224",
+        "tmdb": 31597
+      }
+    }
+  },
+  {
+    "rated_at": "2024-12-30T16:28:31.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Amaran",
+      "year": 2024,
+      "ids": {
+        "trakt": 743326,
+        "slug": "amaran-2024",
+        "imdb": "tt27118357",
+        "tmdb": 927342
+      }
+    }
+  },
+  {
+    "rated_at": "2024-12-30T16:27:14.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "The Order",
+      "year": 2024,
+      "ids": {
+        "trakt": 869899,
+        "slug": "the-order-2024",
+        "imdb": "tt26625693",
+        "tmdb": 1082195
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:53:12.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Glory",
+      "year": 1989,
+      "ids": {
+        "trakt": 4939,
+        "slug": "glory-1989",
+        "imdb": "tt0097441",
+        "tmdb": 9665
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:58.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "El Camino: A Breaking Bad Movie",
+      "year": 2019,
+      "ids": {
+        "trakt": 410927,
+        "slug": "el-camino-a-breaking-bad-movie-2019",
+        "imdb": "tt9243946",
+        "tmdb": 559969
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:57.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Insidious: The Last Key",
+      "year": 2018,
+      "ids": {
+        "trakt": 250712,
+        "slug": "insidious-the-last-key-2018",
+        "imdb": "tt5726086",
+        "tmdb": 406563
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:55.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Sound of Freedom",
+      "year": 2023,
+      "ids": {
+        "trakt": 518521,
+        "slug": "sound-of-freedom-2023",
+        "imdb": "tt7599146",
+        "tmdb": 678512
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:52.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Killers of the Flower Moon",
+      "year": 2023,
+      "ids": {
+        "trakt": 313884,
+        "slug": "killers-of-the-flower-moon-2023",
+        "imdb": "tt5537002",
+        "tmdb": 466420
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:51.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Visaranai",
+      "year": 2016,
+      "ids": {
+        "trakt": 229320,
+        "slug": "visaranai-2016",
+        "imdb": "tt4991384",
+        "tmdb": 372226
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:48.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Guy Ritchie's The Covenant",
+      "year": 2023,
+      "ids": {
+        "trakt": 706755,
+        "slug": "guy-ritchie-s-the-covenant-2023",
+        "imdb": "tt4873118",
+        "tmdb": 882569
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:42.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Insidious: Chapter 3",
+      "year": 2015,
+      "ids": {
+        "trakt": 177585,
+        "slug": "insidious-chapter-3-2015",
+        "imdb": "tt3195644",
+        "tmdb": 280092
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:40.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Alamo",
+      "year": 2004,
+      "ids": {
+        "trakt": 5900,
+        "slug": "the-alamo-2004",
+        "imdb": "tt0318974",
+        "tmdb": 10733
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:37.000Z",
+    "rating": 10,
+    "type": "movie",
+    "movie": {
+      "title": "We Stand Alone Together: The Men of Easy Company",
+      "year": 2001,
+      "ids": {
+        "trakt": 143507,
+        "slug": "we-stand-alone-together-the-men-of-easy-company-2001",
+        "imdb": "tt0302022",
+        "tmdb": 235199
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:37.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Por Thozhil",
+      "year": 2023,
+      "ids": {
+        "trakt": 897313,
+        "slug": "por-thozhil-2023",
+        "imdb": "tt27542289",
+        "tmdb": 1115239
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:34.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Ponniyin Selvan: Part II",
+      "year": 2023,
+      "ids": {
+        "trakt": 686034,
+        "slug": "ponniyin-selvan-part-ii-2023",
+        "imdb": "tt22444570",
+        "tmdb": 858082
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:34.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Maamannan",
+      "year": 2023,
+      "ids": {
+        "trakt": 726069,
+        "slug": "maamannan-2023",
+        "imdb": "tt20242416",
+        "tmdb": 906223
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:31.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Insidious: Chapter 2",
+      "year": 2013,
+      "ids": {
+        "trakt": 67889,
+        "slug": "insidious-chapter-2-2013",
+        "imdb": "tt2226417",
+        "tmdb": 91586
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:31.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "A Haunting in Venice",
+      "year": 2023,
+      "ids": {
+        "trakt": 759594,
+        "slug": "a-haunting-in-venice-2023",
+        "imdb": "tt22687790",
+        "tmdb": 945729
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:30.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Europa Report",
+      "year": 2013,
+      "ids": {
+        "trakt": 110966,
+        "slug": "europa-report-2013",
+        "imdb": "tt2051879",
+        "tmdb": 174772
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:27.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "The Batman",
+      "year": 2022,
+      "ids": {
+        "trakt": 259852,
+        "slug": "the-batman-2022",
+        "imdb": "tt1877830",
+        "tmdb": 414906
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:25.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Winter",
+      "year": 2009,
+      "ids": {
+        "trakt": 211961,
+        "slug": "winter-2009",
+        "imdb": "tt1647468",
+        "tmdb": 331060
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:24.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Insidious",
+      "year": 2011,
+      "ids": {
+        "trakt": 34068,
+        "slug": "insidious-2011",
+        "imdb": "tt1591095",
+        "tmdb": 49018
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:23.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "When Evil Lurks",
+      "year": 2023,
+      "ids": {
+        "trakt": 585277,
+        "slug": "when-evil-lurks-2023",
+        "imdb": "tt16300962",
+        "tmdb": 744857
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:22.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Knock at the Cabin",
+      "year": 2023,
+      "ids": {
+        "trakt": 471824,
+        "slug": "knock-at-the-cabin-2023",
+        "imdb": "tt15679400",
+        "tmdb": 631842
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:19.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Oppenheimer",
+      "year": 2023,
+      "ids": {
+        "trakt": 698292,
+        "slug": "oppenheimer-2023",
+        "imdb": "tt15398776",
+        "tmdb": 872585
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:08.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "The Killer",
+      "year": 2023,
+      "ids": {
+        "trakt": 635402,
+        "slug": "the-killer-2023",
+        "imdb": "tt1136617",
+        "tmdb": 800158
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:07.000Z",
+    "rating": 8,
+    "type": "movie",
+    "movie": {
+      "title": "Reptile",
+      "year": 2023,
+      "ids": {
+        "trakt": 692946,
+        "slug": "reptile-2023",
+        "imdb": "tt13274016",
+        "tmdb": 866463
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:07.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Vasantha Mullai",
+      "year": 2023,
+      "ids": {
+        "trakt": 872451,
+        "slug": "vasantha-mullai-2023",
+        "imdb": "tt13848958",
+        "tmdb": 1084871
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:06.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Insidious: The Red Door",
+      "year": 2023,
+      "ids": {
+        "trakt": 457922,
+        "slug": "insidious-the-red-door-2023",
+        "imdb": "tt13405778",
+        "tmdb": 614479
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:04.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Evil Dead Rise",
+      "year": 2023,
+      "ids": {
+        "trakt": 556530,
+        "slug": "evil-dead-rise-2023",
+        "imdb": "tt13345606",
+        "tmdb": 713704
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:02.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Event Horizon",
+      "year": 1997,
+      "ids": {
+        "trakt": 4177,
+        "slug": "event-horizon-1997",
+        "imdb": "tt0119081",
+        "tmdb": 8413
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:52:00.000Z",
+    "rating": 5,
+    "type": "movie",
+    "movie": {
+      "title": "Pathu Thala",
+      "year": 2023,
+      "ids": {
+        "trakt": 706744,
+        "slug": "pathu-thala-2023",
+        "imdb": "tt11732164",
+        "tmdb": 882392
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:51:57.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "Viduthalai: Part I",
+      "year": 2023,
+      "ids": {
+        "trakt": 622783,
+        "slug": "viduthalai-part-i-2023",
+        "imdb": "tt11396310",
+        "tmdb": 786345
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:51:53.000Z",
+    "rating": 6,
+    "type": "movie",
+    "movie": {
+      "title": "Nope",
+      "year": 2022,
+      "ids": {
+        "trakt": 601018,
+        "slug": "nope-2022",
+        "imdb": "tt10954984",
+        "tmdb": 762504
+      }
+    }
+  },
+  {
+    "rated_at": "2023-12-16T14:51:51.000Z",
+    "rating": 7,
+    "type": "movie",
+    "movie": {
+      "title": "All Quiet on the Western Front",
+      "year": 2022,
+      "ids": {
+        "trakt": 34092,
+        "slug": "all-quiet-on-the-western-front-2022",
+        "imdb": "tt1016150",
+        "tmdb": 49046
+      }
+    }
+  }
+]

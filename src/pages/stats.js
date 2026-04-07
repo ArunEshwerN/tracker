@@ -2,8 +2,8 @@ import * as store from '../store.js';
 import { formatRuntimeLong, isWithinDays, groupBy, formatDate } from '../utils.js';
 
 export async function render() {
-  const history = store.getHistory();
-  const ratings = store.getRatings();
+  const history = await store.getHistory();
+  const ratings = await store.getRatings();
 
   // Split by type
   const movieWatches = history.filter(h => h.mediaType === 'movie');
@@ -12,7 +12,7 @@ export async function render() {
   // Runtime calculations (estimate if no cache)
   let movieMinutes = 0, epMinutes = 0;
   for (const h of movieWatches) {
-    const c = store.getCached(h.tmdbId, 'movie');
+    const c = await store.getCached(h.tmdbId, 'movie');
     movieMinutes += c?.runtime || 120;
   }
   for (const h of episodeWatches) {
@@ -124,9 +124,9 @@ export function init() {
   const input = document.getElementById('custom-period');
   const result = document.getElementById('custom-result');
   if (input && result) {
-    const calc = () => {
+    const calc = async () => {
       const days = parseInt(input.value) || 0;
-      const history = store.getHistory();
+      const history = await store.getHistory();
       const m = history.filter(h => h.mediaType === 'movie' && isWithinDays(h.watchedAt, days)).length;
       const e = history.filter(h => h.mediaType === 'episode' && isWithinDays(h.watchedAt, days)).length;
       result.textContent = `${m + e} watches (${m} movies, ${e} episodes)`;

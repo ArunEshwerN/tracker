@@ -9,9 +9,9 @@ function fmtDHM(m){const d=Math.floor(m/1440),h=Math.floor((m%1440)/60),mn=m%60;
 function fmtTime(iso){if(!iso)return '';const d=new Date(iso);return d.toLocaleDateString('en-US',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});}
 
 export async function render() {
-  const history = store.getHistory();
-  const progress = store.getAllProgress();
-  const lists = store.getLists();
+  const history = await store.getHistory();
+  const progress = await store.getAllProgress();
+  const lists = await store.getLists();
   const watchlist = lists.find(l => l.isDefault);
 
   const movieW = history.filter(h => h.mediaType === 'movie');
@@ -19,23 +19,59 @@ export async function render() {
   const uniqueMovies = new Set(movieW.map(h => h.tmdbId)).size;
   const uniqueShows = new Set(epW.map(h => h.showTmdbId).filter(Boolean)).size;
   let movieMins = 0, epMins = 0;
-  for (const h of movieW) { const c = store.getCached(h.tmdbId, 'movie'); movieMins += c?.runtime || 120; }
+  for (const h of movieW) { const c = await store.getCached(h.tmdbId, 'movie'); movieMins += c?.runtime || 120; }
   for (const h of epW) { epMins += 45; }
 
-  // Up Next
-  const watchingIds = Object.entries(progress).filter(([,p]) => p.status === 'watching').map(([id]) => id);
-  const upNext = [];
-  for (const sid of watchingIds.slice(0, 12)) {
-    let show = store.getCached(parseInt(sid), 'tv');
-    if (!show) { try { show = await api.getTV(parseInt(sid)); store.setCache(parseInt(sid), 'tv', show); } catch { continue; } }
-    const watched = store.getShowWatchedEpisodes(sid);
-    if (watched.length === 0) { upNext.push({ show, sn: 1, en: 1 }); continue; }
-    const sorted = watched.sort((a,b) => a.seasonNumber!==b.seasonNumber ? b.seasonNumber-a.seasonNumber : b.episodeNumber-a.episodeNumber);
-    const last = sorted[0];
-    const curS = show.seasons?.find(s => s.season_number === last.seasonNumber);
-    if (curS && last.episodeNumber < curS.episode_count) upNext.push({ show, sn: last.seasonNumber, en: last.episodeNumber + 1 });
-    else { const nxt = show.seasons?.find(s => s.season_number === last.seasonNumber + 1 && s.episode_count > 0); if (nxt) upNext.push({ show, sn: nxt.season_number, en: 1 }); }
+  // Up Next — two-tier sort matching Progress page
+  const watchingEntries = Object.entries(progress).filter(([,p]) => p.status === 'watching');
+  
+  // Pre-compute tier data for sorting
+  const upNextCandidates = [];
+  for (const [sid] of watchingEntries) {
+    let show = await store.getCached(parseInt(sid), 'tv');
+    if (!show) { try { show = await api.getTV(parseInt(sid)); await store.setCache(parseInt(sid), 'tv', show); } catch { continue; } }
+    const watched = await store.getShowWatchedEpisodes(sid);
+    const totalEps = show.number_of_episodes || 0;
+    const watchedCount = watched.length;
+    const isCompleted = totalEps > 0 && watchedCount > 0 && (watchedCount % totalEps === 0);
+    const lastWatch = history.find(h => h.showTmdbId == sid);
+    const lastTime = lastWatch ? new Date(lastWatch.watchedAt).getTime() : 0;
+    
+    // Determine next episode based on MOST RECENTLY WATCHED by TIME (not highest ep number)
+    // This correctly handles rewatches — if rewatching from S01, last-by-time is the rewatch position
+    let nextEp = null;
+    if (watched.length === 0) { nextEp = { sn: 1, en: 1 }; }
+    else {
+      // Find the most recently watched episode by time from history (already sorted newest-first)
+      const lastByTime = history.find(h => h.showTmdbId == sid && h.mediaType === 'episode');
+      const lastSn = lastByTime?.seasonNumber;
+      const lastEn = lastByTime?.episodeNumber;
+      if (lastSn != null && lastEn != null) {
+        const curS = show.seasons?.find(s => s.season_number === lastSn);
+        if (curS && lastEn < curS.episode_count) {
+          nextEp = { sn: lastSn, en: lastEn + 1 };
+        } else {
+          // End of season — try next season
+          const nxt = show.seasons?.find(s => s.season_number === lastSn + 1 && s.episode_count > 0);
+          if (nxt) nextEp = { sn: nxt.season_number, en: 1 };
+          // else: end of show — no next ep (unless completed, handled below)
+        }
+      }
+    }
+    // For shows at end with no next ep: wrap around to S1E1 for rewatch
+    if (!nextEp && watched.length > 0) nextEp = { sn: 1, en: 1 };
+    if (!nextEp) continue;
+    
+    upNextCandidates.push({ show, ...nextEp, isCompleted, lastTime });
   }
+  
+  // Sort: in-progress first, then completed; within each tier by last played
+  upNextCandidates.sort((a, b) => {
+    if (a.isCompleted !== b.isCompleted) return a.isCompleted ? 1 : -1;
+    return b.lastTime - a.lastTime;
+  });
+  
+  const upNext = upNextCandidates.slice(0, 5);
   // Fetch episode names for Up Next
   for (const u of upNext) {
     try { const season = await api.getSeason(u.show.id, u.sn); const ep = season.episodes?.find(e => e.episode_number === u.en); u.epName = ep?.name || ''; } catch { u.epName = ''; }
@@ -43,8 +79,8 @@ export async function render() {
 
   // Upcoming
   const upcoming = [];
-  for (const sid of watchingIds) {
-    const show = store.getCached(parseInt(sid), 'tv');
+  for (const [sid] of watchingEntries) {
+    const show = await store.getCached(parseInt(sid), 'tv');
     if (!show?.next_episode_to_air) continue;
     if (new Date(show.next_episode_to_air.air_date) > new Date()) upcoming.push({ show, ep: show.next_episode_to_air });
   }
@@ -61,12 +97,12 @@ export async function render() {
 
   // Genre breakdown
   const genreCounts = {};
-  for (const h of last30w) { const cK=h.mediaType==='episode'?h.showTmdbId:h.tmdbId; const cT=h.mediaType==='episode'?'tv':'movie'; const cached=store.getCached(cK,cT); if(cached?.genres) cached.genres.forEach(g=>{if(!genreCounts[g.name])genreCounts[g.name]={name:g.name,movies:0,episodes:0,shows:new Set()};if(h.mediaType==='movie')genreCounts[g.name].movies++;else{genreCounts[g.name].episodes++;genreCounts[g.name].shows.add(h.showTmdbId);}}); }
+  for (const h of last30w) { const cK=h.mediaType==='episode'?h.showTmdbId:h.tmdbId; const cT=h.mediaType==='episode'?'tv':'movie'; const cached=await store.getCached(cK,cT); if(cached?.genres) cached.genres.forEach(g=>{if(!genreCounts[g.name])genreCounts[g.name]={name:g.name,movies:0,episodes:0,shows:new Set()};if(h.mediaType==='movie')genreCounts[g.name].movies++;else{genreCounts[g.name].episodes++;genreCounts[g.name].shows.add(h.showTmdbId);}}); }
   const genres = Object.values(genreCounts).map(g=>({...g,shows:g.shows?.size||0,total:g.movies+g.episodes})).sort((a,b)=>b.total-a.total).slice(0,10);
   const maxGenre = genres[0]?.total || 1;
 
-  const wlItems = watchlist?.items?.slice(0, 5) || [];
-  const recent = history.slice(0, 5);
+  const wlItems = watchlist?.items?.slice(0, 10) || [];
+  const recent = history.slice(0, 10);
 
   if (history.length === 0) {
     return `<div class="page"><div class="empty-state" style="padding:80px 20px"><div class="empty-state__icon">🎬</div><div class="empty-state__title">Welcome to Watch History Ultimatum</div><div class="empty-state__text">Search for a movie or TV show above to start tracking, or import your data from Trakt.</div><a href="#/settings" class="btn btn--primary" style="margin-top:12px">Import from Trakt →</a></div></div>`;
@@ -90,17 +126,15 @@ export async function render() {
 
     ${upNext.length > 0 ? `<div class="section">
       <div class="section__header"><div class="section__title">Up Next</div><a href="#/progress" class="btn btn--sm btn--ghost">View all →</a></div>
-      <div class="show-more-wrap ${upNext.length>4?'collapsed':''}" id="upnext-wrap">
-        <div class="poster-scroll">${upNext.map(u => {
+        <div class="poster-scroll">${await (async()=>{ const cards=[]; for(const u of upNext){
           const bg = u.show.backdrop_path ? api.IMG.backdrop(u.show.backdrop_path) : null;
           const img = bg ? `<img src="${bg}" alt="${escapeHtml(u.show.name)}">` : (u.show.poster_path ? `<img src="${api.IMG.poster(u.show.poster_path)}">` : '<div class="no-poster" style="aspect-ratio:16/9">?</div>');
-          const r = store.getRating(u.show.id, 'tv');
+          const r = await store.getRating(u.show.id, 'tv');
           const yr = getYear(u.show.first_air_date);
           const endYr = u.show.status === 'Ended' ? getYear(u.show.last_air_date) : '';
           const showLabel = `${escapeHtml(u.show.name)} (${yr}${endYr?'\u2013'+endYr:'\u2013'})`;
-          return posterCard(`#/episode/${u.show.id}/${u.sn}/${u.en}`, img, showLabel, `${u.sn}x${String(u.en).padStart(2,'0')} ${escapeHtml(u.epName||'')}`, r, !!bg);
-        }).join('')}</div>
-      </div>${upNext.length>4?'<button class="show-more-btn" data-toggle="upnext-wrap">Show more</button>':''}
+          cards.push(posterCard(`#/episode/${u.show.id}/${u.sn}/${u.en}`, img, showLabel, `${u.sn}x${String(u.en).padStart(2,'0')} ${escapeHtml(u.epName||'')}`, r, !!bg));
+        } return cards.join('');})()}</div>
     </div>` : ''}
 
     ${upcoming.length > 0 ? `<div class="section">
@@ -120,15 +154,20 @@ export async function render() {
 
     ${wlItems.length > 0 ? `<div class="section">
       <div class="section__header"><div class="section__title">Watchlist</div><a href="#/lists/${watchlist.id}" class="btn btn--sm btn--ghost">View all (${watchlist.items.length}) →</a></div>
-      <div class="poster-scroll">${wlItems.map(item => {
-        const cached = store.getCached(item.tmdbId, item.mediaType);
-        const poster = cached?.poster_path ? api.IMG.poster(cached.poster_path,'w342') : null;
+      <div class="poster-scroll">${await (async()=>{ const cards=[]; for(const item of wlItems){
+        const isSeason = item.mediaType === 'season';
+        const isEp = item.mediaType === 'episode';
+        const cacheId = (isSeason || isEp) ? (item.showTmdbId || item.tmdbId) : item.tmdbId;
+        const cacheType = (isSeason || isEp) ? 'tv' : item.mediaType;
+        const cached = await store.getCached(cacheId, cacheType);
+        let poster = cached?.poster_path ? api.IMG.poster(cached.poster_path,'w342') : null;
+        if (!poster && item.posterPath) poster = api.IMG.poster(item.posterPath, 'w342');
         const title = cached?.title||cached?.name||item.title||'#'+item.tmdbId;
-        const route = item.mediaType==='movie'?`/movie/${item.tmdbId}`:`/show/${item.tmdbId}`;
-        const r = store.getRating(item.tmdbId, item.mediaType);
+        const route = isEp ? `/episode/${item.showTmdbId||item.tmdbId}/${item.seasonNumber}/${item.episodeNumber}` : isSeason ? `/show/${item.showTmdbId||item.tmdbId}/season/${item.seasonNumber}` : item.mediaType==='movie'?`/movie/${item.tmdbId}`:`/show/${item.tmdbId}`;
+        const r = await store.getRating(item.tmdbId, item.mediaType === 'tv' ? 'tv' : item.mediaType);
         const img = poster ? `<img src="${poster}">` : `<div class="no-poster" style="aspect-ratio:2/3">${escapeHtml(title)}</div>`;
-        return posterCard(`#${route}`, img, escapeHtml(title), `<span class="badge badge--${item.mediaType}">${item.mediaType}</span>`, r);
-      }).join('')}</div>
+        cards.push(posterCard(`#${route}`, img, escapeHtml(title), `<span class="badge badge--${item.mediaType}">${item.mediaType}</span>`, r));
+      } return cards.join('');})()}</div>
     </div>` : ''}
 
     <div class="section">
@@ -141,11 +180,11 @@ export async function render() {
 
     <div class="section">
       <div class="section__header"><div class="section__title">Recently Watched</div><a href="#/history" class="btn btn--sm btn--ghost">View all →</a></div>
-      <div class="poster-scroll">${recent.map(h => {
+      <div class="poster-scroll">${await (async()=>{ const cards=[]; for(const h of recent){
         const isEp = h.mediaType==='episode';
         const cK = isEp ? h.showTmdbId : h.tmdbId; const cT = isEp ? 'tv' : 'movie';
-        const cached = store.getCached(cK, cT);
-        const rating = store.getRating(isEp?h.showTmdbId:h.tmdbId, isEp?'tv':'movie', isEp?h.seasonNumber:null, isEp?h.episodeNumber:null);
+        const cached = await store.getCached(cK, cT);
+        const rating = await store.getRating(isEp?h.showTmdbId:h.tmdbId, isEp?'tv':'movie', isEp?h.seasonNumber:null, isEp?h.episodeNumber:null);
         let title, sub;
         if (isEp) {
           const epName = h.title || '';
@@ -160,10 +199,19 @@ export async function render() {
         }
         const route = isEp ? `/episode/${h.showTmdbId}/${h.seasonNumber}/${h.episodeNumber}` : `/movie/${h.tmdbId}`;
         let img;
-        if (isEp) { const bg = cached?.backdrop_path ? api.IMG.backdrop(cached.backdrop_path) : null; img = bg ? `<img src="${bg}">` : (cached?.poster_path ? `<img src="${api.IMG.poster(cached.poster_path)}">` : '<div class="no-poster" style="aspect-ratio:16/9">?</div>'); }
-        else { img = cached?.poster_path ? `<img src="${api.IMG.poster(cached.poster_path,'w342')}">` : '<div class="no-poster" style="aspect-ratio:2/3">?</div>'; }
-        return posterCard(`#${route}`, img, title, `${sub}<br><span style="font-size:10px;color:var(--text-muted)">${fmtTime(h.watchedAt)}</span>`, rating, isEp && !!cached?.backdrop_path);
-      }).join('')}</div>
+        if (isEp) {
+          const bg = cached?.backdrop_path ? api.IMG.backdrop(cached.backdrop_path) : null;
+          if (bg) img = `<img src="${bg}">`;
+          else if (cached?.poster_path) img = `<img src="${api.IMG.poster(cached.poster_path)}">`;
+          else if (h.posterPath) img = `<img src="${api.IMG.poster(h.posterPath)}">`;
+          else img = '<div class="no-poster" style="aspect-ratio:16/9">?</div>';
+        } else {
+          if (cached?.poster_path) img = `<img src="${api.IMG.poster(cached.poster_path,'w342')}">`;
+          else if (h.posterPath) img = `<img src="${api.IMG.poster(h.posterPath,'w342')}">`;
+          else img = '<div class="no-poster" style="aspect-ratio:2/3">?</div>';
+        }
+        cards.push(posterCard(`#${route}`, img, title, `${sub}<br><span style="font-size:10px;color:var(--text-muted)">${fmtTime(h.watchedAt)}</span>`, rating, isEp && !!(cached?.backdrop_path)));
+      } return cards.join('');})()}</div>
     </div>
   </div>`;
 }

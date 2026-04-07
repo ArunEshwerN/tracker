@@ -1,0 +1,26 @@
+{
+  "username": "AEN03",
+  "private": false,
+  "deleted": false,
+  "name": "AEN03",
+  "vip": false,
+  "vip_ep": false,
+  "director": false,
+  "ids": {
+    "slug": "aen03",
+    "trakt": 12087914
+  },
+  "joined_at": "2022-07-12T16:30:07.000Z",
+  "location": "Earth",
+  "about": "Love everything that comes off the screen",
+  "gender": "male",
+  "age": null,
+  "images": {
+    "avatar": {
+      "full": "https://walter-r2.trakt.tv/images/users/012/087/914/avatars/large/f36a9bafa9.png"
+    }
+  },
+  "vip_og": false,
+  "vip_years": 0,
+  "vip_cover_image": null
+}

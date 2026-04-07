@@ -1,0 +1,46 @@
+[
+  {
+    "type": "movie",
+    "movie": {
+      "title": "The Age of Disclosure",
+      "year": 2025,
+      "ids": {
+        "trakt": 1162824,
+        "slug": "the-age-of-disclosure-2025",
+        "imdb": "tt35520315",
+        "tmdb": 1422166
+      }
+    },
+    "comment": {
+      "id": 888686,
+      "comment": "Average. Had some goosebumps moments and good thoughts, but the rest was a drag. Struggles to hold attention, felt like equal parts interesting and boring. Mostly known facts, nothing really special. Watchable, but flawed.",
+      "spoiler": false,
+      "review": false,
+      "parent_id": 0,
+      "created_at": "2025-11-22T16:20:37.000Z",
+      "updated_at": "2025-11-22T16:20:37.000Z",
+      "replies": 0,
+      "likes": 0,
+      "user_rating": 6,
+      "language": "en",
+      "user_stats": {
+        "rating": 6,
+        "play_count": 1,
+        "completed_count": 1
+      },
+      "user": {
+        "username": "AEN03",
+        "private": false,
+        "deleted": false,
+        "name": "AEN03",
+        "vip": false,
+        "vip_ep": false,
+        "director": false,
+        "ids": {
+          "slug": "aen03",
+          "trakt": 12087914
+        }
+      }
+    }
+  }
+]

@@ -1,191 +1,464 @@
-/* ===== localStorage helpers ===== */
-const g = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-const s = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const K = { H: 'whu_history', L: 'whu_lists', R: 'whu_ratings', C: 'whu_cache', P: 'whu_progress', N: 'whu_notes' };
+import Dexie from 'dexie';
+
+/* ===== DATABASE SETUP ===== */
+const db = new Dexie('WatchHistoryUltimatum');
+db.version(1).stores({
+  history:     '++_id, id, tmdbId, mediaType, showTmdbId, watchedAt',
+  lists:       'id, isDefault',
+  listItems:   '++_id, listId, tmdbId, mediaType, [listId+tmdbId+mediaType]',
+  ratings:     'key',
+  cache:       'key, at',
+  progress:    'showId, status',
+  notes:       'key',
+  customMedia: 'key',
+});
+
+export { db };
+
+/* ===== AUTO-SAVE (debounced) ===== */
+let saveTimer = null;
+async function scheduleSave() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const data = await exportAll();
+      await fetch('/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+    } catch { /* dev server not running, skip */ }
+  }, 2000);
+}
 
 /* ===== HISTORY ===== */
-export function getHistory() { return g(K.H) || []; }
+export async function getHistory() {
+  return db.history.orderBy('watchedAt').reverse().toArray();
+}
 
-export function addWatch(entry) {
-  const h = getHistory();
-  h.unshift({ ...entry, id: crypto.randomUUID(), watchedAt: entry.watchedAt || new Date().toISOString() });
-  s(K.H, h);
+export async function addWatch(entry) {
+  const record = {
+    ...entry,
+    id: entry.id || crypto.randomUUID(),
+    watchedAt: entry.watchedAt || new Date().toISOString(),
+  };
+  await db.history.add(record);
   // Auto-track TV progress
   if (entry.mediaType === 'episode' && entry.showTmdbId) {
-    const p = getAllProgress();
-    if (!p[entry.showTmdbId] || p[entry.showTmdbId].status === 'watching') {
-      setProgress(entry.showTmdbId, 'watching', entry.showTitle || '');
+    const p = await getProgress(entry.showTmdbId);
+    if (!p || p.status === 'watching') {
+      await setProgress(entry.showTmdbId, 'watching', entry.showTitle || '');
     }
   }
-  return h;
+  scheduleSave();
+  return record;
 }
 
-export function removeWatch(id) { const h = getHistory().filter(e => e.id !== id); s(K.H, h); return h; }
-
-export function updateWatchNote(id, notes) {
-  const h = getHistory(); const e = h.find(x => x.id === id);
-  if (e) { e.notes = notes; s(K.H, h); }
+export async function removeWatch(id) {
+  await db.history.where('id').equals(id).delete();
+  scheduleSave();
 }
 
-export function getPlayCount(tmdbId, mediaType) {
-  return getHistory().filter(e => e.tmdbId == tmdbId && e.mediaType === mediaType).length;
+export async function nukeHistory() {
+  await db.history.clear();
+  scheduleSave();
 }
 
-export function getEpisodeWatched(showId, sn, en) {
-  return getHistory().some(e => e.showTmdbId == showId && e.seasonNumber === sn && e.episodeNumber === en);
+export async function sortHistory() { /* no-op: Dexie always returns sorted via orderBy */ }
+
+export async function updateWatchNote(id, notes) {
+  const entry = await db.history.where('id').equals(id).first();
+  if (entry) {
+    await db.history.update(entry._id, { notes });
+    scheduleSave();
+  }
 }
 
-export function getShowWatchedEpisodes(showId) {
-  return getHistory().filter(e => e.showTmdbId == showId && e.mediaType === 'episode');
+export async function getPlayCount(tmdbId, mediaType) {
+  return db.history.where({ tmdbId: Number(tmdbId), mediaType }).count();
+}
+
+export async function getEpisodeWatched(showId, sn, en) {
+  const match = await db.history.where({ showTmdbId: Number(showId) })
+    .filter(e => e.seasonNumber === sn && e.episodeNumber === en)
+    .first();
+  return !!match;
+}
+
+export async function getShowWatchedEpisodes(showId) {
+  return db.history.where({ showTmdbId: Number(showId) })
+    .filter(e => e.mediaType === 'episode')
+    .toArray();
 }
 
 /* ===== LISTS ===== */
-export function getLists() { return g(K.L) || []; }
-export function getList(id) { return getLists().find(l => l.id === id); }
-
-export function createList(name, desc = '', isDefault = false) {
-  const lists = getLists();
-  const list = { id: crypto.randomUUID(), name, description: desc, isDefault, items: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
-  lists.push(list);
-  s(K.L, lists);
-  return list;
+export async function getLists() {
+  const lists = await db.lists.toArray();
+  for (const list of lists) {
+    list.items = await db.listItems.where('listId').equals(list.id).sortBy('position');
+  }
+  return lists;
 }
 
-export function updateList(id, updates) {
-  const lists = getLists(); const i = lists.findIndex(l => l.id === id);
-  if (i === -1) return null;
-  lists[i] = { ...lists[i], ...updates, updatedAt: new Date().toISOString() };
-  s(K.L, lists);
-  return lists[i];
-}
-
-export function deleteList(id) { s(K.L, getLists().filter(l => l.id !== id)); }
-
-export function addToList(listId, item) {
-  const lists = getLists(); const list = lists.find(l => l.id === listId);
+export async function getList(id) {
+  const list = await db.lists.get(id);
   if (!list) return null;
-  if (list.items.find(i => i.tmdbId == item.tmdbId && i.mediaType === item.mediaType)) return list;
-  list.items.push({ ...item, position: list.items.length + 1, addedAt: new Date().toISOString(), notes: '' });
-  list.updatedAt = new Date().toISOString();
-  s(K.L, lists);
+  list.items = await db.listItems.where('listId').equals(list.id).sortBy('position');
   return list;
 }
 
-export function removeFromList(listId, tmdbId, mediaType) {
-  const lists = getLists(); const list = lists.find(l => l.id === listId);
+export async function createList(name, desc = '', isDefault = false) {
+  const list = { id: crypto.randomUUID(), name, description: desc, isDefault, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+  await db.lists.add(list);
+  list.items = [];
+  scheduleSave();
+  return list;
+}
+
+export async function updateList(id, updates) {
+  await db.lists.update(id, { ...updates, updatedAt: new Date().toISOString() });
+  scheduleSave();
+  return await getList(id);
+}
+
+export async function deleteList(id) {
+  await db.lists.delete(id);
+  await db.listItems.where('listId').equals(id).delete();
+  scheduleSave();
+}
+
+export async function addToList(listId, item) {
+  const list = await db.lists.get(listId);
   if (!list) return null;
-  list.items = list.items.filter(i => !(i.tmdbId == tmdbId && i.mediaType === mediaType));
-  list.items.forEach((item, idx) => item.position = idx + 1);
-  list.updatedAt = new Date().toISOString();
-  s(K.L, lists);
-  return list;
+  // Uniqueness check
+  const existing = await db.listItems.where({ listId, tmdbId: item.tmdbId, mediaType: item.mediaType }).toArray();
+  const exists = existing.find(i => {
+    if (item.mediaType === 'episode') return i.seasonNumber === item.seasonNumber && i.episodeNumber === item.episodeNumber;
+    if (item.mediaType === 'season') return i.seasonNumber === item.seasonNumber;
+    return true;
+  });
+  if (exists) return await getList(listId);
+  const count = await db.listItems.where('listId').equals(listId).count();
+  await db.listItems.add({ ...item, listId, position: count + 1, addedAt: new Date().toISOString(), notes: '' });
+  await db.lists.update(listId, { updatedAt: new Date().toISOString() });
+  scheduleSave();
+  return await getList(listId);
 }
 
-export function reorderList(listId, newItems) {
-  const lists = getLists(); const list = lists.find(l => l.id === listId);
-  if (!list) return null;
-  list.items = newItems.map((item, idx) => ({ ...item, position: idx + 1 }));
-  list.updatedAt = new Date().toISOString();
-  s(K.L, lists);
-  return list;
+export async function removeFromList(listId, tmdbId, mediaType) {
+  const items = await db.listItems.where({ listId, tmdbId: Number(tmdbId), mediaType }).toArray();
+  for (const item of items) await db.listItems.delete(item._id);
+  // Reorder remaining
+  const remaining = await db.listItems.where('listId').equals(listId).sortBy('position');
+  for (let i = 0; i < remaining.length; i++) await db.listItems.update(remaining[i]._id, { position: i + 1 });
+  await db.lists.update(listId, { updatedAt: new Date().toISOString() });
+  scheduleSave();
+  return await getList(listId);
 }
 
-export function moveItemTo(listId, tmdbId, mediaType, newPos) {
-  const lists = getLists(); const list = lists.find(l => l.id === listId);
-  if (!list) return null;
-  const idx = list.items.findIndex(i => i.tmdbId == tmdbId && i.mediaType === mediaType);
-  if (idx === -1) return list;
-  const [item] = list.items.splice(idx, 1);
-  const insertIdx = Math.max(0, Math.min(newPos - 1, list.items.length));
-  list.items.splice(insertIdx, 0, item);
-  list.items.forEach((it, i) => it.position = i + 1);
-  list.updatedAt = new Date().toISOString();
-  s(K.L, lists);
-  return list;
+export async function reorderList(listId, newItems) {
+  // Delete old items and re-add with new positions
+  await db.listItems.where('listId').equals(listId).delete();
+  for (let i = 0; i < newItems.length; i++) {
+    await db.listItems.add({ ...newItems[i], listId, position: i + 1 });
+  }
+  await db.lists.update(listId, { updatedAt: new Date().toISOString() });
+  scheduleSave();
+  return await getList(listId);
 }
 
-export function updateListItemNote(listId, tmdbId, mediaType, notes) {
-  const lists = getLists(); const list = lists.find(l => l.id === listId);
-  if (!list) return;
-  const item = list.items.find(i => i.tmdbId == tmdbId && i.mediaType === mediaType);
-  if (item) { item.notes = notes; s(K.L, lists); }
+export async function moveItemTo(listId, tmdbId, mediaType, newPos) {
+  const items = await db.listItems.where('listId').equals(listId).sortBy('position');
+  const idx = items.findIndex(i => i.tmdbId == tmdbId && i.mediaType === mediaType);
+  if (idx === -1) return await getList(listId);
+  const [item] = items.splice(idx, 1);
+  const insertIdx = Math.max(0, Math.min(newPos - 1, items.length));
+  items.splice(insertIdx, 0, item);
+  for (let i = 0; i < items.length; i++) await db.listItems.update(items[i]._id, { position: i + 1 });
+  await db.lists.update(listId, { updatedAt: new Date().toISOString() });
+  scheduleSave();
+  return await getList(listId);
+}
+
+export async function updateListItemNote(listId, tmdbId, mediaType, notes) {
+  const items = await db.listItems.where({ listId, tmdbId: Number(tmdbId), mediaType }).toArray();
+  if (items.length > 0) {
+    await db.listItems.update(items[0]._id, { notes });
+    scheduleSave();
+  }
 }
 
 /* ===== RATINGS ===== */
-export function getRatings() { return g(K.R) || {}; }
-
-export function setRating(tmdbId, mediaType, rating, sn = null, en = null) {
-  const r = getRatings();
-  let key = `${mediaType}_${tmdbId}`;
-  if (sn !== null) key += `_s${sn}`;
-  if (en !== null) key += `_e${en}`;
-  r[key] = { rating, at: new Date().toISOString() };
-  s(K.R, r);
+export async function getRatings() {
+  const all = await db.ratings.toArray();
+  const obj = {};
+  for (const r of all) obj[r.key] = { rating: r.rating, at: r.at };
+  return obj;
 }
 
-export function getRating(tmdbId, mediaType, sn = null, en = null) {
+export async function setRating(tmdbId, mediaType, rating, sn = null, en = null) {
   let key = `${mediaType}_${tmdbId}`;
   if (sn !== null) key += `_s${sn}`;
   if (en !== null) key += `_e${en}`;
-  return getRatings()[key]?.rating || null;
+  await db.ratings.put({ key, tmdbId, mediaType, rating, sn, en, at: new Date().toISOString() });
+  scheduleSave();
+}
+
+export async function getRating(tmdbId, mediaType, sn = null, en = null) {
+  let key = `${mediaType}_${tmdbId}`;
+  if (sn !== null) key += `_s${sn}`;
+  if (en !== null) key += `_e${en}`;
+  const r = await db.ratings.get(key);
+  return r?.rating || null;
 }
 
 /* ===== NOTES (global per item) ===== */
-export function getNotes(tmdbId, mediaType) { return (g(K.N) || {})[`${mediaType}_${tmdbId}`] || ''; }
-export function setNotes(tmdbId, mediaType, text) { const n = g(K.N) || {}; n[`${mediaType}_${tmdbId}`] = text; s(K.N, n); }
+export async function getNotes(tmdbId, mediaType) {
+  const r = await db.notes.get(`${mediaType}_${tmdbId}`);
+  return r?.text || '';
+}
+export async function setNotes(tmdbId, mediaType, text) {
+  await db.notes.put({ key: `${mediaType}_${tmdbId}`, text });
+  scheduleSave();
+}
 
 /* ===== CUSTOM POSTER / BACKGROUND ===== */
-export function getCustomMedia(tmdbId, mediaType) { return (g('whu_custom_media') || {})[`${mediaType}_${tmdbId}`] || {}; }
-export function setCustomMedia(tmdbId, mediaType, data) {
-  const m = g('whu_custom_media') || {};
-  m[`${mediaType}_${tmdbId}`] = { ...(m[`${mediaType}_${tmdbId}`] || {}), ...data };
-  s('whu_custom_media', m);
+export async function getCustomMedia(tmdbId, mediaType) {
+  const r = await db.customMedia.get(`${mediaType}_${tmdbId}`);
+  return r || {};
 }
-export function clearCustomMedia(tmdbId, mediaType, field) {
-  const m = g('whu_custom_media') || {};
+export async function setCustomMedia(tmdbId, mediaType, data) {
   const key = `${mediaType}_${tmdbId}`;
-  if (m[key]) { delete m[key][field]; s('whu_custom_media', m); }
+  const existing = await db.customMedia.get(key) || {};
+  await db.customMedia.put({ key, ...existing, ...data });
+  scheduleSave();
+}
+export async function clearCustomMedia(tmdbId, mediaType, field) {
+  const key = `${mediaType}_${tmdbId}`;
+  const existing = await db.customMedia.get(key);
+  if (existing) {
+    delete existing[field];
+    await db.customMedia.put(existing);
+    scheduleSave();
+  }
 }
 
 /* ===== TV PROGRESS ===== */
-export function getAllProgress() { return g(K.P) || {}; }
-export function getProgress(showId) { return (g(K.P) || {})[showId] || null; }
-
-export function setProgress(showId, status, title = '') {
-  const p = getAllProgress();
-  p[showId] = { status, title: title || p[showId]?.title || '', updatedAt: new Date().toISOString(), addedAt: p[showId]?.addedAt || new Date().toISOString() };
-  s(K.P, p);
+export async function getAllProgress() {
+  const all = await db.progress.toArray();
+  const obj = {};
+  for (const p of all) obj[p.showId] = p;
+  return obj;
 }
 
-/* ===== CACHE ===== */
-export function getCached(tmdbId, mediaType) {
-  const c = g(K.C) || {};
-  const e = c[`${mediaType}_${tmdbId}`];
+export async function getProgress(showId) {
+  return await db.progress.get(String(showId)) || null;
+}
+
+export async function setProgress(showId, status, title = '') {
+  const existing = await db.progress.get(String(showId));
+  await db.progress.put({
+    showId: String(showId),
+    status,
+    title: title || existing?.title || '',
+    updatedAt: new Date().toISOString(),
+    addedAt: existing?.addedAt || new Date().toISOString(),
+  });
+  scheduleSave();
+}
+
+/* ===== CACHE (not auto-saved to JSON) ===== */
+const CACHE_TTL = 30 * 86400000;
+
+export async function getCached(tmdbId, mediaType) {
+  const key = `${mediaType}_${tmdbId}`;
+  const e = await db.cache.get(key);
   if (!e) return null;
-  if (Date.now() - new Date(e.at).getTime() > 86400000) return null;
+  if (Date.now() - new Date(e.at).getTime() > CACHE_TTL) return null;
   return e.data;
 }
 
-export function setCache(tmdbId, mediaType, data) {
-  const c = g(K.C) || {};
-  c[`${mediaType}_${tmdbId}`] = { data, at: new Date().toISOString() };
-  s(K.C, c);
+export async function setCache(tmdbId, mediaType, data) {
+  const key = `${mediaType}_${tmdbId}`;
+  await db.cache.put({ key, data, at: new Date().toISOString() });
 }
+
+export async function compactCache() { return 0; /* no-op: Dexie has no size issues */ }
 
 /* ===== EXPORT / IMPORT ===== */
-export function exportAll() {
-  return { history: getHistory(), lists: getLists(), ratings: getRatings(), progress: getAllProgress(), notes: g(K.N) || {}, version: 1, exportedAt: new Date().toISOString() };
+export async function exportAll() {
+  return {
+    history: await db.history.toArray(),
+    lists: await db.lists.toArray(),
+    listItems: await db.listItems.toArray(),
+    ratings: await db.ratings.toArray(),
+    progress: await db.progress.toArray(),
+    notes: await db.notes.toArray(),
+    customMedia: await db.customMedia.toArray(),
+    version: 2,
+    exportedAt: new Date().toISOString(),
+  };
 }
 
-export function importAll(data) {
-  if (data.history) s(K.H, data.history);
-  if (data.lists) s(K.L, data.lists);
-  if (data.ratings) s(K.R, data.ratings);
-  if (data.progress) s(K.P, data.progress);
-  if (data.notes) s(K.N, data.notes);
+export async function importAll(data) {
+  await db.transaction('rw', db.history, db.lists, db.listItems, db.ratings, db.progress, db.notes, db.customMedia, async () => {
+    if (data.history) {
+      await db.history.clear();
+      // Strip auto-increment _id before bulk add
+      await db.history.bulkAdd(data.history.map(h => { const { _id, ...rest } = h; return rest; }));
+    }
+    if (data.lists) {
+      await db.lists.clear();
+      await db.lists.bulkAdd(data.lists);
+    }
+    if (data.listItems) {
+      await db.listItems.clear();
+      await db.listItems.bulkAdd(data.listItems.map(i => { const { _id, ...rest } = i; return rest; }));
+    }
+    if (data.ratings) {
+      await db.ratings.clear();
+      await db.ratings.bulkAdd(data.ratings);
+    }
+    if (data.progress) {
+      await db.progress.clear();
+      // Handle both array format (v2) and object format (v1)
+      if (Array.isArray(data.progress)) {
+        await db.progress.bulkAdd(data.progress);
+      } else {
+        for (const [showId, p] of Object.entries(data.progress)) {
+          await db.progress.add({ showId, ...p });
+        }
+      }
+    }
+    if (data.notes) {
+      await db.notes.clear();
+      if (Array.isArray(data.notes)) {
+        await db.notes.bulkAdd(data.notes);
+      } else {
+        for (const [key, text] of Object.entries(data.notes)) {
+          await db.notes.add({ key, text });
+        }
+      }
+    }
+    if (data.customMedia) {
+      await db.customMedia.clear();
+      if (Array.isArray(data.customMedia)) {
+        await db.customMedia.bulkAdd(data.customMedia);
+      }
+    }
+  });
+}
+
+/* ===== MIGRATE FROM LOCALSTORAGE ===== */
+export async function migrateFromLocalStorage() {
+  const g = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+
+  const history = g('whu_history');
+  if (history && history.length > 0) {
+    console.log(`[Migration] Migrating ${history.length} history entries...`);
+    for (const h of history) {
+      const { id: origId, ...rest } = h;
+      await db.history.add({ ...rest, id: origId || crypto.randomUUID() });
+    }
+  }
+
+  const lists = g('whu_lists');
+  if (lists && lists.length > 0) {
+    console.log(`[Migration] Migrating ${lists.length} lists...`);
+    for (const list of lists) {
+      const items = list.items || [];
+      delete list.items;
+      await db.lists.add(list);
+      for (const item of items) {
+        await db.listItems.add({ ...item, listId: list.id });
+      }
+    }
+  }
+
+  const ratings = g('whu_ratings');
+  if (ratings) {
+    console.log(`[Migration] Migrating ratings...`);
+    for (const [key, val] of Object.entries(ratings)) {
+      await db.ratings.add({ key, ...val });
+    }
+  }
+
+  const progress = g('whu_progress');
+  if (progress) {
+    console.log(`[Migration] Migrating progress...`);
+    for (const [showId, p] of Object.entries(progress)) {
+      await db.progress.add({ showId, ...p });
+    }
+  }
+
+  const notes = g('whu_notes');
+  if (notes) {
+    for (const [key, text] of Object.entries(notes)) {
+      await db.notes.add({ key, text });
+    }
+  }
+
+  const cache = g('whu_cache');
+  if (cache) {
+    console.log(`[Migration] Migrating ${Object.keys(cache).length} cache entries...`);
+    for (const [key, val] of Object.entries(cache)) {
+      await db.cache.put({ key, ...val });
+    }
+  }
+
+  const customMedia = g('whu_custom_media');
+  if (customMedia) {
+    for (const [key, val] of Object.entries(customMedia)) {
+      await db.customMedia.put({ key, ...val });
+    }
+  }
+
+  // Clear localStorage after successful migration
+  console.log('[Migration] Clearing localStorage...');
+  localStorage.removeItem('whu_history');
+  localStorage.removeItem('whu_lists');
+  localStorage.removeItem('whu_ratings');
+  localStorage.removeItem('whu_cache');
+  localStorage.removeItem('whu_progress');
+  localStorage.removeItem('whu_notes');
+  localStorage.removeItem('whu_custom_media');
+
+  console.log('[Migration] Complete!');
 }
 
 /* ===== INIT ===== */
-export function initStore() {
-  if (!getLists().find(l => l.isDefault)) createList('Watchlist', 'Default watchlist', true);
+export async function initStore() {
+  const count = await db.history.count();
+
+  if (count === 0) {
+    // Check for saved JSON data file (cloned repo)
+    try {
+      const res = await fetch('/api/data');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.version) {
+          console.log('[Init] Loading from tracker-data.json...');
+          await importAll(data);
+          const lists = await getLists();
+          if (!lists.find(l => l.isDefault)) await createList('Watchlist', 'Default watchlist', true);
+          return;
+        }
+      }
+    } catch { /* no dev server endpoint, skip */ }
+
+    // Check for localStorage data (migration)
+    const legacyHistory = localStorage.getItem('whu_history');
+    if (legacyHistory) {
+      console.log('[Init] Found localStorage data, migrating...');
+      await migrateFromLocalStorage();
+      const lists = await getLists();
+      if (!lists.find(l => l.isDefault)) await createList('Watchlist', 'Default watchlist', true);
+      scheduleSave(); // Save migrated data to JSON
+      return;
+    }
+  }
+
+  // Ensure default watchlist exists
+  const lists = await getLists();
+  if (!lists.find(l => l.isDefault)) await createList('Watchlist', 'Default watchlist', true);
 }

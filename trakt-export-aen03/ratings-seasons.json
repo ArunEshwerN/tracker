@@ -1,0 +1,1122 @@
+[
+  {
+    "rated_at": "2026-01-27T16:20:26.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 374434,
+        "tvdb": 2172595,
+        "tmdb": 384781,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "Suzhal - The Vortex",
+      "year": 2022,
+      "ids": {
+        "trakt": 196221,
+        "slug": "suzhal-the-vortex",
+        "tvdb": 421087,
+        "imdb": "tt20873118",
+        "tmdb": 200861,
+        "tvrage": null
+      },
+      "aired_episodes": 16
+    }
+  },
+  {
+    "rated_at": "2026-01-25T16:25:19.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 297099,
+        "tvdb": 2004664,
+        "tmdb": 291771,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "Suzhal - The Vortex",
+      "year": 2022,
+      "ids": {
+        "trakt": 196221,
+        "slug": "suzhal-the-vortex",
+        "tvdb": 421087,
+        "imdb": "tt20873118",
+        "tmdb": 200861,
+        "tvrage": null
+      },
+      "aired_episodes": 16
+    }
+  },
+  {
+    "rated_at": "2026-01-11T17:02:29.000Z",
+    "rating": 6,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 501634,
+        "tvdb": null,
+        "tmdb": 486803,
+        "tvrage": null
+      },
+      "aired_episodes": 6
+    },
+    "show": {
+      "title": "Regai",
+      "year": 2025,
+      "ids": {
+        "trakt": 309396,
+        "slug": "regai",
+        "tvdb": null,
+        "imdb": "tt38984146",
+        "tmdb": 306825,
+        "tvrage": null
+      },
+      "aired_episodes": 6
+    }
+  },
+  {
+    "rated_at": "2026-01-08T14:59:02.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 429822,
+        "tvdb": null,
+        "tmdb": 429994,
+        "tvrage": null
+      },
+      "aired_episodes": 12
+    },
+    "show": {
+      "title": "Karuvanam",
+      "year": 2024,
+      "ids": {
+        "trakt": 264979,
+        "slug": "karuvanam",
+        "tvdb": null,
+        "imdb": "tt34268857",
+        "tmdb": 277924,
+        "tvrage": null
+      },
+      "aired_episodes": 12
+    }
+  },
+  {
+    "rated_at": "2025-12-23T15:42:41.000Z",
+    "rating": 10,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 4799,
+        "tvdb": 15827,
+        "tmdb": 6904,
+        "tvrage": null
+      },
+      "aired_episodes": 22
+    },
+    "show": {
+      "title": "Supernatural",
+      "year": 2005,
+      "ids": {
+        "trakt": 1611,
+        "slug": "supernatural",
+        "tvdb": 78901,
+        "imdb": "tt0460681",
+        "tmdb": 1622,
+        "tvrage": null
+      },
+      "aired_episodes": 327
+    }
+  },
+  {
+    "rated_at": "2025-11-26T15:31:36.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 107384,
+        "tvdb": 640993,
+        "tmdb": 64467,
+        "tvrage": null
+      },
+      "aired_episodes": 6
+    },
+    "show": {
+      "title": "The Night Manager",
+      "year": 2016,
+      "ids": {
+        "trakt": 94686,
+        "slug": "the-night-manager",
+        "tvdb": 290508,
+        "imdb": "tt1399664",
+        "tmdb": 61859,
+        "tvrage": null
+      },
+      "aired_episodes": 12
+    }
+  },
+  {
+    "rated_at": "2025-10-19T10:18:54.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 3441,
+        "tvdb": 28156,
+        "tmdb": 3566,
+        "tvrage": null
+      },
+      "aired_episodes": 13
+    },
+    "show": {
+      "title": "Mad Men",
+      "year": 2007,
+      "ids": {
+        "trakt": 1099,
+        "slug": "mad-men",
+        "tvdb": 80337,
+        "imdb": "tt0804503",
+        "tmdb": 1104,
+        "tvrage": null
+      },
+      "aired_episodes": 92
+    }
+  },
+  {
+    "rated_at": "2025-10-05T07:14:11.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 315890,
+        "tvdb": 2189120,
+        "tmdb": 327463,
+        "tvrage": null
+      },
+      "aired_episodes": 7
+    },
+    "show": {
+      "title": "The Terminal List: Dark Wolf",
+      "year": 2025,
+      "ids": {
+        "trakt": 202250,
+        "slug": "the-terminal-list-dark-wolf",
+        "tvdb": 464185,
+        "imdb": "tt26576161",
+        "tmdb": 219760,
+        "tvrage": null
+      },
+      "aired_episodes": 7
+    }
+  },
+  {
+    "rated_at": "2025-09-05T16:47:53.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 394490,
+        "tvdb": 2131394,
+        "tmdb": 397367,
+        "tvrage": null
+      },
+      "aired_episodes": 13
+    },
+    "show": {
+      "title": "Countdown",
+      "year": 2025,
+      "ids": {
+        "trakt": 243339,
+        "slug": "countdown-2025",
+        "tvdb": 450932,
+        "imdb": "tt32559610",
+        "tmdb": 256317,
+        "tvrage": null
+      },
+      "aired_episodes": 13
+    }
+  },
+  {
+    "rated_at": "2025-09-05T15:54:49.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 404720,
+        "tvdb": 2138589,
+        "tmdb": 403778,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Dexter: Resurrection",
+      "year": 2025,
+      "ids": {
+        "trakt": 249647,
+        "slug": "dexter-resurrection",
+        "tvdb": 452595,
+        "imdb": "tt33043892",
+        "tmdb": 259909,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    }
+  },
+  {
+    "rated_at": "2025-09-04T19:21:25.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 235239,
+        "tvdb": 1913614,
+        "tmdb": 186250,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "The Terminal List",
+      "year": 2022,
+      "ids": {
+        "trakt": 170081,
+        "slug": "the-terminal-list",
+        "tvdb": 399917,
+        "imdb": "tt11743610",
+        "tmdb": 120911,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    }
+  },
+  {
+    "rated_at": "2025-06-28T20:24:13.000Z",
+    "rating": 6,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 406952,
+        "tvdb": 2172681,
+        "tmdb": 405376,
+        "tvrage": null
+      },
+      "aired_episodes": 7
+    },
+    "show": {
+      "title": "The Last of Us",
+      "year": 2023,
+      "ids": {
+        "trakt": 158947,
+        "slug": "the-last-of-us",
+        "tvdb": 392256,
+        "imdb": "tt3581920",
+        "tmdb": 100088,
+        "tvrage": null
+      },
+      "aired_episodes": 16
+    }
+  },
+  {
+    "rated_at": "2025-06-26T17:44:14.000Z",
+    "rating": 5,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 146045,
+        "tvdb": 717154,
+        "tmdb": 119554,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "The OA",
+      "year": 2016,
+      "ids": {
+        "trakt": 113835,
+        "slug": "the-oa",
+        "tvdb": 321060,
+        "imdb": "tt4635282",
+        "tmdb": 69061,
+        "tvrage": null
+      },
+      "aired_episodes": 16
+    }
+  },
+  {
+    "rated_at": "2025-06-25T16:44:26.000Z",
+    "rating": 6,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 136471,
+        "tvdb": 691955,
+        "tmdb": 82773,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "The OA",
+      "year": 2016,
+      "ids": {
+        "trakt": 113835,
+        "slug": "the-oa",
+        "tvdb": 321060,
+        "imdb": "tt4635282",
+        "tmdb": 69061,
+        "tvrage": null
+      },
+      "aired_episodes": 16
+    }
+  },
+  {
+    "rated_at": "2025-05-24T08:26:53.000Z",
+    "rating": 6,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 240800,
+        "tvdb": 1909723,
+        "tmdb": 134965,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "House of the Dragon",
+      "year": 2022,
+      "ids": {
+        "trakt": 154574,
+        "slug": "house-of-the-dragon",
+        "tvdb": 371572,
+        "imdb": "tt11198330",
+        "tmdb": 94997,
+        "tvrage": null
+      },
+      "aired_episodes": 18
+    }
+  },
+  {
+    "rated_at": "2025-05-02T17:22:14.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 3,
+      "ids": {
+        "trakt": 391263,
+        "tvdb": 2107274,
+        "tmdb": 432260,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "Reacher",
+      "year": 2022,
+      "ids": {
+        "trakt": 155536,
+        "slug": "reacher",
+        "tvdb": 366924,
+        "imdb": "tt9288030",
+        "tmdb": 108978,
+        "tvrage": null
+      },
+      "aired_episodes": 24
+    }
+  },
+  {
+    "rated_at": "2025-03-30T16:09:25.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 307513,
+        "tvdb": 2033513,
+        "tmdb": 319151,
+        "tvrage": null
+      },
+      "aired_episodes": 6
+    },
+    "show": {
+      "title": "American Primeval",
+      "year": 2025,
+      "ids": {
+        "trakt": 200465,
+        "slug": "american-primeval",
+        "tvdb": 428066,
+        "imdb": "tt24069848",
+        "tmdb": 215866,
+        "tvrage": null
+      },
+      "aired_episodes": 6
+    }
+  },
+  {
+    "rated_at": "2025-03-28T19:48:30.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 324357,
+        "tvdb": 2136511,
+        "tmdb": 401674,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Severance",
+      "year": 2022,
+      "ids": {
+        "trakt": 154997,
+        "slug": "severance",
+        "tvdb": 371980,
+        "imdb": "tt11280740",
+        "tmdb": 95396,
+        "tvrage": null
+      },
+      "aired_episodes": 19
+    }
+  },
+  {
+    "rated_at": "2025-03-27T11:27:35.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 316215,
+        "tvdb": 2046087,
+        "tmdb": 327790,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Dexter: Original Sin",
+      "year": 2024,
+      "ids": {
+        "trakt": 202335,
+        "slug": "dexter-original-sin",
+        "tvdb": 430780,
+        "imdb": "tt32252772",
+        "tmdb": 219937,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    }
+  },
+  {
+    "rated_at": "2025-02-13T16:01:19.000Z",
+    "rating": 6,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 295399,
+        "tvdb": 2005488,
+        "tmdb": 125731,
+        "tvrage": null
+      },
+      "aired_episodes": 6
+    },
+    "show": {
+      "title": "Dune: Prophecy",
+      "year": 2024,
+      "ids": {
+        "trakt": 152957,
+        "slug": "dune-prophecy",
+        "tvdb": 367118,
+        "imdb": "tt10466872",
+        "tmdb": 90228,
+        "tvrage": null
+      },
+      "aired_episodes": 6
+    }
+  },
+  {
+    "rated_at": "2025-02-08T15:39:47.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 3,
+      "ids": {
+        "trakt": 384878,
+        "tvdb": 2125382,
+        "tmdb": 391491,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "FROM",
+      "year": 2022,
+      "ids": {
+        "trakt": 188205,
+        "slug": "from",
+        "tvdb": 401003,
+        "imdb": "tt9813792",
+        "tmdb": 124364,
+        "tvrage": null
+      },
+      "aired_episodes": 30
+    }
+  },
+  {
+    "rated_at": "2025-02-08T15:39:41.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 313280,
+        "tvdb": 2040338,
+        "tmdb": 323757,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "FROM",
+      "year": 2022,
+      "ids": {
+        "trakt": 188205,
+        "slug": "from",
+        "tvdb": 401003,
+        "imdb": "tt9813792",
+        "tmdb": 124364,
+        "tvrage": null
+      },
+      "aired_episodes": 30
+    }
+  },
+  {
+    "rated_at": "2025-02-08T15:39:33.000Z",
+    "rating": 9,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 273017,
+        "tvdb": 1919181,
+        "tmdb": 192632,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "FROM",
+      "year": 2022,
+      "ids": {
+        "trakt": 188205,
+        "slug": "from",
+        "tvdb": 401003,
+        "imdb": "tt9813792",
+        "tmdb": 124364,
+        "tvrage": null
+      },
+      "aired_episodes": 30
+    }
+  },
+  {
+    "rated_at": "2025-02-08T14:47:31.000Z",
+    "rating": 6,
+    "type": "season",
+    "season": {
+      "number": 3,
+      "ids": {
+        "trakt": 129494,
+        "tvdb": 708506,
+        "tmdb": 88639,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Bloodline",
+      "year": 2015,
+      "ids": {
+        "trakt": 81282,
+        "slug": "bloodline",
+        "tvdb": 287314,
+        "imdb": "tt3520702",
+        "tmdb": 61986,
+        "tvrage": null
+      },
+      "aired_episodes": 33
+    }
+  },
+  {
+    "rated_at": "2025-02-08T14:45:39.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 115797,
+        "tvdb": 660777,
+        "tmdb": 75539,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Bloodline",
+      "year": 2015,
+      "ids": {
+        "trakt": 81282,
+        "slug": "bloodline",
+        "tvdb": 287314,
+        "imdb": "tt3520702",
+        "tmdb": 61986,
+        "tvrage": null
+      },
+      "aired_episodes": 33
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:46:25.000Z",
+    "rating": 5,
+    "type": "season",
+    "season": {
+      "number": 3,
+      "ids": {
+        "trakt": 211848,
+        "tvdb": 1823109,
+        "tmdb": 151853,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "Dark",
+      "year": 2017,
+      "ids": {
+        "trakt": 123775,
+        "slug": "dark",
+        "tvdb": 334824,
+        "imdb": "tt5753856",
+        "tmdb": 70523,
+        "tvrage": null
+      },
+      "aired_episodes": 26
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:46:19.000Z",
+    "rating": 6,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 188969,
+        "tvdb": 808053,
+        "tmdb": 124476,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "Dark",
+      "year": 2017,
+      "ids": {
+        "trakt": 123775,
+        "slug": "dark",
+        "tvdb": 334824,
+        "imdb": "tt5753856",
+        "tmdb": 70523,
+        "tvrage": null
+      },
+      "aired_episodes": 26
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:46:10.000Z",
+    "rating": 9,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 151470,
+        "tvdb": 730976,
+        "tmdb": 85712,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Dark",
+      "year": 2017,
+      "ids": {
+        "trakt": 123775,
+        "slug": "dark",
+        "tvdb": 334824,
+        "imdb": "tt5753856",
+        "tmdb": 70523,
+        "tvrage": null
+      },
+      "aired_episodes": 26
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:45:18.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 250341,
+        "tvdb": 1933977,
+        "tmdb": 161571,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "Reacher",
+      "year": 2022,
+      "ids": {
+        "trakt": 155536,
+        "slug": "reacher",
+        "tvdb": 366924,
+        "imdb": "tt9288030",
+        "tmdb": 108978,
+        "tvrage": null
+      },
+      "aired_episodes": 24
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:45:00.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 340492,
+        "tvdb": 2001197,
+        "tmdb": 364732,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "Reacher",
+      "year": 2022,
+      "ids": {
+        "trakt": 155536,
+        "slug": "reacher",
+        "tvdb": 366924,
+        "imdb": "tt9288030",
+        "tmdb": 108978,
+        "tvrage": null
+      },
+      "aired_episodes": 24
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:43:57.000Z",
+    "rating": 9,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 402288,
+        "tvdb": 2087050,
+        "tmdb": 404198,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Silo",
+      "year": 2023,
+      "ids": {
+        "trakt": 180770,
+        "slug": "silo",
+        "tvdb": 403245,
+        "imdb": "tt14688458",
+        "tmdb": 125988,
+        "tvrage": null
+      },
+      "aired_episodes": 20
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:43:27.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 257490,
+        "tvdb": 1928276,
+        "tmdb": 196076,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Silo",
+      "year": 2023,
+      "ids": {
+        "trakt": 180770,
+        "slug": "silo",
+        "tvdb": 403245,
+        "imdb": "tt14688458",
+        "tmdb": 125988,
+        "tvrage": null
+      },
+      "aired_episodes": 20
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:40:28.000Z",
+    "rating": 5,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 16997,
+        "tvdb": 6029,
+        "tmdb": 16510,
+        "tvrage": null
+      },
+      "aired_episodes": 36
+    },
+    "show": {
+      "title": "The Twilight Zone",
+      "year": 1959,
+      "ids": {
+        "trakt": 6318,
+        "slug": "the-twilight-zone-1959",
+        "tvdb": 73587,
+        "imdb": "tt0052520",
+        "tmdb": 6357,
+        "tvrage": null
+      },
+      "aired_episodes": 156
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:36:02.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 264882,
+        "tvdb": 1944369,
+        "tmdb": 203126,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "The Night Agent",
+      "year": 2023,
+      "ids": {
+        "trakt": 184471,
+        "slug": "the-night-agent",
+        "tvdb": 407281,
+        "imdb": "tt13918776",
+        "tmdb": 129552,
+        "tvrage": null
+      },
+      "aired_episodes": 30
+    }
+  },
+  {
+    "rated_at": "2025-01-27T16:30:16.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 86508,
+        "tvdb": 600915,
+        "tmdb": 64816,
+        "tvrage": null
+      },
+      "aired_episodes": 13
+    },
+    "show": {
+      "title": "Bloodline",
+      "year": 2015,
+      "ids": {
+        "trakt": 81282,
+        "slug": "bloodline",
+        "tvdb": 287314,
+        "imdb": "tt3520702",
+        "tmdb": 61986,
+        "tvrage": null
+      },
+      "aired_episodes": 33
+    }
+  },
+  {
+    "rated_at": "2025-01-26T12:36:01.000Z",
+    "rating": 7,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 57904,
+        "tvdb": 519839,
+        "tmdb": 62271,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Wayward Pines",
+      "year": 2015,
+      "ids": {
+        "trakt": 53085,
+        "slug": "wayward-pines",
+        "tvdb": 269750,
+        "imdb": "tt2618986",
+        "tmdb": 53425,
+        "tvrage": null
+      },
+      "aired_episodes": 20
+    }
+  },
+  {
+    "rated_at": "2025-01-26T12:34:22.000Z",
+    "rating": 5,
+    "type": "season",
+    "season": {
+      "number": 2,
+      "ids": {
+        "trakt": 108916,
+        "tvdb": 646672,
+        "tmdb": 72040,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Better Call Saul",
+      "year": 2015,
+      "ids": {
+        "trakt": 59660,
+        "slug": "better-call-saul",
+        "tvdb": 273181,
+        "imdb": "tt3032476",
+        "tmdb": 60059,
+        "tvrage": null
+      },
+      "aired_episodes": 63
+    }
+  },
+  {
+    "rated_at": "2025-01-26T12:34:12.000Z",
+    "rating": 5,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 61091,
+        "tvdb": 529396,
+        "tmdb": 60223,
+        "tvrage": null
+      },
+      "aired_episodes": 10
+    },
+    "show": {
+      "title": "Better Call Saul",
+      "year": 2015,
+      "ids": {
+        "trakt": 59660,
+        "slug": "better-call-saul",
+        "tvdb": 273181,
+        "imdb": "tt3032476",
+        "tmdb": 60059,
+        "tvrage": null
+      },
+      "aired_episodes": 63
+    }
+  },
+  {
+    "rated_at": "2025-01-20T09:42:43.000Z",
+    "rating": 8,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 236735,
+        "tvdb": 1971742,
+        "tmdb": 135726,
+        "tvrage": null
+      },
+      "aired_episodes": 9
+    },
+    "show": {
+      "title": "Severance",
+      "year": 2022,
+      "ids": {
+        "trakt": 154997,
+        "slug": "severance",
+        "tvdb": 371980,
+        "imdb": "tt11280740",
+        "tmdb": 95396,
+        "tvrage": null
+      },
+      "aired_episodes": 19
+    }
+  },
+  {
+    "rated_at": "2025-01-20T09:40:36.000Z",
+    "rating": 9,
+    "type": "season",
+    "season": {
+      "number": 1,
+      "ids": {
+        "trakt": 56130,
+        "tvdb": 522572,
+        "tmdb": 59780,
+        "tvrage": null
+      },
+      "aired_episodes": 8
+    },
+    "show": {
+      "title": "True Detective",
+      "year": 2014,
+      "ids": {
+        "trakt": 46375,
+        "slug": "true-detective",
+        "tvdb": 270633,
+        "imdb": "tt2356777",
+        "tmdb": 46648,
+        "tvrage": null
+      },
+      "aired_episodes": 30
+    }
+  }
+]

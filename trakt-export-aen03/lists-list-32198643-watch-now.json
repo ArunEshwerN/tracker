@@ -1,0 +1,1795 @@
+[
+  {
+    "rank": 1,
+    "id": 1304624067,
+    "listed_at": "2025-08-20T08:22:46.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0086034",
+        "plex": {
+          "guid": "5d77682854c0f0001f301de4",
+          "slug": "octopussy"
+        },
+        "slug": "octopussy-1983",
+        "tmdb": 700,
+        "trakt": 572
+      },
+      "year": 1983,
+      "title": "Octopussy",
+      "votes": 4447,
+      "colors": {
+        "poster": [
+          "#FAF7F4",
+          "#6D3627"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/572/logos/medium/487ac504ed.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/572/thumbs/medium/c6fb9fb81f.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/572/banners/medium/d2ba23c336.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/572/fanarts/medium/095fc1c3c3.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/572/posters/medium/daf2c3f1b9.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/572/cleararts/medium/35c26ae2fb.png.webp"
+        ]
+      },
+      "rating": 6.681807994842529,
+      "status": "released",
+      "country": "gb",
+      "runtime": 131,
+      "tagline": "James Bond’s all time high!",
+      "trailer": "https://youtube.com/watch?v=q1hLWZzgZvU",
+      "homepage": "https://mgm.com/movies/octopussy",
+      "language": "en",
+      "overview": "James Bond is sent to investigate after a fellow “00” agent is found dead with a priceless Indian Fabergé egg. Bond follows the mystery and uncovers a smuggling scandal and a Russian General who wants to provoke a new World War.",
+      "released": "1983-06-05",
+      "languages": [
+        "de",
+        "en",
+        "ru",
+        "es"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-31T08:32:41.000Z",
+      "after_credits": false,
+      "certification": "PG",
+      "comment_count": 27,
+      "during_credits": false,
+      "original_title": "Octopussy",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 2,
+    "id": 1304624069,
+    "listed_at": "2025-08-20T08:22:48.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0086006",
+        "plex": {
+          "guid": "5d776868594b2b001e68b2ac",
+          "slug": "never-say-never-again"
+        },
+        "slug": "never-say-never-again-1983",
+        "tmdb": 36670,
+        "trakt": 23310
+      },
+      "year": 1983,
+      "title": "Never Say Never Again",
+      "votes": 3296,
+      "colors": {
+        "poster": [
+          "#E2DBCD",
+          "#4B3423"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/023/310/logos/medium/f7585a5977.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/023/310/thumbs/medium/4ebe4a1668.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/023/310/banners/medium/a6eb4b4f4b.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/023/310/fanarts/medium/3f410a5881.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/023/310/posters/medium/a619359fef.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/023/310/cleararts/medium/98de2c58e3.png.webp"
+        ]
+      },
+      "rating": 6.6444172859191895,
+      "status": "released",
+      "country": "gb",
+      "runtime": 134,
+      "tagline": "Sean Connery is James Bond 007",
+      "trailer": "https://youtube.com/watch?v=B9KQmIVnT0o",
+      "homepage": null,
+      "language": "en",
+      "overview": "James Bond returns as the secret agent 007 to battle the evil organization SPECTRE. Bond must defeat Largo, who has stolen two atomic warheads for nuclear blackmail. But Bond has an ally in Largo's girlfriend, the willowy Domino, who falls for Bond and seeks revenge.",
+      "released": "1983-12-15",
+      "languages": [
+        "en",
+        "fr",
+        "ar",
+        "es"
+      ],
+      "subgenres": [
+        "spy",
+        "video-game"
+      ],
+      "updated_at": "2026-03-30T16:55:20.000Z",
+      "after_credits": false,
+      "certification": "PG",
+      "comment_count": 17,
+      "during_credits": false,
+      "original_title": "Never Say Never Again",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 3,
+    "id": 1304624070,
+    "listed_at": "2025-08-20T08:22:50.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0090264",
+        "plex": {
+          "guid": "5d7768282e80df001ebdcebe",
+          "slug": "a-view-to-a-kill"
+        },
+        "slug": "a-view-to-a-kill-1985",
+        "tmdb": 707,
+        "trakt": 579
+      },
+      "year": 1985,
+      "title": "A View to a Kill",
+      "votes": 4362,
+      "colors": {
+        "poster": [
+          "#C0C6DD",
+          "#5E496A"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/579/logos/medium/98a7d11ec0.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/579/thumbs/medium/5e0c03d5a8.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/579/banners/medium/a3760bc0db.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/579/fanarts/medium/e4a89062ee.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/579/posters/medium/6a1a1d9805.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/579/cleararts/medium/0e053b87b5.png.webp"
+        ]
+      },
+      "rating": 6.6068315505981445,
+      "status": "released",
+      "country": "gb",
+      "runtime": 131,
+      "tagline": "Has James Bond finally met his match?",
+      "trailer": "https://youtube.com/watch?v=pxQS8iAlr9w",
+      "homepage": "https://mgm.com/movies/a-view-to-a-kill",
+      "language": "en",
+      "overview": "A newly-developed microchip designed by Zorin Industries for the British Government that can survive the electromagnetic radiation caused by a nuclear explosion has landed in the hands of the KGB. James Bond must find out how and why. His suspicions soon lead him to big industry leader Max Zorin who forms a plan to destroy his only competition in Silicon Valley by triggering a massive earthquake in the San Francisco Bay.",
+      "released": "1985-06-12",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "terrorism",
+        "eiffel-tower-paris",
+        "snow",
+        "earthquake",
+        "secret-identity",
+        "villain"
+      ],
+      "updated_at": "2026-03-31T08:33:10.000Z",
+      "after_credits": false,
+      "certification": "PG",
+      "comment_count": 25,
+      "during_credits": false,
+      "original_title": "A View to a Kill",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 4,
+    "id": 1304624231,
+    "listed_at": "2025-08-20T08:22:52.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0093428",
+        "plex": {
+          "guid": "5d7768287e9a3c0020c6ad26",
+          "slug": "the-living-daylights"
+        },
+        "slug": "the-living-daylights-1987",
+        "tmdb": 708,
+        "trakt": 580
+      },
+      "year": 1987,
+      "title": "The Living Daylights",
+      "votes": 4192,
+      "colors": {
+        "poster": [
+          "#D4A69A",
+          "#1F0F11"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/580/logos/medium/165ff7d80b.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/580/thumbs/medium/3f7b709463.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/580/banners/medium/8f3e7f03dc.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/580/fanarts/medium/55b036b5a8.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/580/posters/medium/2f2b887ba7.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/580/cleararts/medium/43ef730d99.png.webp"
+        ]
+      },
+      "rating": 6.851622104644775,
+      "status": "released",
+      "country": "gb",
+      "runtime": 130,
+      "tagline": "The new James Bond...living on the edge.",
+      "trailer": "https://youtube.com/watch?v=2m7VT6zXCmE",
+      "homepage": "https://mgm.com/movies/the-living-daylights",
+      "language": "en",
+      "overview": "After a defecting Russian general reveals a plot to assassinate foreign spies, James Bond is assigned a secret mission to dispatch the new head of the KGB to prevent an escalation of tensions between the Soviet Union and the West.",
+      "released": "1987-06-29",
+      "languages": [
+        "en",
+        "ar",
+        "fr",
+        "de",
+        "ru",
+        "cs",
+        "sk"
+      ],
+      "subgenres": [
+        "escape",
+        "prison",
+        "spy",
+        "orchestra",
+        "secret-identity",
+        "villain"
+      ],
+      "updated_at": "2026-03-31T08:32:41.000Z",
+      "after_credits": false,
+      "certification": "PG",
+      "comment_count": 23,
+      "during_credits": false,
+      "original_title": "The Living Daylights",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 5,
+    "id": 1304624234,
+    "listed_at": "2025-08-20T08:22:54.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0097742",
+        "plex": {
+          "guid": "5d776d18ad5437001f7cd193",
+          "slug": "licence-to-kill-1989"
+        },
+        "slug": "licence-to-kill-1989",
+        "tmdb": 709,
+        "trakt": 581
+      },
+      "year": 1989,
+      "title": "Licence to Kill",
+      "votes": 4248,
+      "colors": {
+        "poster": [
+          "#F5F1F2",
+          "#853A39"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/581/logos/medium/c2dad66afd.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/581/thumbs/medium/301b8a8413.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/581/banners/medium/d00878260c.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/581/fanarts/medium/770f25b183.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/581/posters/medium/0fd4d97d5e.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/581/cleararts/medium/e913363b65.png.webp"
+        ]
+      },
+      "rating": 6.859933853149414,
+      "status": "released",
+      "country": "gb",
+      "runtime": 133,
+      "tagline": "James Bond is out on his own and out for revenge.",
+      "trailer": "https://youtube.com/watch?v=cebTl_S2dJw",
+      "homepage": "https://mgm.com/movies/licence-to-kill",
+      "language": "en",
+      "overview": "After capturing the notorious drug lord Franz Sanchez, Bond's close friend and former CIA agent Felix Leiter is left for dead and his wife is murdered. Bond goes rogue and seeks vengeance on those responsible, as he infiltrates Sanchez's organization from the inside.",
+      "released": "1989-06-13",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "subgenres": [
+        "corruption",
+        "secret-identity"
+      ],
+      "updated_at": "2026-03-31T08:33:31.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 26,
+      "during_credits": false,
+      "original_title": "Licence to Kill",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 6,
+    "id": 1304624281,
+    "listed_at": "2025-08-20T08:22:56.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0113189",
+        "plex": {
+          "guid": "5d77682854c0f0001f301de7",
+          "slug": "goldeneye"
+        },
+        "slug": "goldeneye-1995",
+        "tmdb": 710,
+        "trakt": 582
+      },
+      "year": 1995,
+      "title": "GoldenEye",
+      "votes": 9309,
+      "colors": {
+        "poster": [
+          "#D8B2A2",
+          "#0E1F34"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/582/logos/medium/8fc0abdf67.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/582/thumbs/medium/1edae8e5be.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/582/banners/medium/2996161035.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/582/fanarts/medium/5b5b88d065.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/582/posters/medium/f0815b5583.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/582/cleararts/medium/2c9d958e3d.png.webp"
+        ]
+      },
+      "rating": 7.332366466522217,
+      "status": "released",
+      "country": "gb",
+      "runtime": 130,
+      "tagline": "No limits. No fears. No substitutes.",
+      "trailer": "https://youtube.com/watch?v=Ym5EIygd89M",
+      "homepage": "https://mgm.com/movies/goldeneye",
+      "language": "en",
+      "overview": "When a powerful satellite system falls into the hands of Alec Trevelyan, AKA Agent 006, a former ally-turned-enemy, only James Bond can save the world from a dangerous space weapon that -- in one short pulse -- could destroy the earth! As Bond squares off against his former compatriot, he also battles Xenia Onatopp, an assassin who uses pleasure as her ultimate weapon.",
+      "released": "1995-11-23",
+      "languages": [
+        "en",
+        "ru",
+        "es"
+      ],
+      "subgenres": [
+        "secret-identity"
+      ],
+      "updated_at": "2026-03-30T16:47:41.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 33,
+      "during_credits": false,
+      "original_title": "GoldenEye",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 7,
+    "id": 1304624307,
+    "listed_at": "2025-08-20T08:22:59.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0120347",
+        "plex": {
+          "guid": "5d776827103a2d001f564487",
+          "slug": "tomorrow-never-dies"
+        },
+        "slug": "tomorrow-never-dies-1997",
+        "tmdb": 714,
+        "trakt": 586
+      },
+      "year": 1997,
+      "title": "Tomorrow Never Dies",
+      "votes": 7218,
+      "colors": {
+        "poster": [
+          "#B7B4AC",
+          "#242D36"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/586/logos/medium/ab6c920c3c.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/586/thumbs/medium/5ffc7c0322.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/586/banners/medium/8f24015a2a.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/586/fanarts/medium/3c09eaf64e.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/586/posters/medium/5a8805045b.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/586/cleararts/medium/cb82f0eb49.png.webp"
+        ]
+      },
+      "rating": 6.776530742645264,
+      "status": "released",
+      "country": "gb",
+      "runtime": 119,
+      "tagline": "Yesterday is a memory. Today is history. Tomorrow is in the hands of one man.",
+      "trailer": "https://youtube.com/watch?v=QP1FMpIo-uQ",
+      "homepage": "https://mgm.com/movies/tomorrow-never-dies",
+      "language": "en",
+      "overview": "A deranged media mogul is staging international incidents to pit the world's superpowers against each other. Now James Bond must take on this evil mastermind in an adrenaline-charged battle to end his reign of terror and prevent global pandemonium.",
+      "released": "1997-12-11",
+      "languages": [
+        "de",
+        "en",
+        "da",
+        "zh",
+        "zh"
+      ],
+      "subgenres": [
+        "spy",
+        "manipulation-of-the-media",
+        "news-broadcaster",
+        "china"
+      ],
+      "updated_at": "2026-03-30T17:34:29.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 24,
+      "during_credits": false,
+      "original_title": "Tomorrow Never Dies",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 8,
+    "id": 1304624314,
+    "listed_at": "2025-08-20T08:23:00.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0143145",
+        "plex": {
+          "guid": "5d77686954c0f0001f308069",
+          "slug": "the-world-is-not-enough"
+        },
+        "slug": "the-world-is-not-enough-1999",
+        "tmdb": 36643,
+        "trakt": 23290
+      },
+      "year": 1999,
+      "title": "The World Is Not Enough",
+      "votes": 6715,
+      "colors": {
+        "poster": [
+          "#A6A08C",
+          "#282A2B"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/023/290/logos/medium/26eb7c9bab.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/023/290/thumbs/medium/0a6f688d71.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/023/290/banners/medium/a403b7dea5.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/023/290/fanarts/medium/3d7893bda3.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/023/290/posters/medium/19f69ae398.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/023/290/cleararts/medium/afbfd22c82.png.webp"
+        ]
+      },
+      "rating": 6.710350036621094,
+      "status": "released",
+      "country": "gb",
+      "runtime": 128,
+      "tagline": "As the countdown begins for the new millennium there is still one number you can always count on.",
+      "trailer": "https://youtube.com/watch?v=Mc-ZkzZrfIQ",
+      "homepage": "https://mgm.com/movies/the-world-is-not-enough",
+      "language": "en",
+      "overview": "Greed, revenge, world dominance and high-tech terrorism – it's all in a day's work for Bond, who's on a mission to protect a beautiful oil heiress from a notorious terrorist. In a race against time that culminates in a dramatic submarine showdown, Bond works to defuse the international power struggle that has the world's oil supply hanging in the balance.",
+      "released": "1999-11-26",
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "subgenres": [
+        "submarine"
+      ],
+      "updated_at": "2026-03-31T08:35:35.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 18,
+      "during_credits": false,
+      "original_title": "The World Is Not Enough",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 9,
+    "id": 1304624337,
+    "listed_at": "2025-08-20T08:23:02.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0246460",
+        "plex": {
+          "guid": "5d7768680ab244002006d25a",
+          "slug": "die-another-day"
+        },
+        "slug": "die-another-day-2002",
+        "tmdb": 36669,
+        "trakt": 23309
+      },
+      "year": 2002,
+      "title": "Die Another Day",
+      "votes": 7922,
+      "colors": {
+        "poster": [
+          "#DAE3E5",
+          "#455058"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/023/309/logos/medium/0f8b463314.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/023/309/thumbs/medium/70cabb3313.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/023/309/banners/medium/de6a5d399b.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/023/309/fanarts/medium/40e093ebff.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/023/309/posters/medium/a5d3ffceec.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/023/309/cleararts/medium/9b4ce44d01.png.webp"
+        ]
+      },
+      "rating": 6.510729789733887,
+      "status": "released",
+      "country": "gb",
+      "runtime": 133,
+      "tagline": "He's never been cooler.",
+      "trailer": "https://youtube.com/watch?v=GTznf1x4khc",
+      "homepage": "https://mgm.com/movies/die-another-day",
+      "language": "en",
+      "overview": "James Bond is sent to investigate the connection between a North Korean terrorist and a diamond mogul, who is funding the development of an international space weapon.",
+      "released": "2002-11-17",
+      "languages": [
+        "en",
+        "ko",
+        "zh",
+        "de",
+        "es",
+        "is",
+        "it"
+      ],
+      "subgenres": [
+        "spy",
+        "espionage",
+        "torture",
+        "post-traumatic-stress-disorder-ptsd"
+      ],
+      "updated_at": "2026-03-31T08:32:41.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 27,
+      "during_credits": false,
+      "original_title": "Die Another Day",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 10,
+    "id": 1304624418,
+    "listed_at": "2025-08-20T08:23:04.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0381061",
+        "plex": {
+          "guid": "5d7768686f4521001eaa5cac",
+          "slug": "casino-royale-2006"
+        },
+        "slug": "casino-royale-2006",
+        "tmdb": 36557,
+        "trakt": 23217
+      },
+      "year": 2006,
+      "title": "Casino Royale",
+      "votes": 26097,
+      "colors": {
+        "poster": [
+          "#C5C6BA",
+          "#0A1A1E"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/023/217/logos/medium/19151a5ec9.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/023/217/thumbs/medium/4489067887.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/023/217/banners/medium/fa92730c40.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/023/217/fanarts/medium/88f37e0aa1.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/023/217/posters/medium/b7de07f46c.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/023/217/cleararts/medium/3250546449.png.webp"
+        ]
+      },
+      "rating": 7.919914245605469,
+      "status": "released",
+      "country": "gb",
+      "runtime": 144,
+      "tagline": "Everyone has a past. Every legend has a beginning.",
+      "trailer": "https://youtube.com/watch?v=U4NT78c-pYs",
+      "homepage": "https://mgm.com/movies/casino-royale-2006",
+      "language": "en",
+      "overview": "Le Chiffre, a banker to the world's terrorists, is scheduled to participate in a high-stakes poker game in Montenegro, where he intends to use his winnings to establish his financial grip on the terrorist market. M sends Bond—on his maiden mission as a 00 Agent—to attend this game and prevent Le Chiffre from winning. With the help of Vesper Lynd and Felix Leiter, Bond enters the most important poker game in his already dangerous career.",
+      "released": "2006-11-15",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "subgenres": [
+        "spy",
+        "terrorism",
+        "money",
+        "suspenseful",
+        "dramatic",
+        "torture"
+      ],
+      "updated_at": "2026-03-30T16:53:10.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 60,
+      "during_credits": false,
+      "original_title": "Casino Royale",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 11,
+    "id": 1304624420,
+    "listed_at": "2025-08-20T08:23:06.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0830515",
+        "plex": {
+          "guid": "5d776835880197001ec9361b",
+          "slug": "quantum-of-solace"
+        },
+        "slug": "quantum-of-solace-2008",
+        "tmdb": 10764,
+        "trakt": 5927
+      },
+      "year": 2008,
+      "title": "Quantum of Solace",
+      "votes": 16731,
+      "colors": {
+        "poster": [
+          "#D4B89C",
+          "#171114"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/005/927/logos/medium/f6f207371d.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/005/927/thumbs/medium/cc12839f6f.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/005/927/banners/medium/cfb5c59f9d.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/005/927/fanarts/medium/bd35ecc333.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/005/927/posters/medium/4d9eca4a2e.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/005/927/cleararts/medium/eb8db7d0e1.png.webp"
+        ]
+      },
+      "rating": 6.801326751708984,
+      "status": "released",
+      "country": "gb",
+      "runtime": 106,
+      "tagline": "Have Regrets. Get Revenge.",
+      "trailer": "https://youtube.com/watch?v=BBqYaFEWBxI",
+      "homepage": "https://mgm.com/movies/quantum-of-solace",
+      "language": "en",
+      "overview": "Betrayed by Vesper, the woman he loved, 007 fights the urge to make his latest mission personal. Pursuing his determination to uncover the truth, Bond and M interrogate Mr. White, who reveals that the organization that blackmailed Vesper is far more complex and dangerous than anyone had imagined.",
+      "released": "2008-10-31",
+      "languages": [
+        "en",
+        "es",
+        "it",
+        "fr",
+        "de"
+      ],
+      "subgenres": [
+        "intense",
+        "secret-agent",
+        "spy",
+        "undercover",
+        "vibrant"
+      ],
+      "updated_at": "2026-03-31T08:43:18.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 49,
+      "during_credits": false,
+      "original_title": "Quantum of Solace",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 12,
+    "id": 1304624422,
+    "listed_at": "2025-08-20T08:23:08.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt1074638",
+        "plex": {
+          "guid": "5d77686c2e80df001ebe38b3",
+          "slug": "skyfall"
+        },
+        "slug": "skyfall-2012",
+        "tmdb": 37724,
+        "trakt": 24221
+      },
+      "year": 2012,
+      "title": "Skyfall",
+      "votes": 28307,
+      "colors": {
+        "poster": [
+          "#F8F7F7",
+          "#232232"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/024/221/logos/medium/c3cd41ac0e.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/024/221/thumbs/medium/17697f40a1.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/024/221/banners/medium/2a541c5d35.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/024/221/fanarts/medium/1b4524d108.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/024/221/posters/medium/fe3b2b7c6b.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/024/221/cleararts/medium/ad77b33307.png.webp"
+        ]
+      },
+      "rating": 7.747941970825195,
+      "status": "released",
+      "country": "gb",
+      "runtime": 143,
+      "tagline": "Think on your sins.",
+      "trailer": "https://youtube.com/watch?v=YvV3g8hLlyU",
+      "homepage": "https://mgm.com/movies/skyfall",
+      "language": "en",
+      "overview": "When Bond's latest assignment goes gravely wrong, agents around the world are exposed and MI6 headquarters is attacked. While M faces challenges to her authority and position from Gareth Mallory, the new Chairman of the Intelligence and Security Committee, it's up to Bond, aided only by field agent Eve, to locate the mastermind behind the attack.",
+      "released": "2012-10-25",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "intense",
+        "secret-agent",
+        "spy",
+        "killer",
+        "vibrant"
+      ],
+      "updated_at": "2026-03-30T16:58:56.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 104,
+      "during_credits": false,
+      "original_title": "Skyfall",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 13,
+    "id": 1304624519,
+    "listed_at": "2025-08-20T08:23:11.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt2379713",
+        "plex": {
+          "guid": "5d776a377a53e9001e6fdea1",
+          "slug": "spectre"
+        },
+        "slug": "spectre-2015",
+        "tmdb": 206647,
+        "trakt": 128378
+      },
+      "year": 2015,
+      "title": "Spectre",
+      "votes": 25719,
+      "colors": {
+        "poster": [
+          "#CFCED2",
+          "#0F2837"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/128/378/logos/medium/215740b5a5.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/128/378/thumbs/medium/16d7a77249.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/128/378/banners/medium/1ecb685e1d.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/128/378/fanarts/medium/aa37046064.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/128/378/posters/medium/9fe2878776.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/128/378/cleararts/medium/c2f8b0b35a.png.webp"
+        ]
+      },
+      "rating": 6.97363805770874,
+      "status": "released",
+      "country": "gb",
+      "runtime": 148,
+      "tagline": "The Dead Are Alive.",
+      "trailer": "https://youtube.com/watch?v=z4UDNzXD3qA",
+      "homepage": "https://mgm.com/movies/spectre",
+      "language": "en",
+      "overview": "A cryptic message from Bond’s past sends him on a trail to uncover a sinister organization. While M battles political forces to keep the secret service alive, Bond peels back the layers of deceit to reveal the terrible truth behind SPECTRE.",
+      "released": "2015-10-26",
+      "languages": [
+        "fr",
+        "en",
+        "es",
+        "it",
+        "de"
+      ],
+      "subgenres": [
+        "secret-agent",
+        "spy"
+      ],
+      "updated_at": "2026-03-31T08:33:55.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 82,
+      "during_credits": false,
+      "original_title": "Spectre",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 14,
+    "id": 1304624718,
+    "listed_at": "2025-08-20T08:23:13.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt2382320",
+        "plex": {
+          "guid": "5d776bfa23d5a3001f516184",
+          "slug": "no-time-to-die"
+        },
+        "slug": "no-time-to-die-2021",
+        "tmdb": 370172,
+        "trakt": 254935
+      },
+      "year": 2021,
+      "title": "No Time to Die",
+      "votes": 21881,
+      "colors": {
+        "poster": [
+          "#E8DDD3",
+          "#0D0B0B"
+        ]
+      },
+      "genres": [
+        "action",
+        "thriller",
+        "adventure"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/254/935/logos/medium/7a095b72be.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/254/935/thumbs/medium/02ae5846de.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/254/935/banners/medium/c7aa24a4f6.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/254/935/fanarts/medium/1c7f461b02.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/254/935/posters/medium/747ce926e6.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/254/935/cleararts/medium/3d8209ec50.png.webp"
+        ]
+      },
+      "rating": 7.401398658752441,
+      "status": "released",
+      "country": "gb",
+      "runtime": 163,
+      "tagline": "The mission that changes everything begins…",
+      "trailer": "https://youtube.com/watch?v=N_gD9-Oa0fg",
+      "homepage": "https://mgm.com/movies/no-time-to-die",
+      "language": "en",
+      "overview": "Bond has left active service and is enjoying a tranquil life in Jamaica. His peace is short-lived when his old friend Felix Leiter from the CIA turns up asking for help. The mission to rescue a kidnapped scientist turns out to be far more treacherous than expected, leading Bond onto the trail of a mysterious villain armed with dangerous new technology.",
+      "released": "2021-09-30",
+      "languages": [
+        "en",
+        "fr",
+        "it",
+        "ru",
+        "es"
+      ],
+      "subgenres": [
+        "spy",
+        "parent-child-relationship"
+      ],
+      "updated_at": "2026-03-30T17:36:12.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 163,
+      "during_credits": false,
+      "original_title": "No Time to Die",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "so",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 15,
+    "id": 1304626383,
+    "listed_at": "2025-08-20T08:23:57.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt0804503",
+        "plex": {
+          "guid": "5d9c086b1cae62001f74c4c2",
+          "slug": "mad-men"
+        },
+        "slug": "mad-men",
+        "tmdb": 1104,
+        "tvdb": 80337,
+        "trakt": 1099
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "22:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2007,
+      "title": "Mad Men",
+      "votes": 13318,
+      "colors": {
+        "poster": [
+          "#F7E0E0",
+          "#040404"
+        ]
+      },
+      "genres": [
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/001/099/logos/medium/0a196f6551.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/001/099/thumbs/medium/def49d1abf.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/001/099/banners/medium/095a9757c7.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/001/099/fanarts/medium/a8b98bba2c.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/001/099/posters/medium/9eca0a497c.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/001/099/cleararts/medium/5885321bd0.png.webp"
+        ]
+      },
+      "rating": 8.502402305603027,
+      "status": "ended",
+      "country": "us",
+      "network": "AMC",
+      "runtime": 50,
+      "tagline": "Where the truth lies.",
+      "trailer": "https://youtube.com/watch?v=B8b0B2-hvhc",
+      "homepage": "https://www.amc.com/shows/mad-men--1002238",
+      "language": "en",
+      "overview": "Set in 1960-1970 New York, this sexy, stylized and provocative drama follows the lives of the ruthlessly competitive men and women of Madison Avenue advertising.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "historical",
+        "intense",
+        "period-drama",
+        "marriage",
+        "workplace",
+        "1960s",
+        "dark"
+      ],
+      "updated_at": "2026-03-31T08:59:02.000Z",
+      "first_aired": "2007-07-20T02:00:00.000Z",
+      "certification": "TV-14",
+      "comment_count": 66,
+      "aired_episodes": 92,
+      "original_title": "Mad Men",
+      "available_translations": [
+        "ar",
+        "be",
+        "bg",
+        "bs",
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  }
+]

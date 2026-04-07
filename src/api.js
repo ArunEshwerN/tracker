@@ -9,13 +9,21 @@ export const IMG = {
   profile: (path, size = 'w185') => path ? `${IMG_BASE}/${size}${path}` : null,
 };
 
-async function get(endpoint, params = {}) {
+async function get(endpoint, params = {}, retries = 3) {
   const url = new URL(`${BASE}${endpoint}`);
   url.searchParams.set('api_key', API_KEY);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`TMDB ${res.status}: ${endpoint}`);
-  return res.json();
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const res = await fetch(url);
+    if (res.status === 429) {
+      const wait = Math.min(2000 * (attempt + 1), 8000);
+      await new Promise(r => setTimeout(r, wait));
+      continue;
+    }
+    if (!res.ok) throw new Error(`TMDB ${res.status}: ${endpoint}`);
+    return res.json();
+  }
+  throw new Error(`TMDB rate limit exceeded: ${endpoint}`);
 }
 
 export const searchMulti = (q) => q?.length >= 2 ? get('/search/multi', { query: q, include_adult: 'false' }).then(d => d.results.filter(r => r.media_type === 'movie' || r.media_type === 'tv')) : Promise.resolve([]);

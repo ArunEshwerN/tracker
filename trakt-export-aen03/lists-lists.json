@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Watchlist My Taste",
+    "description": "",
+    "privacy": "public",
+    "share_link": "",
+    "type": "personal",
+    "display_numbers": true,
+    "allow_comments": true,
+    "sort_by": "title",
+    "sort_how": "asc",
+    "created_at": "2025-02-02T07:33:30.000Z",
+    "updated_at": "2025-07-01T15:36:28.000Z",
+    "item_count": 12,
+    "comment_count": 0,
+    "likes": 0,
+    "ids": {
+      "slug": "watchlist-my-taste",
+      "trakt": 30559252
+    },
+    "images": {
+      "posters": []
+    },
+    "user": {
+      "ids": {
+        "slug": "aen03",
+        "trakt": 12087914
+      },
+      "images": {
+        "avatar": {
+          "full": "https://media.trakt.tv/images/users/012/087/914/avatars/medium/f36a9bafa9.png"
+        }
+      },
+      "username": "AEN03",
+      "private": false,
+      "deleted": false,
+      "joined_at": "2022-07-12T16:30:07.000Z",
+      "location": "Earth",
+      "about": "Love everything that comes off the screen",
+      "name": "AEN03",
+      "gender": "male",
+      "age": null,
+      "vip": false,
+      "vip_ep": false,
+      "vip_cover_image": null,
+      "director": false
+    },
+    "total_count": 3
+  },
+  {
+    "name": "Unaccounted Movies",
+    "description": "Times before I actually started tracking",
+    "privacy": "private",
+    "share_link": "",
+    "type": "personal",
+    "display_numbers": false,
+    "allow_comments": true,
+    "sort_by": "title",
+    "sort_how": "asc",
+    "created_at": "2025-02-07T06:03:06.000Z",
+    "updated_at": "2025-08-19T13:33:48.000Z",
+    "item_count": 2,
+    "comment_count": 0,
+    "likes": 0,
+    "ids": {
+      "slug": "unaccounted-movies",
+      "trakt": 30597039
+    },
+    "images": {
+      "posters": []
+    },
+    "user": {
+      "ids": {
+        "slug": "aen03",
+        "trakt": 12087914
+      },
+      "images": {
+        "avatar": {
+          "full": "https://media.trakt.tv/images/users/012/087/914/avatars/medium/f36a9bafa9.png"
+        }
+      },
+      "username": "AEN03",
+      "private": false,
+      "deleted": false,
+      "joined_at": "2022-07-12T16:30:07.000Z",
+      "location": "Earth",
+      "about": "Love everything that comes off the screen",
+      "name": "AEN03",
+      "gender": "male",
+      "age": null,
+      "vip": false,
+      "vip_ep": false,
+      "vip_cover_image": null,
+      "director": false
+    },
+    "total_count": 3
+  },
+  {
+    "name": "Watch Now",
+    "description": "",
+    "privacy": "private",
+    "share_link": "",
+    "type": "personal",
+    "display_numbers": false,
+    "allow_comments": true,
+    "sort_by": "rank",
+    "sort_how": "asc",
+    "created_at": "2025-08-20T08:22:15.000Z",
+    "updated_at": "2025-08-24T12:29:41.000Z",
+    "item_count": 15,
+    "comment_count": 0,
+    "likes": 0,
+    "ids": {
+      "slug": "watch-now",
+      "trakt": 32198643
+    },
+    "images": {
+      "posters": []
+    },
+    "user": {
+      "ids": {
+        "slug": "aen03",
+        "trakt": 12087914
+      },
+      "images": {
+        "avatar": {
+          "full": "https://media.trakt.tv/images/users/012/087/914/avatars/medium/f36a9bafa9.png"
+        }
+      },
+      "username": "AEN03",
+      "private": false,
+      "deleted": false,
+      "joined_at": "2022-07-12T16:30:07.000Z",
+      "location": "Earth",
+      "about": "Love everything that comes off the screen",
+      "name": "AEN03",
+      "gender": "male",
+      "age": null,
+      "vip": false,
+      "vip_ep": false,
+      "vip_cover_image": null,
+      "director": false
+    },
+    "total_count": 3
+  }
+]

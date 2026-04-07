@@ -33,16 +33,17 @@ export function init() {
   document.getElementById('h-dividers')?.addEventListener('change', e => { showDividers = e.target.checked; renderList(); });
 }
 
-function getFiltered() {
-  let items = store.getHistory();
+async function getFiltered() {
+  let items = await store.getHistory();
   if (filterType !== 'all') items = items.filter(h => h.mediaType === filterType);
   if (searchQ) items = items.filter(h => (h.title || h.showTitle || '').toLowerCase().includes(searchQ));
   if (sortBy === 'rating') {
-    items = items.map(h => {
+    for (let i = 0; i < items.length; i++) {
+      const h = items[i];
       const isEp = h.mediaType === 'episode';
-      const r = store.getRating(isEp ? h.showTmdbId : h.tmdbId, isEp ? 'tv' : 'movie', isEp ? h.seasonNumber : null, isEp ? h.episodeNumber : null);
-      return { ...h, _rating: r || 0 };
-    });
+      const r = await store.getRating(isEp ? h.showTmdbId : h.tmdbId, isEp ? 'tv' : 'movie', isEp ? h.seasonNumber : null, isEp ? h.episodeNumber : null);
+      items[i] = { ...h, _rating: r || 0 };
+    }
     items.sort((a, b) => sortDir === 'desc' ? b._rating - a._rating : a._rating - b._rating);
   } else {
     items.sort((a, b) => sortDir === 'desc' ? new Date(b.watchedAt) - new Date(a.watchedAt) : new Date(a.watchedAt) - new Date(b.watchedAt));
@@ -72,8 +73,8 @@ function fmtTime(iso) {
     d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
 }
 
-function renderList() {
-  const filtered = getFiltered();
+async function renderList() {
+  const filtered = await getFiltered();
   const days = groupByDay(filtered);
   const totalPages = Math.ceil(days.length / DAYS_PER_PAGE) || 1;
   if (currentPage > totalPages) currentPage = totalPages;
@@ -87,36 +88,36 @@ function renderList() {
   }
 
   container.className = showDividers ? '' : 'history-no-dividers';
-  container.innerHTML = pageDays.map(([dayKey, items]) => {
+  const dayBlocks = [];
+  for (const [dayKey, items] of pageDays) {
     let dayMins = 0;
     items.forEach(h => { dayMins += h.mediaType === 'movie' ? 120 : 45; });
 
-    const cardsHtml = items.map(h => {
+    const cards = [];
+    for (const h of items) {
       const isEp = h.mediaType === 'episode';
       const route = isEp ? `/episode/${h.showTmdbId}/${h.seasonNumber}/${h.episodeNumber}` : `/movie/${h.tmdbId}`;
-      const rating = store.getRating(isEp ? h.showTmdbId : h.tmdbId, isEp ? 'tv' : 'movie', isEp ? h.seasonNumber : null, isEp ? h.episodeNumber : null);
+      const rating = await store.getRating(isEp ? h.showTmdbId : h.tmdbId, isEp ? 'tv' : 'movie', isEp ? h.seasonNumber : null, isEp ? h.episodeNumber : null);
 
-      // Title format: episodes = "SxEP EpisodeName", movies = "Title (Year)"
       let title, subtitle;
       if (isEp) {
         const epName = h.title || '';
         title = `${h.seasonNumber}x${String(h.episodeNumber).padStart(2,'0')} ${escapeHtml(epName)}`;
-        const showCache = store.getCached(h.showTmdbId, 'tv');
+        const showCache = await store.getCached(h.showTmdbId, 'tv');
         const yr = showCache?.first_air_date?.slice(0,4) || '';
         const endYr = showCache?.status === 'Ended' ? showCache?.last_air_date?.slice(0,4) : '';
         subtitle = `${escapeHtml(h.showTitle||'')} (${yr}${endYr?'–'+endYr:'–'})`;
       } else {
-        const movieCache = store.getCached(h.tmdbId, 'movie');
+        const movieCache = await store.getCached(h.tmdbId, 'movie');
         const yr = movieCache?.release_date?.slice(0,4) || '';
         title = `${escapeHtml(h.title || 'Unknown')}${yr ? ' ('+yr+')' : ''}`;
         subtitle = '';
       }
 
-      // Poster resolution
       let posterHtml = '', isLandscape = false;
       if (isEp) {
         isLandscape = true;
-        const showCache = store.getCached(h.showTmdbId, 'tv');
+        const showCache = await store.getCached(h.showTmdbId, 'tv');
         if (h.stillPath) {
           posterHtml = `<img src="${api.IMG.still(h.stillPath)}">`;
         } else if (showCache?.backdrop_path) {
@@ -125,13 +126,13 @@ function renderList() {
           posterHtml = `<img src="${api.IMG.poster(h.posterPath, 'w342')}">`; isLandscape = false;
         } else { posterHtml = `<div class="no-poster" style="aspect-ratio:16/9;font-size:10px">${escapeHtml(h.showTitle || '?')}</div>`; }
       } else {
-        const movieCache = store.getCached(h.tmdbId, 'movie');
+        const movieCache = await store.getCached(h.tmdbId, 'movie');
         const poster = movieCache?.poster_path || h.posterPath;
         if (poster) { posterHtml = `<img src="${api.IMG.poster(poster, 'w342')}">`; }
         else { posterHtml = `<div class="no-poster" style="aspect-ratio:2/3;font-size:10px">${escapeHtml(h.title || '?')}</div>`; }
       }
 
-      return `<div class="history-card ${isLandscape ? 'history-card--landscape' : ''}" data-href="#${route}" data-watch-id="${h.id}">
+      cards.push(`<div class="history-card ${isLandscape ? 'history-card--landscape' : ''}" data-href="#${route}" data-watch-id="${h.id}">
         <div class="history-card__img ${isLandscape ? 'history-card__img--landscape' : 'history-card__img--portrait'}">
           ${posterHtml}
           ${rating ? `<span class="history-card__rating">★${rating}</span>` : ''}
@@ -142,28 +143,27 @@ function renderList() {
           ${subtitle ? `<div class="history-card__badge">${subtitle}</div>` : ''}
           <div class="history-card__time">${fmtTime(h.watchedAt)}</div>
         </div>
-      </div>`;
-    }).join('');
+      </div>`);
+    }
 
-    return `<div class="history-day">
+    dayBlocks.push(`<div class="history-day">
       <div class="history-day__divider">
         <span class="history-day__date">${fmtDayLabel(dayKey)}</span>
         <span class="history-day__runtime">${formatRuntime(dayMins)}</span>
       </div>
-      <div class="history-day__items">${cardsHtml}</div>
-    </div>`;
-  }).join('');
+      <div class="history-day__items">${cards.join('')}</div>
+    </div>`);
+  }
+  container.innerHTML = dayBlocks.join('');
 
-  // History card click to navigate + remove buttons
   container.querySelectorAll('.history-card[data-href]').forEach(card => {
     card.style.cursor = 'pointer';
     card.addEventListener('click', (e) => { if (!e.target.closest('[data-rm]')) location.hash = card.dataset.href.replace('#',''); });
   });
   container.querySelectorAll('[data-rm]').forEach(btn => {
-    btn.addEventListener('click', (e) => { e.stopPropagation(); store.removeWatch(btn.dataset.rm); showToast('Removed','success'); renderList(); });
+    btn.addEventListener('click', async (e) => { e.stopPropagation(); await store.removeWatch(btn.dataset.rm); showToast('Removed','success'); renderList(); });
   });
 
-  // Pagination
   const pagEl = document.getElementById('h-pagination');
   if (totalPages <= 1) { pagEl.innerHTML = ''; return; }
   let pag = `<button class="pagination__btn" ${currentPage===1?'disabled':''} data-p="${currentPage-1}">‹ Prev</button>`;

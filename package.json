@@ -8,6 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "dexie": "^4.4.2",
     "sortablejs": "^1.15.6"
   },
   "devDependencies": {

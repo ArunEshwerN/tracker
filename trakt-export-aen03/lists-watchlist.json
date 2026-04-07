@@ -1,0 +1,5539 @@
+[
+  {
+    "rank": 1,
+    "id": 1258455728,
+    "listed_at": "2025-06-21T12:36:04.000Z",
+    "notes": null,
+    "type": "season",
+    "show": {
+      "ids": {
+        "imdb": "tt11198330",
+        "plex": {
+          "guid": "5e160ed3e68804001e87a7b5",
+          "slug": "house-of-the-dragon"
+        },
+        "slug": "house-of-the-dragon",
+        "tmdb": 94997,
+        "tvdb": 371572,
+        "trakt": 154574
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "21:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2022,
+      "title": "House of the Dragon",
+      "votes": 18344,
+      "colors": {
+        "poster": [
+          "#B3865E",
+          "#2B251A"
+        ]
+      },
+      "genres": [
+        "drama",
+        "action",
+        "adventure",
+        "fantasy"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/154/574/logos/medium/a4fbee64dd.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/154/574/thumbs/medium/191d005d14.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/154/574/banners/medium/c27b2a3723.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/154/574/fanarts/medium/13204ef9dd.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/154/574/posters/medium/5fea83a517.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/154/574/cleararts/medium/a947c90bf5.png.webp"
+        ]
+      },
+      "rating": 8.10079574584961,
+      "status": "returning series",
+      "country": "us",
+      "network": "HBO",
+      "runtime": 62,
+      "tagline": "All must choose.",
+      "trailer": "https://youtube.com/watch?v=DotnJ7tTA34",
+      "homepage": "https://www.hbo.com/house-of-the-dragon",
+      "language": "en",
+      "overview": "The Targaryen dynasty is at the absolute apex of its power, with more than 15 dragons under their yoke. Most empires crumble from such heights. In the case of the Targaryens, their slow fall begins when King Viserys breaks with a century of tradition by naming his daughter Rhaenyra heir to the Iron Throne. But when Viserys later fathers a son, the court is shocked when Rhaenyra retains her status as his heir, and seeds of division sow friction across the realm.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "aggressive",
+        "fantasy-world",
+        "dragon",
+        "absurd",
+        "nostalgic",
+        "suspenseful",
+        "king",
+        "blunt",
+        "giant-monster",
+        "tragic"
+      ],
+      "updated_at": "2026-03-31T12:54:30.000Z",
+      "first_aired": "2022-08-22T01:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 98,
+      "aired_episodes": 18,
+      "original_title": "House of the Dragon",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "so",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "season": {
+      "ids": {
+        "plex": {
+          "guid": "63417f2f802d5b6727d74e0d"
+        },
+        "tmdb": 368014,
+        "tvdb": 2118892,
+        "trakt": 339395
+      },
+      "title": "Season 2",
+      "votes": 3074,
+      "images": {
+        "thumb": [
+          "media.trakt.tv/images/seasons/000/339/395/thumbs/medium/cc6812d686.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/seasons/000/339/395/posters/medium/f2f4f6d84a.jpg.webp"
+        ]
+      },
+      "number": 2,
+      "rating": 7.8936238288879395,
+      "network": null,
+      "overview": "The Dance of the Dragons erupts as Rhaenyra and Aegon II both assert their claims to the Iron Throne, plunging Westeros into a brutal civil war. The season delves into the complexities of loyalty, power, and family as both sides employ dragons and armies to assert dominance. Key events include the tragic assassination of Prince Jaehaerys, escalating the conflict, and the shifting dynamics among key players like Daemon Targaryen and Alicent Hightower. As the war intensifies, the realm witnesses the devastating consequences of ambition and the high cost of succession disputes.",
+      "updated_at": "2026-03-31T13:15:03.000Z",
+      "first_aired": "2024-06-17T01:00:00.000Z",
+      "episode_count": 8,
+      "aired_episodes": 8,
+      "original_title": "Season 2"
+    }
+  },
+  {
+    "rank": 2,
+    "id": 1167554489,
+    "listed_at": "2025-01-31T16:57:14.000Z",
+    "notes": null,
+    "type": "season",
+    "show": {
+      "ids": {
+        "imdb": "tt13918776",
+        "plex": {
+          "guid": "60f9444c9f3e49002d08d6e4",
+          "slug": "the-night-agent"
+        },
+        "slug": "the-night-agent",
+        "tmdb": 129552,
+        "tvdb": 407281,
+        "trakt": 184471
+      },
+      "airs": {
+        "day": "Thursday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2023,
+      "title": "The Night Agent",
+      "votes": 7949,
+      "colors": {
+        "poster": [
+          "#BBAFAB",
+          "#171521"
+        ]
+      },
+      "genres": [
+        "drama",
+        "mystery",
+        "action",
+        "adventure",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/184/471/logos/medium/dd7000c87d.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/184/471/thumbs/medium/8c5ebaee1e.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/184/471/banners/medium/83524abddb.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/184/471/fanarts/medium/26db1a9dea.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/184/471/posters/medium/623cd73b98.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/184/471/cleararts/medium/fb62b0fd5f.png.webp"
+        ]
+      },
+      "rating": 7.728770732879639,
+      "status": "returning series",
+      "country": "us",
+      "network": "Netflix",
+      "runtime": 50,
+      "tagline": "What began with a call became a calling.",
+      "trailer": "https://youtube.com/watch?v=YDbnY9Obsfs",
+      "homepage": "https://www.netflix.com/title/81450827",
+      "language": "en",
+      "overview": "Brought together by a midnight phone call, an FBI agent and a cybersecurity expert must unravel an ever-growing web of political conspiracies.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "aggressive",
+        "conspiracy",
+        "fbi",
+        "political"
+      ],
+      "updated_at": "2026-03-30T15:50:18.000Z",
+      "first_aired": "2023-03-23T07:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 91,
+      "aired_episodes": 30,
+      "original_title": "The Night Agent",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "ms",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tl",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    },
+    "season": {
+      "ids": {
+        "plex": {
+          "guid": "67075be88536a78a21b30c6d"
+        },
+        "tmdb": 422475,
+        "tvdb": 2155895,
+        "trakt": 419991
+      },
+      "title": "Season 2",
+      "votes": 1350,
+      "images": {
+        "thumb": [
+          "media.trakt.tv/images/seasons/000/419/991/thumbs/medium/193c289b90.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/seasons/000/419/991/posters/medium/ec9ab27ea0.jpg.webp"
+        ]
+      },
+      "number": 2,
+      "rating": 7.491851806640625,
+      "network": null,
+      "overview": "The hunt for a CIA agent accused of leaking secrets puts Peter and Rose in the crosshairs of a ruthless intelligence broker and a deadly war criminal.",
+      "updated_at": "2026-03-31T13:19:35.000Z",
+      "first_aired": "2025-01-23T08:00:00.000Z",
+      "episode_count": 10,
+      "aired_episodes": 10,
+      "original_title": "Season 2"
+    }
+  },
+  {
+    "rank": 3,
+    "id": 1167554603,
+    "listed_at": "2025-01-31T16:58:08.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt14186672",
+        "plex": {
+          "guid": "622ac0c4223545ee012ad733",
+          "slug": "landman"
+        },
+        "slug": "landman",
+        "tmdb": 157741,
+        "tvdb": 397424,
+        "trakt": 174314
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2024,
+      "title": "Landman",
+      "votes": 4570,
+      "colors": {
+        "poster": [
+          "#B27549",
+          "#502717"
+        ]
+      },
+      "genres": [
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/174/314/logos/medium/b150316a4e.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/174/314/thumbs/medium/572f0f7e96.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/174/314/banners/medium/7d15dbb146.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/174/314/fanarts/medium/060e8e6708.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/174/314/posters/medium/69d0e3bb7c.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/174/314/cleararts/medium/e438731cbb.png.webp"
+        ]
+      },
+      "rating": 8.240043640136719,
+      "status": "returning series",
+      "country": "us",
+      "network": "Paramount+",
+      "runtime": 55,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=wXzhEhCOlnM",
+      "homepage": "https://www.paramountplus.com/shows/landman",
+      "language": "en",
+      "overview": "Set in the proverbial boomtowns of West-Texas and a modern-day tale of fortune-seeking in the world of oil rigs, the series is an upstairs/downstairs story of roughnecks and wildcat billionaires that are fueling a boom so big it’s reshaping our climate, our economy and our geopolitics.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-30T12:51:32.000Z",
+      "first_aired": "2024-11-17T08:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 74,
+      "aired_episodes": 20,
+      "original_title": "Landman",
+      "available_translations": [
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 4,
+    "id": 1167558889,
+    "listed_at": "2025-01-31T17:13:24.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt4236770",
+        "plex": {
+          "guid": "5d9c08de08fddd001f2a3040",
+          "slug": "yellowstone-2018"
+        },
+        "slug": "yellowstone-2018",
+        "tmdb": 73586,
+        "tvdb": 341164,
+        "trakt": 126995
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "20:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2018,
+      "title": "Yellowstone",
+      "votes": 9831,
+      "colors": {
+        "poster": [
+          "#BBAC98",
+          "#1E1A18"
+        ]
+      },
+      "genres": [
+        "drama",
+        "western"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/126/995/logos/medium/202c6a3112.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/126/995/thumbs/medium/566992453d.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/126/995/banners/medium/caa4bbea93.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/126/995/fanarts/medium/2d936d3bda.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/126/995/posters/medium/290598e856.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/126/995/cleararts/medium/a48293d817.png.webp"
+        ]
+      },
+      "rating": 8.390499114990234,
+      "status": "ended",
+      "country": "us",
+      "network": "Paramount Network",
+      "runtime": 50,
+      "tagline": "My land, my rules.",
+      "trailer": "https://youtube.com/watch?v=suobrMPBLlo",
+      "homepage": "https://www.paramountnetwork.com/shows/yellowstone",
+      "language": "en",
+      "overview": "Follow the violent world of the Dutton family, who controls the largest contiguous ranch in the United States. Led by their patriarch John Dutton, the family defends their property against constant attack by land developers, an Indian reservation, and America’s first National Park.",
+      "languages": [
+        "en",
+        "de"
+      ],
+      "subgenres": [
+        "family-drama",
+        "cattle-ranch",
+        "neo-western",
+        "ranch"
+      ],
+      "updated_at": "2026-03-31T11:41:23.000Z",
+      "first_aired": "2018-06-21T00:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 92,
+      "aired_episodes": 53,
+      "original_title": "Yellowstone",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 5,
+    "id": 1167559168,
+    "listed_at": "2025-01-31T17:15:21.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt13991232",
+        "plex": {
+          "guid": "601e5c786760fb002d5aaebd",
+          "slug": "1883"
+        },
+        "slug": "1883-2021",
+        "tmdb": 118357,
+        "tvdb": 396390,
+        "trakt": 173337
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2021,
+      "title": "1883",
+      "votes": 5268,
+      "colors": {
+        "poster": [
+          "#A89681",
+          "#352D23"
+        ]
+      },
+      "genres": [
+        "drama",
+        "western"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/173/337/logos/medium/d62c432328.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/173/337/thumbs/medium/6d1c53504d.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/173/337/banners/medium/b888ce5a2a.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/173/337/fanarts/medium/ef640af497.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/173/337/posters/medium/33720ca1ce.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/173/337/cleararts/medium/19f370bfb6.png.webp"
+        ]
+      },
+      "rating": 8.396735191345215,
+      "status": "ended",
+      "country": "us",
+      "network": "Paramount+",
+      "runtime": 55,
+      "tagline": "The road west was paved with blood.",
+      "trailer": "https://youtube.com/watch?v=Y2Q7Kwz4fU0",
+      "homepage": "https://www.paramountplus.com/shows/1883",
+      "language": "en",
+      "overview": "Follow the Dutton family as they embark on a journey west through the Great Plains toward the last bastion of untamed America. A stark retelling of Western expansion, and an intense study of one family fleeing poverty to seek a better future in America’s promised land — Montana.",
+      "languages": [
+        "en",
+        "de"
+      ],
+      "subgenres": [
+        "19th-century",
+        "historical",
+        "miniseries",
+        "dramatic",
+        "family-drama",
+        "violence",
+        "frontier",
+        "wild-west",
+        "journey"
+      ],
+      "updated_at": "2026-03-31T13:55:42.000Z",
+      "first_aired": "2021-12-19T08:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 72,
+      "aired_episodes": 10,
+      "original_title": "1883",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 6,
+    "id": 1167559275,
+    "listed_at": "2025-01-31T17:15:33.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt18335752",
+        "plex": {
+          "guid": "6220cd604a7f45ca0eca9821",
+          "slug": "1923"
+        },
+        "slug": "1923-2022",
+        "tmdb": 157744,
+        "tvdb": 416491,
+        "trakt": 193499
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2022,
+      "title": "1923",
+      "votes": 4561,
+      "colors": {
+        "poster": [
+          "#B58E5F",
+          "#451F17"
+        ]
+      },
+      "genres": [
+        "drama",
+        "western"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/193/499/logos/medium/f474861363.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/193/499/thumbs/medium/30a514af2e.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/193/499/banners/medium/7104dd20bb.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/193/499/fanarts/medium/8b29b6bf89.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/193/499/posters/medium/f0277d5e11.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/193/499/cleararts/medium/b929fc47c6.png.webp"
+        ]
+      },
+      "rating": 8.24599838256836,
+      "status": "ended",
+      "country": "us",
+      "network": "Paramount+",
+      "runtime": 58,
+      "tagline": "Defend or die.",
+      "trailer": "https://youtube.com/watch?v=v88e9Dwnqo0",
+      "homepage": "https://www.paramountplus.com/shows/1923",
+      "language": "en",
+      "overview": "Follow a new generation of the Dutton family during the early twentieth century when pandemics, historic drought, the end of Prohibition and the Great Depression all plague the mountain west, and the Duttons who call it home.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "1920s",
+        "cattle-ranch"
+      ],
+      "updated_at": "2026-03-30T12:56:01.000Z",
+      "first_aired": "2022-12-18T08:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 46,
+      "aired_episodes": 15,
+      "original_title": "1923",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ko",
+        "lt",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 7,
+    "id": 1170107336,
+    "listed_at": "2025-02-06T15:17:58.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt6156584",
+        "plex": {
+          "guid": "5d9c08fbe9d5a1001f4ddc76",
+          "slug": "snowpiercer"
+        },
+        "slug": "snowpiercer",
+        "tmdb": 79680,
+        "tvdb": 364928,
+        "trakt": 136863
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "21:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2020,
+      "title": "Snowpiercer",
+      "votes": 5656,
+      "colors": {
+        "poster": [
+          "#8EACC3",
+          "#18273D"
+        ]
+      },
+      "genres": [
+        "fantasy",
+        "science-fiction",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/136/863/logos/medium/cd28d23f8a.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/136/863/thumbs/medium/07a098f5ad.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/136/863/banners/medium/221440e1f5.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/136/863/fanarts/medium/5c515ad74a.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/136/863/posters/medium/6eb02ad8cd.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/136/863/cleararts/medium/046c403dd2.png.webp"
+        ]
+      },
+      "rating": 7.1785712242126465,
+      "status": "ended",
+      "country": "us",
+      "network": "AMC",
+      "runtime": 45,
+      "tagline": "Prepare to brace.",
+      "trailer": "https://youtube.com/watch?v=1e8m6e4BX7g",
+      "homepage": "https://www.amc.com/shows/snowpiercer--1068354",
+      "language": "en",
+      "overview": "More than seven years after the world has become a frozen wasteland, the remnants of humanity inhabit a gigantic, perpetually-moving train that circles the globe as class warfare, social injustice and the politics of survival play out.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "dystopia",
+        "post-apocalyptic-future",
+        "winter",
+        "based-on-graphic-novel",
+        "train"
+      ],
+      "updated_at": "2026-03-31T11:52:41.000Z",
+      "first_aired": "2020-05-18T01:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 53,
+      "aired_episodes": 40,
+      "original_title": "Snowpiercer",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 8,
+    "id": 1163421970,
+    "listed_at": "2025-01-28T11:20:53.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt7395114",
+        "plex": {
+          "guid": "5d776d9bfb0d55001f5a5607",
+          "slug": "the-devil-all-the-time"
+        },
+        "slug": "the-devil-all-the-time-2020",
+        "tmdb": 499932,
+        "trakt": 346736
+      },
+      "year": 2020,
+      "title": "The Devil All the Time",
+      "votes": 6908,
+      "colors": {
+        "poster": [
+          "#F7F4F0",
+          "#6D3319"
+        ]
+      },
+      "genres": [
+        "drama",
+        "thriller",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/346/736/logos/medium/0cce930dfc.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/346/736/thumbs/medium/5d2a20541a.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/346/736/banners/medium/7cbe0f47b6.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/346/736/fanarts/medium/3b0e14343a.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/346/736/posters/medium/3f6ae673b0.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/346/736/cleararts/medium/b036ba0eeb.png.webp"
+        ]
+      },
+      "rating": 6.948465347290039,
+      "status": "released",
+      "country": "us",
+      "runtime": 138,
+      "tagline": "Everyone ends up in the same damned place.",
+      "trailer": "https://youtube.com/watch?v=EIzazUv2gtI",
+      "homepage": "https://www.netflix.com/title/81028870",
+      "language": "en",
+      "overview": "In Knockemstiff, Ohio and its neighboring backwoods, sinister characters converge around young Arvin Russell as he fights the evil forces that threaten him and his family.",
+      "released": "2020-09-11",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "murder",
+        "small-town",
+        "serial-killer",
+        "suicide",
+        "sheriff",
+        "violence"
+      ],
+      "updated_at": "2026-03-31T08:44:52.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 62,
+      "during_credits": false,
+      "original_title": "The Devil All the Time",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 9,
+    "id": 1259312158,
+    "listed_at": "2025-06-22T14:40:12.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt0348914",
+        "plex": {
+          "guid": "5d9c086c46115600200aa2f2",
+          "slug": "deadwood"
+        },
+        "slug": "deadwood",
+        "tmdb": 1406,
+        "tvdb": 72023,
+        "trakt": 1397
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "21:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2004,
+      "title": "Deadwood",
+      "votes": 5726,
+      "colors": {
+        "poster": [
+          "#A6A9AC",
+          "#1C1E24"
+        ]
+      },
+      "genres": [
+        "western",
+        "crime",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/001/397/logos/medium/64f1337cfe.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/001/397/thumbs/medium/cd596d770d.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/001/397/banners/medium/0b4d281b0c.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/001/397/fanarts/medium/a2fb5defbc.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/001/397/posters/medium/6a60bd62c2.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/001/397/cleararts/medium/2752a8ae3a.png.webp"
+        ]
+      },
+      "rating": 8.600244522094727,
+      "status": "canceled",
+      "country": "us",
+      "network": "HBO",
+      "runtime": 50,
+      "tagline": "A hell of a place to make your fortune",
+      "trailer": "https://youtube.com/watch?v=mFIojradr4Y",
+      "homepage": "http://www.hbo.com/deadwood",
+      "language": "en",
+      "overview": "The story of the early days of Deadwood, South Dakota; woven around actual historic events with most of the main characters based on real people. Deadwood starts as a gold mining camp and gradually turns from a lawless wild-west community into an organized wild-west civilized town. The story focuses on the real-life characters Seth Bullock and Al Swearengen.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "19th-century",
+        "historical-drama",
+        "intense",
+        "doctor",
+        "sheriff",
+        "violence",
+        "gold-rush",
+        "outlaw",
+        "saloon",
+        "wild-west"
+      ],
+      "updated_at": "2026-03-31T06:52:26.000Z",
+      "first_aired": "2004-03-22T02:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 29,
+      "aired_episodes": 36,
+      "original_title": "Deadwood",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "my",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 10,
+    "id": 1198566501,
+    "listed_at": "2025-03-20T11:45:30.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0399146",
+        "plex": {
+          "guid": "5d7768246f4521001ea988b0",
+          "slug": "a-history-of-violence"
+        },
+        "slug": "a-history-of-violence-2005",
+        "tmdb": 59,
+        "trakt": 32
+      },
+      "year": 2005,
+      "title": "A History of Violence",
+      "votes": 6871,
+      "colors": {
+        "poster": [
+          "#CFCBC9",
+          "#454849"
+        ]
+      },
+      "genres": [
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/032/logos/medium/f5f4215648.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/032/thumbs/medium/12d16e2538.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/032/banners/medium/f2d6a0232d.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/032/fanarts/medium/31b2d9acf0.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/032/posters/medium/5350656aba.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/032/cleararts/medium/87e6d5d641.png.webp"
+        ]
+      },
+      "rating": 7.270120620727539,
+      "status": "released",
+      "country": "us",
+      "runtime": 96,
+      "tagline": "Tom Stall had the perfect life...until he became a hero.",
+      "trailer": "https://youtube.com/watch?v=jsEcDGKh56U",
+      "homepage": null,
+      "language": "en",
+      "overview": "An average family is thrust into the spotlight after the father commits a seemingly self-defense murder at his diner.",
+      "released": "2005-09-23",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "fight",
+        "hero",
+        "revenge",
+        "robbery",
+        "family-relationships",
+        "lawyer",
+        "marriage",
+        "small-town",
+        "based-on-graphic-novel",
+        "identity"
+      ],
+      "updated_at": "2026-03-30T17:33:50.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 18,
+      "during_credits": false,
+      "original_title": "A History of Violence",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 11,
+    "id": 1198566667,
+    "listed_at": "2025-03-20T11:45:42.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0765443",
+        "plex": {
+          "guid": "5d77682af54112001f5bc446",
+          "slug": "eastern-promises"
+        },
+        "slug": "eastern-promises-2007",
+        "tmdb": 2252,
+        "trakt": 1582
+      },
+      "year": 2007,
+      "title": "Eastern Promises",
+      "votes": 5817,
+      "colors": {
+        "poster": [
+          "#CB8A78",
+          "#0D0D0B"
+        ]
+      },
+      "genres": [
+        "crime",
+        "mystery",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/001/582/logos/medium/a04c7cd5da.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/001/582/thumbs/medium/f32dc6f5af.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/001/582/banners/medium/c7a1b0f526.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/001/582/fanarts/medium/75ef7b75f8.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/001/582/posters/medium/c85f6b4ba4.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/001/582/cleararts/medium/3a0ab57b87.png.webp"
+        ]
+      },
+      "rating": 7.502320766448975,
+      "status": "released",
+      "country": "ca",
+      "runtime": 100,
+      "tagline": "Every sin leaves a mark.",
+      "trailer": "https://youtube.com/watch?v=ifilHp3_dWQ",
+      "homepage": "https://www.focusfeatures.com/easternpromises/",
+      "language": "en",
+      "overview": "A Russian teenager living in London dies during childbirth but leaves clues in her diary that could tie her child to a rape involving a violent Russian mob family.",
+      "released": "2007-09-14",
+      "languages": [
+        "en",
+        "ru",
+        "tr",
+        "uk",
+        "ur"
+      ],
+      "subgenres": [
+        "gangster",
+        "hitman",
+        "intense",
+        "murder",
+        "parent-child-relationship",
+        "orphan",
+        "jealousy",
+        "brutality",
+        "prostitute",
+        "rape"
+      ],
+      "updated_at": "2026-03-30T16:59:31.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 14,
+      "during_credits": false,
+      "original_title": "Eastern Promises",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nb",
+        "nl",
+        "nn",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 12,
+    "id": 1259311710,
+    "listed_at": "2025-06-22T14:39:04.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0074119",
+        "plex": {
+          "guid": "5d7768288718ba001e3120b2",
+          "slug": "all-the-presidents-men"
+        },
+        "slug": "all-the-president-s-men-1976",
+        "tmdb": 891,
+        "trakt": 734
+      },
+      "year": 1976,
+      "title": "All the President's Men",
+      "votes": 3693,
+      "colors": {
+        "poster": [
+          "#E4E4E0",
+          "#171514"
+        ]
+      },
+      "genres": [
+        "drama",
+        "mystery",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/734/logos/medium/4819da5102.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/734/thumbs/medium/4102a9af9d.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/734/banners/medium/cb55e39e03.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/734/fanarts/medium/09dfa60c58.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/734/posters/medium/286272f0fa.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.884105205535889,
+      "status": "released",
+      "country": "us",
+      "runtime": 138,
+      "tagline": "The most devastating detective story of this century.",
+      "trailer": "https://youtube.com/watch?v=k5y8SW2KyTY",
+      "homepage": null,
+      "language": "en",
+      "overview": "During the 1972 elections, two reporters' investigation sheds light on the controversial Watergate scandal that compels President Nixon to resign from his post.",
+      "released": "1976-04-09",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "subgenres": [
+        "conspiracy",
+        "fbi",
+        "politics",
+        "informative"
+      ],
+      "updated_at": "2026-03-30T17:20:09.000Z",
+      "after_credits": false,
+      "certification": "PG",
+      "comment_count": 13,
+      "during_credits": false,
+      "original_title": "All the President's Men",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 13,
+    "id": 1259311829,
+    "listed_at": "2025-06-22T14:39:21.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0052561",
+        "plex": {
+          "guid": "5d77682485719b001f3a0420",
+          "slug": "anatomy-of-a-murder"
+        },
+        "slug": "anatomy-of-a-murder-1959",
+        "tmdb": 93,
+        "trakt": 62
+      },
+      "year": 1959,
+      "title": "Anatomy of a Murder",
+      "votes": 1726,
+      "colors": {
+        "poster": [
+          "#C3705A",
+          "#2A0E09"
+        ]
+      },
+      "genres": [
+        "crime",
+        "drama",
+        "mystery"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/062/logos/medium/439ab517bf.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/062/thumbs/medium/8923848842.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/062/banners/medium/ce7d0f1190.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/062/fanarts/medium/2581fc7aa9.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/062/posters/medium/52eb5c3e0f.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.87775182723999,
+      "status": "released",
+      "country": "us",
+      "runtime": 161,
+      "tagline": "No search of human emotions has ever probed so deeply, so truthfully as… Anatomy of a Murder.",
+      "trailer": "https://youtube.com/watch?v=LwX8NiXv9Hw",
+      "homepage": null,
+      "language": "en",
+      "overview": "Semi-retired Michigan lawyer Paul Biegler takes the case of Army Lt. Manion, who murdered a local innkeeper after his wife claimed that he raped her. Over the course of an extensive trial, Biegler parries with District Attorney Lodwick and out-of-town prosecutor Claude Dancer to set his client free, but his case rests on the victim's mysterious business partner, who's hiding a dark secret.",
+      "released": "1959-07-01",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "black-and-white",
+        "jealousy",
+        "lawyer",
+        "rape",
+        "adultery",
+        "jazz",
+        "judge"
+      ],
+      "updated_at": "2026-03-30T16:53:21.000Z",
+      "after_credits": false,
+      "certification": "NR",
+      "comment_count": 8,
+      "during_credits": false,
+      "original_title": "Anatomy of a Murder",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 14,
+    "id": 1259312408,
+    "listed_at": "2025-06-22T14:40:26.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0116282",
+        "plex": {
+          "guid": "5d7768246f4521001ea988b9",
+          "slug": "fargo"
+        },
+        "slug": "fargo-1996",
+        "tmdb": 275,
+        "trakt": 231
+      },
+      "year": 1996,
+      "title": "Fargo",
+      "votes": 19653,
+      "colors": {
+        "poster": [
+          "#E5E0E2",
+          "#8F2D2D"
+        ]
+      },
+      "genres": [
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/231/logos/medium/6af17e2165.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/231/thumbs/medium/ce0dda317e.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/231/banners/medium/9d8d6c0dd3.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/231/fanarts/medium/cf709389de.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/231/posters/medium/dabbffdb09.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/231/cleararts/medium/b2fd2561c4.png.webp"
+        ]
+      },
+      "rating": 8.01053237915039,
+      "status": "released",
+      "country": "us",
+      "runtime": 98,
+      "tagline": "A homespun murder story.",
+      "trailer": "https://youtube.com/watch?v=aoOZDiswNaw",
+      "homepage": null,
+      "language": "en",
+      "overview": "Jerry, a small-town Minnesota car salesman is bursting at the seams with debt... but he's got a plan. He's going to hire two thugs to kidnap his wife in a scheme to collect a hefty ransom from his wealthy father-in-law. It's going to be a snap and nobody's going to get hurt... until people start dying. Enter Police Chief Marge, a coffee-drinking, parka-wearing - and extremely pregnant - investigator who'll stop at nothing to get her man. And if you think her small-time investigative skills will give the crooks a run for their ransom... you betcha!",
+      "released": "1996-03-08",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "kidnapping",
+        "murder",
+        "police",
+        "dark-comedy",
+        "money",
+        "neo-noir",
+        "cheating",
+        "winter",
+        "police-officer"
+      ],
+      "updated_at": "2026-03-30T17:23:27.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 51,
+      "during_credits": false,
+      "original_title": "Fargo",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 15,
+    "id": 1259312695,
+    "listed_at": "2025-06-22T14:40:54.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0102138",
+        "plex": {
+          "guid": "5d776828961905001eb915fb",
+          "slug": "jfk"
+        },
+        "slug": "jfk-1991",
+        "tmdb": 820,
+        "trakt": 663
+      },
+      "year": 1991,
+      "title": "JFK",
+      "votes": 4042,
+      "colors": {
+        "poster": [
+          "#FDFEFE",
+          "#674556"
+        ]
+      },
+      "genres": [
+        "drama",
+        "history",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/663/logos/medium/c9b5f9ce12.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/663/thumbs/medium/1cf96b0e8d.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/663/banners/medium/af43eb8187.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/663/fanarts/medium/e19413ff7a.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/663/posters/medium/d6f998e6a1.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/663/cleararts/medium/ad0096a644.png.webp"
+        ]
+      },
+      "rating": 7.756803512573242,
+      "status": "released",
+      "country": "us",
+      "runtime": 189,
+      "tagline": "The story that won't go away.",
+      "trailer": "https://youtube.com/watch?v=s8az13Y1rUM",
+      "homepage": null,
+      "language": "en",
+      "overview": "Follows the investigation into the assassination of President John F. Kennedy led by New Orleans district attorney Jim Garrison.",
+      "released": "1991-12-20",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "subgenres": [
+        "central-intelligence-agency-cia",
+        "conspiracy",
+        "death",
+        "investigation",
+        "politics",
+        "1960s",
+        "defiant",
+        "historical-figure",
+        "president",
+        "taunting",
+        "vietnam-war"
+      ],
+      "updated_at": "2026-03-31T08:31:38.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 13,
+      "during_credits": false,
+      "original_title": "JFK",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 16,
+    "id": 1259312775,
+    "listed_at": "2025-06-22T14:41:04.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt7984734",
+        "plex": {
+          "guid": "5d776efd96b655001fe7ad9e",
+          "slug": "the-lighthouse-2019"
+        },
+        "slug": "the-lighthouse-2019",
+        "tmdb": 503919,
+        "trakt": 351214
+      },
+      "year": 2019,
+      "title": "The Lighthouse",
+      "votes": 11809,
+      "colors": {
+        "poster": [
+          "#AFAFAF",
+          "#252525"
+        ]
+      },
+      "genres": [
+        "drama",
+        "fantasy",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/351/214/logos/medium/9d0b0b3745.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/351/214/thumbs/medium/b277505f19.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/351/214/banners/medium/56a399cf45.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/351/214/fanarts/medium/141a9e973b.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/351/214/posters/medium/5e664a383c.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/351/214/cleararts/medium/fe6e3f1467.png.webp"
+        ]
+      },
+      "rating": 7.267168998718262,
+      "status": "released",
+      "country": "us",
+      "runtime": 109,
+      "tagline": "There is enchantment in the light.",
+      "trailer": "https://youtube.com/watch?v=42_UHhpq530",
+      "homepage": "https://a24films.com/films/the-lighthouse",
+      "language": "en",
+      "overview": "Two lighthouse keepers try to maintain their sanity while living on a remote and mysterious New England island in the 1890s.",
+      "released": "2019-10-18",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "19th-century",
+        "island",
+        "black-and-white",
+        "nightmare",
+        "isolation"
+      ],
+      "updated_at": "2026-03-31T08:43:52.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 101,
+      "during_credits": false,
+      "original_title": "The Lighthouse",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nb",
+        "nl",
+        "nn",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 17,
+    "id": 1259312853,
+    "listed_at": "2025-06-22T14:41:14.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0443272",
+        "plex": {
+          "guid": "5d7768b50ab2440020071f0b",
+          "slug": "lincoln"
+        },
+        "slug": "lincoln-2012",
+        "tmdb": 72976,
+        "trakt": 53638
+      },
+      "year": 2012,
+      "title": "Lincoln",
+      "votes": 6882,
+      "colors": {
+        "poster": [
+          "#F6F6F6",
+          "#181818"
+        ]
+      },
+      "genres": [
+        "drama",
+        "history"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/053/638/logos/medium/76a9cb8799.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/053/638/thumbs/medium/6743095cbc.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/053/638/banners/medium/3276ad8af6.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/053/638/fanarts/medium/217ae24cf9.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/053/638/posters/medium/a924ca152d.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/053/638/cleararts/medium/032d4743c0.png.webp"
+        ]
+      },
+      "rating": 7.223045825958252,
+      "status": "released",
+      "country": "us",
+      "runtime": 150,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=nvP-ZrzA2lk",
+      "homepage": null,
+      "language": "en",
+      "overview": "The revealing story of the 16th US President's tumultuous final months in office. In a nation divided by war and the strong winds of change, Lincoln pursues a course of action designed to end the war, unite the country and abolish slavery. With the moral courage and fierce determination to succeed, his choices during this critical moment will change the fate of generations to come.",
+      "released": "2012-11-09",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "19th-century",
+        "historical-fiction",
+        "battlefield",
+        "american-civil-war"
+      ],
+      "updated_at": "2026-03-30T16:56:26.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 25,
+      "during_credits": false,
+      "original_title": "Lincoln",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 18,
+    "id": 1259313133,
+    "listed_at": "2025-06-22T14:41:31.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt5071412",
+        "plex": {
+          "guid": "5d9f40c69dd5f4001e851dba",
+          "slug": "ozark"
+        },
+        "slug": "ozark",
+        "tmdb": 69740,
+        "tvdb": 329089,
+        "trakt": 119913
+      },
+      "airs": {
+        "day": "Friday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2017,
+      "title": "Ozark",
+      "votes": 18333,
+      "colors": {
+        "poster": [
+          "#1893A5",
+          "#07344C"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/119/913/logos/medium/1829f58766.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/119/913/thumbs/medium/cd59c0346f.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/119/913/banners/medium/053384aa4f.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/119/913/fanarts/medium/f6a2fc2dbd.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/119/913/posters/medium/f0795ac50b.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/119/913/cleararts/medium/b7df019193.png.webp"
+        ]
+      },
+      "rating": 8.262205123901367,
+      "status": "ended",
+      "country": "us",
+      "network": "Netflix",
+      "runtime": 60,
+      "tagline": "No one gets out clean.",
+      "trailer": "https://youtube.com/watch?v=5hAXVqrljbs",
+      "homepage": "https://www.netflix.com/title/80117552",
+      "language": "en",
+      "overview": "A financial adviser drags his family from Chicago to the Missouri Ozarks, where he must launder $500 million in five years to appease a drug boss.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "investigation"
+      ],
+      "updated_at": "2026-03-31T11:29:45.000Z",
+      "first_aired": "2017-07-21T07:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 100,
+      "aired_episodes": 44,
+      "original_title": "Ozark",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 19,
+    "id": 1259313294,
+    "listed_at": "2025-06-22T14:41:41.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt27031263",
+        "plex": {
+          "guid": "65d567a0e0e20b8c84f2cca2",
+          "slug": "teacup"
+        },
+        "slug": "teacup",
+        "tmdb": 247721,
+        "tvdb": 446180,
+        "trakt": 228469
+      },
+      "airs": {
+        "day": "Thursday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2024,
+      "title": "Teacup",
+      "votes": 1083,
+      "colors": {
+        "poster": [
+          "#79A3A3",
+          "#131B1C"
+        ]
+      },
+      "genres": [
+        "horror",
+        "mystery",
+        "fantasy",
+        "science-fiction",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/228/469/logos/medium/3441c33ba1.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/228/469/thumbs/medium/9ba59f0047.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/228/469/banners/medium/0e737b01d1.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/228/469/fanarts/medium/db52a73d1d.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/228/469/posters/medium/e938091d6e.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 6.578023910522461,
+      "status": "canceled",
+      "country": "us",
+      "network": "Peacock",
+      "runtime": 35,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=TlgFApr-VLA",
+      "homepage": "https://www.peacocktv.com/stream-tv/teacup",
+      "language": "en",
+      "overview": "Trapped on a farm in rural Georgia, a group of neighbours must put aside their differences and unite in the face of a mysterious and deadly threat.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "alien",
+        "alien-invasion"
+      ],
+      "updated_at": "2026-03-30T13:36:00.000Z",
+      "first_aired": "2024-10-10T07:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 37,
+      "aired_episodes": 8,
+      "original_title": "Teacup",
+      "available_translations": [
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sl",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 20,
+    "id": 1259314282,
+    "listed_at": "2025-06-22T14:43:55.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt1124373",
+        "plex": {
+          "guid": "5d9c086c02391c001f5891d3",
+          "slug": "sons-of-anarchy"
+        },
+        "slug": "sons-of-anarchy",
+        "tmdb": 1409,
+        "tvdb": 82696,
+        "trakt": 1400
+      },
+      "airs": {
+        "day": "Tuesday",
+        "time": "22:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2008,
+      "title": "Sons of Anarchy",
+      "votes": 18859,
+      "colors": {
+        "poster": [
+          "#DDC1AA",
+          "#0D0C0B"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/001/400/logos/medium/f9613f2e59.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/001/400/thumbs/medium/4d06a4aad1.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/001/400/banners/medium/3b0d31fd65.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/001/400/fanarts/medium/aea51b3fac.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/001/400/posters/medium/39874e6199.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/001/400/cleararts/medium/7439fad693.png.webp"
+        ]
+      },
+      "rating": 8.518214225769043,
+      "status": "ended",
+      "country": "us",
+      "network": "FX",
+      "runtime": 50,
+      "tagline": "Let freedom ride.",
+      "trailer": "https://youtube.com/watch?v=paBZJJXUEtg",
+      "homepage": "http://www.fxnetworks.com/shows/sons-of-anarchy/about",
+      "language": "en",
+      "overview": "The Sons of Anarchy (SOA) are an outlaw motorcycle club with many charters in the United States and overseas. The show focused on the original and founding charter, Sons of Anarchy Motorcycle Club, Redwood Original, often referred to by the acronym SAMCRO, Sam Crow, or simply Redwood Charter. The charter operates both legal and illegal businesses in the small town of Charming, California. They combine gun-running and a garage, and involvement in porn film industry. Clay, the charter president, likes it old school and violent; while Jax, his stepson and the club's VP, has thoughts about changing the way things are done. Their conflict has effects on both the club and their personal relationship, especially when Jax goes on a personal quest to cleanse the SAMCRO name and image.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "criminal",
+        "organized-crime",
+        "outlaw"
+      ],
+      "updated_at": "2026-03-31T09:01:05.000Z",
+      "first_aired": "2008-09-04T02:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 122,
+      "aired_episodes": 92,
+      "original_title": "Sons of Anarchy",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 21,
+    "id": 1259314596,
+    "listed_at": "2025-06-22T14:44:08.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt2140479",
+        "plex": {
+          "guid": "5d776b417a53e9001e71f6d1",
+          "slug": "the-accountant-2016"
+        },
+        "slug": "the-accountant-2016",
+        "tmdb": 302946,
+        "trakt": 203309
+      },
+      "year": 2016,
+      "title": "The Accountant",
+      "votes": 37493,
+      "colors": {
+        "poster": [
+          "#BEC2BE",
+          "#20393E"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/203/309/logos/medium/0472d82ef6.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/203/309/thumbs/medium/29505e5d99.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/203/309/banners/medium/7ed9ba83bc.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/203/309/fanarts/medium/88599dc804.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/203/309/posters/medium/c701994fc3.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/203/309/cleararts/medium/8a3195b6ac.png.webp"
+        ]
+      },
+      "rating": 7.6811137199401855,
+      "status": "released",
+      "country": "us",
+      "runtime": 128,
+      "tagline": "Calculate your choices.",
+      "trailer": "https://youtube.com/watch?v=0KHOVlEpMyY",
+      "homepage": "https://www.warnerbros.com/movies/accountant",
+      "language": "en",
+      "overview": "As a math savant uncooks the books for a new client, the Treasury Department closes in on his activities and the body count starts to rise.",
+      "released": "2016-10-14",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "assassin",
+        "gunfight",
+        "prison",
+        "money",
+        "autism"
+      ],
+      "updated_at": "2026-03-30T17:35:09.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 101,
+      "during_credits": false,
+      "original_title": "The Accountant",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "ms",
+        "nb",
+        "nl",
+        "nn",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 22,
+    "id": 1259314735,
+    "listed_at": "2025-06-22T14:44:24.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt7068946",
+        "plex": {
+          "guid": "5e16334d4c78f7003e7f20ec",
+          "slug": "the-accountant-2-2025"
+        },
+        "slug": "the-accountant-2025",
+        "tmdb": 870028,
+        "trakt": 696075
+      },
+      "year": 2025,
+      "title": "The Accountant²",
+      "votes": 9840,
+      "colors": {
+        "poster": [
+          "#9AA4A3",
+          "#1B252B"
+        ]
+      },
+      "genres": [
+        "crime",
+        "thriller",
+        "mystery"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/696/075/logos/medium/dc81db4edb.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/696/075/thumbs/medium/1118cf2b45.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/696/075/banners/medium/ebe113b4a3.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/696/075/fanarts/medium/40e3ffd228.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/696/075/posters/medium/693126ba36.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/696/075/cleararts/medium/99f0a322f7.png.webp"
+        ]
+      },
+      "rating": 6.99827241897583,
+      "status": "released",
+      "country": "us",
+      "runtime": 133,
+      "tagline": "Do you like puzzles?",
+      "trailer": "https://youtube.com/watch?v=RwXDphhQ9Tg",
+      "homepage": "https://www.amazon.com/salp/theaccountant2?hhf",
+      "language": "en",
+      "overview": "When an old acquaintance is murdered, Wolff is compelled to solve the case. Realizing more extreme measures are necessary, Wolff recruits his estranged and highly lethal brother, Brax, to help. In partnership with Marybeth Medina, they uncover a deadly conspiracy, becoming targets of a ruthless network of killers who will stop at nothing to keep their secrets buried.",
+      "released": "2025-04-25",
+      "languages": [
+        "en",
+        "de",
+        "es"
+      ],
+      "subgenres": [
+        "conspiracy",
+        "hitman",
+        "whodunit",
+        "autism"
+      ],
+      "updated_at": "2026-03-30T17:50:27.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 99,
+      "during_credits": false,
+      "original_title": "The Accountant²",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 23,
+    "id": 1259314871,
+    "listed_at": "2025-06-22T14:44:37.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt5875444",
+        "plex": {
+          "guid": "5e1622a54f2292003e912fcf",
+          "slug": "slow-horses"
+        },
+        "slug": "slow-horses",
+        "tmdb": 95480,
+        "tvdb": 372264,
+        "trakt": 155534
+      },
+      "airs": {
+        "day": "Wednesday",
+        "time": "05:00:00",
+        "timezone": "Europe/London"
+      },
+      "year": 2022,
+      "title": "Slow Horses",
+      "votes": 7696,
+      "colors": {
+        "poster": [
+          "#5C9B97",
+          "#16292C"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime",
+        "comedy"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/155/534/logos/medium/b75c2b6193.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/155/534/thumbs/medium/10c3f874b6.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/155/534/banners/medium/887bad0b02.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/155/534/fanarts/medium/2d57f87b59.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/155/534/posters/medium/e6e83b0b73.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/155/534/cleararts/medium/07ac5a0cca.png.webp"
+        ]
+      },
+      "rating": 8.357198715209961,
+      "status": "returning series",
+      "country": "gb",
+      "network": "Apple TV",
+      "runtime": 50,
+      "tagline": "Drinker. Thinker. Rebel. Spy.",
+      "trailer": "https://youtube.com/watch?v=O9ZJChzPn0U",
+      "homepage": "https://tv.apple.com/show/umc.cmc.2szz3fdt71tl1ulnbp8utgq5o",
+      "language": "en",
+      "overview": "Follow a dysfunctional team of MI5 agents—and their obnoxious boss, the notorious Jackson Lamb—as they navigate the espionage world's smoke and mirrors to defend England from sinister forces.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "secret-agent",
+        "spy",
+        "terrorism",
+        "absurd",
+        "blunt"
+      ],
+      "updated_at": "2026-03-31T12:47:46.000Z",
+      "first_aired": "2022-04-01T04:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 63,
+      "aired_episodes": 30,
+      "original_title": "Slow Horses",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 24,
+    "id": 1259315099,
+    "listed_at": "2025-06-22T14:44:49.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt7660850",
+        "plex": {
+          "guid": "5d9c08ed46115600200ade5e",
+          "slug": "succession"
+        },
+        "slug": "succession",
+        "tmdb": 76331,
+        "tvdb": 338186,
+        "trakt": 125479
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "21:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2018,
+      "title": "Succession",
+      "votes": 12492,
+      "colors": {
+        "poster": [
+          "#849AB0",
+          "#35445A"
+        ]
+      },
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/125/479/logos/medium/12ca6755ed.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/125/479/thumbs/medium/86aa8a4911.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/125/479/banners/medium/b39163ea2d.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/125/479/fanarts/medium/c5ddad4920.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/125/479/posters/medium/a3966af532.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/125/479/cleararts/medium/290848733d.png.webp"
+        ]
+      },
+      "rating": 8.652817726135254,
+      "status": "ended",
+      "country": "us",
+      "network": "HBO",
+      "runtime": 60,
+      "tagline": "Make your move.",
+      "trailer": "https://youtube.com/watch?v=ZO-XX1UpsqY",
+      "homepage": "https://www.hbo.com/succession",
+      "language": "en",
+      "overview": "Follow the lives of the Roy family as they contemplate their future once their aging father begins to step back from the media and entertainment conglomerate they control.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "dysfunctional-family",
+        "sibling-relationship"
+      ],
+      "updated_at": "2026-03-31T11:46:44.000Z",
+      "first_aired": "2018-06-04T01:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 81,
+      "aired_episodes": 39,
+      "original_title": "Succession",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 25,
+    "id": 1259315114,
+    "listed_at": "2025-06-22T14:44:52.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt27740241",
+        "plex": {
+          "guid": "627ce8cc0c5b1e796d3311f1",
+          "slug": "the-eternaut"
+        },
+        "slug": "the-eternaut",
+        "tmdb": 226362,
+        "tvdb": 420039,
+        "trakt": 205347
+      },
+      "airs": {
+        "day": "Wednesday",
+        "time": "03:00",
+        "timezone": "America/Argentina/Buenos_Aires"
+      },
+      "year": 2025,
+      "title": "The Eternaut",
+      "votes": 3096,
+      "colors": {
+        "poster": [
+          "#9EADB8",
+          "#1A2C36"
+        ]
+      },
+      "genres": [
+        "fantasy",
+        "science-fiction",
+        "drama",
+        "action",
+        "adventure"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/205/347/logos/medium/7bacbfaa81.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/205/347/thumbs/medium/f19aa1fef0.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/205/347/banners/medium/bd59a580cc.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/205/347/fanarts/medium/19d93a1213.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/205/347/posters/medium/72b437c6b9.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.176679611206055,
+      "status": "returning series",
+      "country": "ar",
+      "network": "Netflix",
+      "runtime": 55,
+      "tagline": "No one survives alone",
+      "trailer": "https://youtube.com/watch?v=TqT4fDQQqCc",
+      "homepage": "https://www.netflix.com/title/80216888",
+      "language": "es",
+      "overview": "After a devastating toxic snowfall kills millions, Juan Salvo and a group of survivors in Buenos Aires must resist an invisible threat from another world.",
+      "languages": [
+        "es"
+      ],
+      "subgenres": [
+        "based-on-graphic-novel",
+        "alien-invasion"
+      ],
+      "updated_at": "2026-03-30T13:41:11.000Z",
+      "first_aired": "2025-04-30T06:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 32,
+      "aired_episodes": 6,
+      "original_title": "El Eternauta",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tl",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 26,
+    "id": 1259315131,
+    "listed_at": "2025-06-22T14:44:58.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt1489428",
+        "plex": {
+          "guid": "5d9c086c7d06d9001ffd279a",
+          "slug": "justified"
+        },
+        "slug": "justified",
+        "tmdb": 1436,
+        "tvdb": 134241,
+        "trakt": 1427
+      },
+      "airs": {
+        "day": "Tuesday",
+        "time": "22:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2010,
+      "title": "Justified",
+      "votes": 7088,
+      "colors": {
+        "poster": [
+          "#55756D",
+          "#54312D"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/001/427/logos/medium/5ee46dae5b.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/001/427/thumbs/medium/b58ecc6d10.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/001/427/banners/medium/f501dc184d.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/001/427/fanarts/medium/5175795d2b.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/001/427/posters/medium/73a4a05248.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/001/427/cleararts/medium/0a6e932b1a.png.webp"
+        ]
+      },
+      "rating": 8.429035186767578,
+      "status": "ended",
+      "country": "us",
+      "network": "FX",
+      "runtime": 44,
+      "tagline": "He's law and order.",
+      "trailer": "https://youtube.com/watch?v=86zzu8wz0-U",
+      "homepage": "http://www.fxnetworks.com/shows/justified",
+      "language": "en",
+      "overview": "A character drama based on the 2001 Elmore Leonard short story \"Fire in the Hole.\" Leonard's tale centers around U.S. Marshal Raylan Givens of Kentucky, a quiet but strong-willed official of the law. The tale covers his high-stakes job, as well as his strained relationships with his ex-wife and father.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "shootout",
+        "playful",
+        "gunslinger",
+        "lawman",
+        "neo-western",
+        "u-s-marshal"
+      ],
+      "updated_at": "2026-03-31T08:48:02.000Z",
+      "first_aired": "2010-03-17T02:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 36,
+      "aired_episodes": 78,
+      "original_title": "Justified",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 27,
+    "id": 1260705704,
+    "listed_at": "2025-06-24T08:01:13.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt2442560",
+        "plex": {
+          "guid": "5d9c0835ffd9ef001e98fad7",
+          "slug": "peaky-blinders"
+        },
+        "slug": "peaky-blinders",
+        "tmdb": 60574,
+        "tvdb": 270915,
+        "trakt": 60158
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "21:00",
+        "timezone": "Europe/London"
+      },
+      "year": 2013,
+      "title": "Peaky Blinders",
+      "votes": 23028,
+      "colors": {
+        "poster": [
+          "#6CC0C7",
+          "#04163B"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/060/158/logos/medium/932f0f804d.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/060/158/thumbs/medium/0758fe986e.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/060/158/banners/medium/f7729adf6a.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/060/158/fanarts/medium/b0d66f9769.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/060/158/posters/medium/1df62739c9.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/060/158/cleararts/medium/202b9a4743.png.webp"
+        ]
+      },
+      "rating": 8.593060493469238,
+      "status": "ended",
+      "country": "gb",
+      "network": "BBC Television",
+      "runtime": 55,
+      "tagline": "London's for the taking.",
+      "trailer": "https://youtube.com/watch?v=EM12mcTEI88",
+      "homepage": "https://www.bbc.co.uk/programmes/b045fz8r",
+      "language": "en",
+      "overview": "A gangster family epic set in 1919 Birmingham, England and centered on a gang who sew razor blades in the peaks of their caps, and their fierce boss Tommy Shelby, who means to move up in the world.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "corruption",
+        "criminal",
+        "drugs",
+        "gangster",
+        "historical",
+        "historical-drama",
+        "murder",
+        "period-drama",
+        "suspenseful",
+        "british-history",
+        "1910s",
+        "1920s",
+        "violence",
+        "outlaw"
+      ],
+      "updated_at": "2026-03-31T07:32:42.000Z",
+      "first_aired": "2013-09-12T20:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 76,
+      "aired_episodes": 36,
+      "original_title": "Peaky Blinders",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lb",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "uz",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 28,
+    "id": 1304276145,
+    "listed_at": "2025-08-19T13:35:59.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt0475784",
+        "plex": {
+          "guid": "5d9c0803705e7a001e6cfb54",
+          "slug": "westworld"
+        },
+        "slug": "westworld",
+        "tmdb": 63247,
+        "tvdb": 296762,
+        "trakt": 99718
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "21:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2016,
+      "title": "Westworld",
+      "votes": 29672,
+      "colors": {
+        "poster": [
+          "#A1C0C9",
+          "#122126"
+        ]
+      },
+      "genres": [
+        "western",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/099/718/logos/medium/63d82ff1be.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/099/718/thumbs/medium/414efb9993.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/099/718/banners/medium/138808dfa2.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/099/718/fanarts/medium/2ed2c4e7b1.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/099/718/posters/medium/a1037bff3e.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/099/718/cleararts/medium/6c8b63cc55.png.webp"
+        ]
+      },
+      "rating": 8.27706241607666,
+      "status": "canceled",
+      "country": "us",
+      "network": "HBO",
+      "runtime": 60,
+      "tagline": "These violent delights have violent ends.",
+      "trailer": "https://youtube.com/watch?v=kEkZdgWu7mM",
+      "homepage": "http://www.hbo.com/westworld",
+      "language": "en",
+      "overview": "A dark odyssey about the dawn of artificial consciousness and the evolution of sin. Set at the intersection of the near future and the reimagined past, it explores a world in which every human appetite, no matter how noble or depraved, can be indulged.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "amused",
+        "based-on-movie",
+        "robot",
+        "artificial-intelligence-a-i",
+        "android",
+        "wild-west"
+      ],
+      "updated_at": "2026-03-31T10:36:01.000Z",
+      "first_aired": "2016-10-03T01:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 143,
+      "aired_episodes": 36,
+      "original_title": "Westworld",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 29,
+    "id": 1163446115,
+    "listed_at": "2025-01-28T12:45:08.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt26548265",
+        "plex": {
+          "guid": "63dd47d34159cc04a563529b",
+          "slug": "maharaja-2024"
+        },
+        "slug": "maharaja-2024",
+        "tmdb": 1118224,
+        "trakt": 899771
+      },
+      "year": 2024,
+      "title": "Maharaja",
+      "votes": 1375,
+      "colors": {
+        "poster": [
+          "#BC7452",
+          "#321D0F"
+        ]
+      },
+      "genres": [
+        "action",
+        "thriller",
+        "mystery"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/899/771/fanarts/medium/93c0e12053.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/899/771/posters/medium/c2d2d3e472.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 8.168726921081543,
+      "status": "released",
+      "country": "in",
+      "runtime": 141,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=Otcr-vRuaQs",
+      "homepage": null,
+      "language": "ta",
+      "overview": "A barber seeks vengeance after his home is burglarized, cryptically telling police his \"Lakshmi\" has been taken, leaving them uncertain if it's a person or object, jeer at his request until they learn what they're really looking for.",
+      "released": "2024-06-14",
+      "languages": [
+        "ta"
+      ],
+      "subgenres": [
+        "cheerful"
+      ],
+      "updated_at": "2026-03-30T17:50:16.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 21,
+      "during_credits": false,
+      "original_title": "மகாராஜா",
+      "available_translations": [
+        "ar",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ko",
+        "pt",
+        "ru",
+        "ta",
+        "th",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 30,
+    "id": 1158082134,
+    "listed_at": "2025-01-18T06:22:43.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0087182",
+        "plex": {
+          "guid": "5d7768273c3c2a001fbcb51a",
+          "slug": "dune"
+        },
+        "slug": "dune-1984",
+        "tmdb": 841,
+        "trakt": 684
+      },
+      "year": 1984,
+      "title": "Dune",
+      "votes": 7847,
+      "colors": {
+        "poster": [
+          "#A5586D",
+          "#1E1110"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/684/logos/medium/3827542d17.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/684/thumbs/medium/d482e5b1e2.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/684/banners/medium/cee93b7c10.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/684/fanarts/medium/16c3cd5ee6.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/684/posters/medium/b0314a18dc.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/684/cleararts/medium/d8403237a4.png.webp"
+        ]
+      },
+      "rating": 6.7299604415893555,
+      "status": "released",
+      "country": "us",
+      "runtime": 136,
+      "tagline": "A world beyond your experience, beyond your imagination.",
+      "trailer": "https://youtube.com/watch?v=sJ9VAJ1f0zU",
+      "homepage": null,
+      "language": "en",
+      "overview": "In the year 10,191, the most precious substance in the universe is the spice Melange. The spice extends life. The spice expands consciousness. The spice is vital to space travel.  The spice exists on only one planet in the entire universe, the vast desert planet Arrakis, also known as Dune.  Its native inhabitants, the Fremen, have long held a prophecy that a man would come, a messiah who would lead them to true freedom.",
+      "released": "1984-12-14",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "drugs",
+        "dystopia",
+        "explosion",
+        "future",
+        "monster",
+        "desert",
+        "witch",
+        "suspenseful",
+        "mutation",
+        "space-opera",
+        "space-travel",
+        "army"
+      ],
+      "updated_at": "2026-03-30T17:31:37.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 44,
+      "during_credits": false,
+      "original_title": "Dune",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "is",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sq",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 31,
+    "id": 1259312614,
+    "listed_at": "2025-06-22T14:40:43.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt31701070",
+        "plex": {
+          "guid": null,
+          "slug": null
+        },
+        "slug": "inspector-rishi",
+        "tmdb": 249543,
+        "tvdb": 447801,
+        "trakt": 231651
+      },
+      "airs": {
+        "day": "Saturday",
+        "time": "00:00",
+        "timezone": "Asia/Kolkata"
+      },
+      "year": 2024,
+      "title": "Inspector Rishi",
+      "votes": 40,
+      "colors": {
+        "poster": [
+          "#C5C7BE",
+          "#1E2A2B"
+        ]
+      },
+      "genres": [
+        "mystery",
+        "action",
+        "adventure",
+        "drama"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/231/651/fanarts/medium/f87cde1168.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/231/651/posters/medium/cb032451ef.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7,
+      "status": "returning series",
+      "country": "in",
+      "network": "Prime Video",
+      "runtime": 45,
+      "tagline": "",
+      "trailer": null,
+      "homepage": "https://www.primevideo.com/-/pl/detail/0TJ1YY0MMRRVMDV3P11396F3AK",
+      "language": "ta",
+      "overview": "A sceptic one-eyed crime branch Inspector Rishi Nandhan assisted by his two trusted sub-inspectors Ayyanar and Chitra, investigates strange and mind-bending cases involving supernatural or paranormal phenomena. He stops at nothing in his efforts to find the truth behind unexplainable murders while also battling various challenges in his personal life.",
+      "languages": [
+        "ta"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-30T13:47:10.000Z",
+      "first_aired": "2024-03-28T18:30:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 0,
+      "aired_episodes": 10,
+      "original_title": "Inspector Rishi",
+      "available_translations": [
+        "en",
+        "ko",
+        "ta",
+        "th",
+        "tr",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 32,
+    "id": 1215530327,
+    "listed_at": "2025-04-26T08:27:35.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt33131120",
+        "plex": {
+          "guid": null,
+          "slug": null
+        },
+        "slug": "1000-babies",
+        "tmdb": 261576,
+        "tvdb": 454352,
+        "trakt": 252045
+      },
+      "airs": {
+        "day": "Friday",
+        "time": "00:00",
+        "timezone": "Asia/Kolkata"
+      },
+      "year": 2024,
+      "title": "1000 Babies",
+      "votes": 40,
+      "colors": {
+        "poster": [
+          "#ADA39D",
+          "#171C22"
+        ]
+      },
+      "genres": [
+        "crime",
+        "drama"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/252/045/fanarts/medium/dcc9e109e8.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/252/045/posters/medium/3005d22883.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 6.824999809265137,
+      "status": "returning series",
+      "country": "in",
+      "network": "Disney+ Hotstar",
+      "runtime": 39,
+      "tagline": "",
+      "trailer": null,
+      "homepage": "https://www.hotstar.com/in/shows/1000-babies/1271326080",
+      "language": "ml",
+      "overview": "Enter a cradle of mysteries where a man with a dark past manipulates multiple lives through a series of cryptic letters and deadly games.",
+      "languages": [
+        "kn",
+        "ml",
+        "ta"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-30T13:50:13.000Z",
+      "first_aired": "2024-10-17T18:30:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 0,
+      "aired_episodes": 7,
+      "original_title": "1000 Babies",
+      "available_translations": [
+        "en",
+        "ml"
+      ]
+    }
+  },
+  {
+    "rank": 33,
+    "id": 1259312036,
+    "listed_at": "2025-06-22T14:40:01.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0367495",
+        "plex": {
+          "guid": "5d776853999c64001ec3357f",
+          "slug": "anbe-sivam"
+        },
+        "slug": "anbe-sivam-2003",
+        "tmdb": 26910,
+        "trakt": 16443
+      },
+      "year": 2003,
+      "title": "Anbe Sivam",
+      "votes": 198,
+      "colors": {
+        "poster": [
+          "#F4F4F2",
+          "#3E413B"
+        ]
+      },
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/016/443/fanarts/medium/e9db30e3f6.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/016/443/posters/medium/93f7548e46.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 8.11111068725586,
+      "status": "released",
+      "country": "in",
+      "runtime": 160,
+      "tagline": "",
+      "trailer": null,
+      "homepage": null,
+      "language": "ta",
+      "overview": "Anbarasu, young and arrogant, and Nallasivam, damaged - physically but not spiritually - by life, are thrown together by circumstances, and find that they are in some ways bound together by fate.",
+      "released": "2003-01-14",
+      "languages": [
+        "ta"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-30T17:26:38.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 4,
+      "during_credits": false,
+      "original_title": "அன்பே சிவம்",
+      "available_translations": [
+        "ar",
+        "cs",
+        "el",
+        "en",
+        "es",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "ja",
+        "ko",
+        "pt",
+        "ro",
+        "ru",
+        "ta",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 34,
+    "id": 1263579499,
+    "listed_at": "2025-06-27T17:04:08.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt2713180",
+        "plex": {
+          "guid": "5d776a62fb0d55001f5449b5",
+          "slug": "fury-2014"
+        },
+        "slug": "fury-2014",
+        "tmdb": 228150,
+        "trakt": 139432
+      },
+      "year": 2014,
+      "title": "Fury",
+      "votes": 22359,
+      "colors": {
+        "poster": [
+          "#BCBC97",
+          "#313737"
+        ]
+      },
+      "genres": [
+        "action",
+        "drama",
+        "war"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/139/432/logos/medium/8fcba8eb79.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/139/432/thumbs/medium/17bbadc5ab.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/139/432/banners/medium/60e0570b6e.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/139/432/fanarts/medium/51597d048f.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/139/432/posters/medium/1334343b30.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/139/432/cleararts/medium/27cc797140.png.webp"
+        ]
+      },
+      "rating": 7.6969451904296875,
+      "status": "released",
+      "country": "us",
+      "runtime": 135,
+      "tagline": "War never ends quietly.",
+      "trailer": "https://youtube.com/watch?v=09w9MTtZDEM",
+      "homepage": null,
+      "language": "en",
+      "overview": "April, 1945. As the Allies make their final push in the European Theatre, a battle-hardened army sergeant named Wardaddy commands a Sherman tank and her five-man crew on a deadly mission behind enemy lines. Outnumbered and outgunned, and with a rookie soldier thrust into their platoon, Wardaddy and his men face overwhelming odds in their heroic attempts to strike at the heart of Nazi Germany.",
+      "released": "2014-10-17",
+      "languages": [
+        "en",
+        "de",
+        "es"
+      ],
+      "subgenres": [
+        "hero",
+        "world-war-ii",
+        "battle",
+        "brutality",
+        "nazi",
+        "1940s"
+      ],
+      "updated_at": "2026-03-30T17:30:43.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 53,
+      "during_credits": false,
+      "original_title": "Fury",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "eo",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 35,
+    "id": 1259313425,
+    "listed_at": "2025-06-22T14:42:06.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0105575",
+        "plex": {
+          "guid": "5d7768a9fb0d55001f51701b",
+          "slug": "thevar-magan"
+        },
+        "slug": "thevar-magan-1992",
+        "tmdb": 66362,
+        "trakt": 48122
+      },
+      "year": 1992,
+      "title": "Thevar Magan",
+      "votes": 56,
+      "colors": {
+        "poster": [
+          "#E4DFD3",
+          "#93814F"
+        ]
+      },
+      "genres": [
+        "drama"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/048/122/fanarts/medium/22f94ff5c6.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/048/122/posters/medium/e367bac2b5.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.839285850524902,
+      "status": "released",
+      "country": "in",
+      "runtime": 160,
+      "tagline": "",
+      "trailer": null,
+      "homepage": null,
+      "language": "ta",
+      "overview": "London-educated Saktivelu returns to India and wants to open a chain of restaurants in Chennai. His father, however, wishes that he would stay back and help the villagers.",
+      "released": "1992-10-25",
+      "languages": [
+        "ta"
+      ],
+      "subgenres": [],
+      "updated_at": "2025-07-03T17:28:46.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 1,
+      "during_credits": false,
+      "original_title": "Thevar Magan",
+      "available_translations": [
+        "en"
+      ]
+    }
+  },
+  {
+    "rank": 36,
+    "id": 1263579687,
+    "listed_at": "2025-06-27T17:04:24.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0120591",
+        "plex": {
+          "guid": "5d776d14fb0d55001f596c45",
+          "slug": "armageddon-1998"
+        },
+        "slug": "armageddon-1998",
+        "tmdb": 95,
+        "trakt": 64
+      },
+      "year": 1998,
+      "title": "Armageddon",
+      "votes": 17026,
+      "colors": {
+        "poster": [
+          "#CA7C53",
+          "#150D0D"
+        ]
+      },
+      "genres": [
+        "action",
+        "adventure",
+        "science-fiction",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/064/logos/medium/133897f1e3.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/064/thumbs/medium/115030aaac.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/064/banners/medium/6ea5e2f645.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/064/fanarts/medium/e02e4d1fee.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/064/posters/medium/ac4c5fd20b.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/064/cleararts/medium/14c2170562.png.webp"
+        ]
+      },
+      "rating": 7.187419414520264,
+      "status": "released",
+      "country": "us",
+      "runtime": 151,
+      "tagline": "For love. For honor. For mankind.",
+      "trailer": "https://youtube.com/watch?v=pCWKG2HVqRE",
+      "homepage": null,
+      "language": "en",
+      "overview": "When an asteroid threatens to collide with Earth, NASA honcho Dan Truman determines the only way to stop it is to drill into its surface and detonate a nuclear bomb. This leads him to renowned driller Harry Stamper, who agrees to helm the dangerous space mission provided he can bring along his own hotshot crew. Among them is the cocksure A.J. who Harry thinks isn't good enough for his daughter, until the mission proves otherwise.",
+      "released": "1998-07-01",
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "subgenres": [
+        "aggressive",
+        "wedding",
+        "loss-of-loved-one",
+        "natural-disaster",
+        "astronaut",
+        "disaster",
+        "end-of-the-world",
+        "space",
+        "saving-the-world",
+        "self-sacrifice"
+      ],
+      "updated_at": "2026-03-30T16:56:49.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 39,
+      "during_credits": true,
+      "original_title": "Armageddon",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 37,
+    "id": 1259313559,
+    "listed_at": "2025-06-22T14:42:18.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0364647",
+        "plex": {
+          "guid": "5d7768a90ea56a001e2a895f",
+          "slug": "virumandi"
+        },
+        "slug": "virumaandi-2004",
+        "tmdb": 66340,
+        "trakt": 48105
+      },
+      "year": 2004,
+      "title": "Virumaandi",
+      "votes": 83,
+      "colors": {
+        "poster": [
+          "#D08A5A",
+          "#0C0707"
+        ]
+      },
+      "genres": [
+        "drama",
+        "action"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/048/105/fanarts/medium/69e5ceebbf.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/048/105/posters/medium/be93b28baf.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.939759254455566,
+      "status": "released",
+      "country": "in",
+      "runtime": 175,
+      "tagline": "An ode to humanity",
+      "trailer": "https://youtube.com/watch?v=RVN_g9XYUsY",
+      "homepage": null,
+      "language": "ta",
+      "overview": "Angela, a civil advocate interviewing inmates at the Madras Central Prison for a documentary on the death penalty meets Virumaandi and Kothaala, who are sentenced to death and life respectively for their roles in perpetrating the massacre of 24 people during a brutal clash between feuding villages. As tensions mount within the prison walls, she listens to their conflicting accounts of the same story.",
+      "released": "2004-01-14",
+      "languages": [
+        "ta"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-30T17:21:32.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 1,
+      "during_credits": false,
+      "original_title": "விருமாண்டி",
+      "available_translations": [
+        "en",
+        "fr",
+        "ta"
+      ]
+    }
+  },
+  {
+    "rank": 38,
+    "id": 1263579750,
+    "listed_at": "2025-06-27T17:04:30.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0265086",
+        "plex": {
+          "guid": "5d776828961905001eb915f7",
+          "slug": "black-hawk-down"
+        },
+        "slug": "black-hawk-down-2001",
+        "tmdb": 855,
+        "trakt": 698
+      },
+      "year": 2001,
+      "title": "Black Hawk Down",
+      "votes": 14035,
+      "colors": {
+        "poster": [
+          "#E3C089",
+          "#201710"
+        ]
+      },
+      "genres": [
+        "action",
+        "history",
+        "war"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/698/logos/medium/f8c911d0f4.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/698/thumbs/medium/d90c87df9c.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/698/banners/medium/a3f8b399d3.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/698/fanarts/medium/8f7f6a4bd2.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/698/posters/medium/ab2a529afc.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/698/cleararts/medium/2846099762.png.webp"
+        ]
+      },
+      "rating": 7.799002647399902,
+      "status": "released",
+      "country": "us",
+      "runtime": 145,
+      "tagline": "Leave no man behind.",
+      "trailer": "https://youtube.com/watch?v=V1UV3Vj4z0w",
+      "homepage": null,
+      "language": "en",
+      "overview": "When U.S. Rangers and an elite Delta Force team attempt to kidnap two underlings of a Somali warlord, their Black Hawk helicopters are shot down, and the Americans suffer heavy casualties, facing intense fighting from the militia on the ground.",
+      "released": "2001-12-28",
+      "languages": [
+        "en",
+        "so"
+      ],
+      "subgenres": [
+        "gunfight",
+        "chaos",
+        "1990s",
+        "combat",
+        "prisoner-of-war"
+      ],
+      "updated_at": "2026-03-30T16:52:43.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 26,
+      "during_credits": false,
+      "original_title": "Black Hawk Down",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nb",
+        "nl",
+        "nn",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 39,
+    "id": 1259313018,
+    "listed_at": "2025-06-22T14:41:23.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0093603",
+        "plex": {
+          "guid": "5d77685a961905001eb99d5f",
+          "slug": "nayakan"
+        },
+        "slug": "nayakan-1987",
+        "tmdb": 29971,
+        "trakt": 18974
+      },
+      "year": 1987,
+      "title": "Nayakan",
+      "votes": 179,
+      "colors": {
+        "poster": [
+          "#B89B9C",
+          "#1B1A19"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/018/974/fanarts/medium/a07ee44f71.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/018/974/posters/medium/ca9eaa1e21.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 8.156424522399902,
+      "status": "released",
+      "country": "in",
+      "runtime": 156,
+      "tagline": "Are you a good man or a bad man?",
+      "trailer": null,
+      "homepage": null,
+      "language": "ta",
+      "overview": "Velu Naicker, who witnesses the brutal murder of his father, kills a corrupt policeman and escapes to Mumbai, only to become a gangster.",
+      "released": "1987-10-21",
+      "languages": [
+        "hi",
+        "te",
+        "ta",
+        "en",
+        "mr"
+      ],
+      "subgenres": [
+        "gangster",
+        "revenge",
+        "religion"
+      ],
+      "updated_at": "2026-03-30T16:50:48.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 2,
+      "during_credits": false,
+      "original_title": "நாயகன்",
+      "available_translations": [
+        "en",
+        "fr",
+        "ko",
+        "ro",
+        "tr",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 40,
+    "id": 1263582522,
+    "listed_at": "2025-06-27T17:08:16.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt4731136",
+        "plex": {
+          "guid": "5d776ba4fb0d55001f56e2ee",
+          "slug": "a-cure-for-wellness"
+        },
+        "slug": "a-cure-for-wellness-2017",
+        "tmdb": 340837,
+        "trakt": 224813
+      },
+      "year": 2017,
+      "title": "A Cure for Wellness",
+      "votes": 9419,
+      "colors": {
+        "poster": [
+          "#AAC4CD",
+          "#062333"
+        ]
+      },
+      "genres": [
+        "horror",
+        "mystery",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/224/813/logos/medium/a82c5d9797.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/224/813/thumbs/medium/d4bdef71b1.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/224/813/banners/medium/c51ababbe8.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/224/813/fanarts/medium/8f2f6d82a0.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/224/813/posters/medium/0fff8fd393.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/224/813/cleararts/medium/a6386b7ff6.png.webp"
+        ]
+      },
+      "rating": 6.639983177185059,
+      "status": "released",
+      "country": "us",
+      "runtime": 146,
+      "tagline": "All of us are human. None of us are immune.",
+      "trailer": "https://youtube.com/watch?v=JF1rLFCdewU",
+      "homepage": "https://www.newregency.com/movies/a-cure-for-wellness",
+      "language": "en",
+      "overview": "An ambitious young executive is sent to retrieve his company's CEO from an idyllic but mysterious \"wellness center\" at a remote location in the Swiss Alps but soon suspects that the spa's miraculous treatments are not what they seem.",
+      "released": "2017-02-17",
+      "languages": [
+        "en",
+        "de"
+      ],
+      "subgenres": [
+        "drugs",
+        "mountain",
+        "health"
+      ],
+      "updated_at": "2026-03-31T08:45:58.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 49,
+      "during_credits": false,
+      "original_title": "A Cure for Wellness",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 41,
+    "id": 1259314233,
+    "listed_at": "2025-06-22T14:43:42.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt1922545",
+        "plex": {
+          "guid": null,
+          "slug": null
+        },
+        "slug": "anjathe-2008",
+        "tmdb": 53883,
+        "trakt": 38145
+      },
+      "year": 2008,
+      "title": "Anjathe",
+      "votes": 31,
+      "colors": {
+        "poster": [
+          "#D3A258",
+          "#291705"
+        ]
+      },
+      "genres": [
+        "action",
+        "drama",
+        "thriller"
+      ],
+      "images": {
+        "logo": [],
+        "thumb": [],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/038/145/fanarts/medium/d0e4ec7b73.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/038/145/posters/medium/18ae893ee4.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.967741966247559,
+      "status": "released",
+      "country": "in",
+      "runtime": 192,
+      "tagline": "",
+      "trailer": null,
+      "homepage": null,
+      "language": "ta",
+      "overview": "Sathya and Kiruba are friends. Sathya is reckless and gets into drinking and violent fights whereas Kiruba studies hard to become a Sub-Inspector. Tables are turned when Sathya becomes a Sub-Inspector.",
+      "released": "2008-02-14",
+      "languages": [
+        "ta"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-29T17:33:26.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 1,
+      "during_credits": false,
+      "original_title": "Anjathe",
+      "available_translations": [
+        "en"
+      ]
+    }
+  },
+  {
+    "rank": 42,
+    "id": 1263582562,
+    "listed_at": "2025-06-27T17:08:21.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt1355631",
+        "plex": {
+          "guid": "5d776b7796b655001fe12335",
+          "slug": "the-infiltrator-2016"
+        },
+        "slug": "the-infiltrator-2016",
+        "tmdb": 325789,
+        "trakt": 214309
+      },
+      "year": 2016,
+      "title": "The Infiltrator",
+      "votes": 8505,
+      "colors": {
+        "poster": [
+          "#D8C7B6",
+          "#3B2D24"
+        ]
+      },
+      "genres": [
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/214/309/logos/medium/315853523a.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/214/309/thumbs/medium/efb8350f99.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/214/309/banners/medium/c135a4f349.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/214/309/fanarts/medium/2d5470036f.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/214/309/posters/medium/6d558f4968.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/214/309/cleararts/medium/22b6468a0c.png.webp"
+        ]
+      },
+      "rating": 7.452204704284668,
+      "status": "released",
+      "country": "us",
+      "runtime": 127,
+      "tagline": "The true story of one man against the biggest drug cartel in history.",
+      "trailer": "https://youtube.com/watch?v=hiPO2mTg2XE",
+      "homepage": null,
+      "language": "en",
+      "overview": "A U.S Customs official uncovers a massive money laundering scheme involving Pablo Escobar.",
+      "released": "2016-07-13",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "subgenres": [
+        "drugs",
+        "suspenseful",
+        "undercover",
+        "callous"
+      ],
+      "updated_at": "2026-03-30T17:34:54.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 6,
+      "during_credits": false,
+      "original_title": "The Infiltrator",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 43,
+    "id": 1263582565,
+    "listed_at": "2025-06-27T17:08:24.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0187393",
+        "plex": {
+          "guid": "5d77682a8718ba001e3125c3",
+          "slug": "the-patriot"
+        },
+        "slug": "the-patriot-2000",
+        "tmdb": 2024,
+        "trakt": 1385
+      },
+      "year": 2000,
+      "title": "The Patriot",
+      "votes": 8684,
+      "colors": {
+        "poster": [
+          "#EEDEC7",
+          "#714C2B"
+        ]
+      },
+      "genres": [
+        "action",
+        "drama",
+        "history",
+        "war"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/001/385/logos/medium/9a04904b37.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/001/385/thumbs/medium/00b031a913.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/001/385/banners/medium/21485e29ee.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/001/385/fanarts/medium/4049a23f45.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/001/385/posters/medium/ea32b5d200.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/001/385/cleararts/medium/2f41da6d24.png.webp"
+        ]
+      },
+      "rating": 7.474666118621826,
+      "status": "released",
+      "country": "us",
+      "runtime": 165,
+      "tagline": "Before they were soldiers, they were family. Before they were legends, they were heroes. Before there was a nation, there was a fight for freedom.",
+      "trailer": "https://youtube.com/watch?v=OpKR4qTOVgI",
+      "homepage": null,
+      "language": "en",
+      "overview": "After proving himself on the field of battle in the French and Indian War, Benjamin Martin wants nothing more to do with such things, preferring the simple life of a farmer. But when his son Gabriel enlists in the army to defend their new nation, America, against the British, Benjamin reluctantly returns to his old life to protect his son.",
+      "released": "2000-06-28",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "historical-fiction",
+        "soldier",
+        "sword-fight",
+        "loss-of-loved-one",
+        "18th-century",
+        "gore"
+      ],
+      "updated_at": "2026-03-30T16:50:08.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 20,
+      "during_credits": false,
+      "original_title": "The Patriot",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 44,
+    "id": 1263583384,
+    "listed_at": "2025-06-27T17:10:49.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt1839683",
+        "plex": {
+          "guid": "5d9c081cef619b002047cfdc",
+          "slug": "awake"
+        },
+        "slug": "awake",
+        "tmdb": 39361,
+        "tvdb": 248735,
+        "trakt": 39195
+      },
+      "airs": {
+        "day": "Thursday",
+        "time": "22:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2012,
+      "title": "Awake",
+      "votes": 1746,
+      "colors": {
+        "poster": [
+          "#A99983",
+          "#2A2A24"
+        ]
+      },
+      "genres": [
+        "drama",
+        "mystery",
+        "fantasy",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/039/195/logos/medium/ee80afefad.PNG.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/039/195/thumbs/medium/ad06952e91.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/039/195/banners/medium/41f9dfe2dd.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/039/195/fanarts/medium/9007c1778c.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/039/195/posters/medium/337de78512.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/039/195/cleararts/medium/cd50a967aa.png.webp"
+        ]
+      },
+      "rating": 7.521763801574707,
+      "status": "canceled",
+      "country": "us",
+      "network": "NBC",
+      "runtime": 45,
+      "tagline": "Two dreams. One reality.",
+      "trailer": null,
+      "homepage": null,
+      "language": "en",
+      "overview": "Michael lives in two separate realities after a car accident. In one reality, his wife Hannah survives the accident; in the other reality, his son Rex survives. Michael does not know which reality is \"real\", and uses the wristbands to differentiate the two. He sees two therapists: Dr. Jonathan Lee in the \"red reality\" and Dr. Judith Evans in the \"green reality\". At work, Michael's erratic behavior triggers clashes with his team; they do not know about Michael's uncanny ability to solve crimes using details from both realities.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "detective"
+      ],
+      "updated_at": "2026-02-26T06:57:19.000Z",
+      "first_aired": "2012-03-02T03:00:00.000Z",
+      "certification": "TV-14",
+      "comment_count": 39,
+      "aired_episodes": 13,
+      "original_title": "Awake",
+      "available_translations": [
+        "bg",
+        "cs",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ka",
+        "ko",
+        "nl",
+        "pt",
+        "ru",
+        "sk",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 45,
+    "id": 1263583716,
+    "listed_at": "2025-06-27T17:11:36.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt1879016",
+        "plex": {
+          "guid": "5e165afc275947003dc70c1f",
+          "slug": "operation-mincemeat-2021"
+        },
+        "slug": "operation-mincemeat-2022",
+        "tmdb": 661231,
+        "trakt": 495296
+      },
+      "year": 2022,
+      "title": "Operation Mincemeat",
+      "votes": 2911,
+      "colors": {
+        "poster": [
+          "#CB9255",
+          "#191D2A"
+        ]
+      },
+      "genres": [
+        "war",
+        "history",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/495/296/logos/medium/b799b6042e.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/495/296/thumbs/medium/2f3ca627c4.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/495/296/banners/medium/b3adcfaff2.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/495/296/fanarts/medium/5190a52adb.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/495/296/posters/medium/1e93a517c4.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/495/296/cleararts/medium/8ea9e87211.png.webp"
+        ]
+      },
+      "rating": 6.901408672332764,
+      "status": "released",
+      "country": "us",
+      "runtime": 128,
+      "tagline": "Deception. The greatest weapon in war.",
+      "trailer": "https://youtube.com/watch?v=zwkSyrN0mvY",
+      "homepage": "https://www.warnerbros.co.uk/movies/operation-mincemeat",
+      "language": "en",
+      "overview": "In 1943, two British intelligence officers concoct Operation Mincemeat, wherein their plan to drop a corpse with false papers off the coast of Spain would fool Nazi spies into believing the Allied forces were planning to attack by way of Greece rather than Sicily.",
+      "released": "2022-05-06",
+      "languages": [
+        "de",
+        "es",
+        "en"
+      ],
+      "subgenres": [
+        "spy",
+        "world-war-ii"
+      ],
+      "updated_at": "2026-03-30T17:45:39.000Z",
+      "after_credits": false,
+      "certification": "PG-13",
+      "comment_count": 20,
+      "during_credits": false,
+      "original_title": "Operation Mincemeat",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sr",
+        "sv",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 46,
+    "id": 1263584004,
+    "listed_at": "2025-06-27T17:12:36.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt1540741",
+        "plex": {
+          "guid": "5d7769d496b655001fddab2d",
+          "slug": "a-single-shot"
+        },
+        "slug": "a-single-shot-2013",
+        "tmdb": 159932,
+        "trakt": 103500
+      },
+      "year": 2013,
+      "title": "A Single Shot",
+      "votes": 547,
+      "colors": {
+        "poster": [
+          "#D3D2C6",
+          "#463D37"
+        ]
+      },
+      "genres": [
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/103/500/logos/medium/6b8e88abf1.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/103/500/thumbs/medium/226a85c632.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/103/500/banners/medium/bd96f47aa2.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/103/500/fanarts/medium/0d84c93539.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/103/500/posters/medium/2f49d64f66.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 5.879342079162598,
+      "status": "released",
+      "country": "ca",
+      "runtime": 116,
+      "tagline": "One Chance. One Secret. One Mistake",
+      "trailer": "https://youtube.com/watch?v=iVmYiPBctmE",
+      "homepage": null,
+      "language": "en",
+      "overview": "The tragic death of a beautiful young girl starts a tense and atmospheric game of cat and mouse between hunter John Moon and the hardened backwater criminals out for his blood.",
+      "released": "2013-09-20",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "dog",
+        "wilderness",
+        "lawyer",
+        "small-town",
+        "money",
+        "horse",
+        "divorce",
+        "violence"
+      ],
+      "updated_at": "2026-03-30T17:33:21.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 2,
+      "during_credits": false,
+      "original_title": "A Single Shot",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 47,
+    "id": 1263585089,
+    "listed_at": "2025-06-27T17:14:58.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt4160708",
+        "plex": {
+          "guid": "5d776b3a7a53e9001e71e9e0",
+          "slug": "dont-breathe-2016"
+        },
+        "slug": "don-t-breathe-2016",
+        "tmdb": 300669,
+        "trakt": 224812
+      },
+      "year": 2016,
+      "title": "Don't Breathe",
+      "votes": 19575,
+      "colors": {
+        "poster": [
+          "#DD7C4B",
+          "#06080A"
+        ]
+      },
+      "genres": [
+        "horror",
+        "thriller",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/224/812/logos/medium/13c2651d54.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/224/812/thumbs/medium/707a41f4e5.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/224/812/banners/medium/0b5aa00fed.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/224/812/fanarts/medium/a56a426915.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/224/812/posters/medium/3f826ed0ea.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/224/812/cleararts/medium/0ffff66102.png.webp"
+        ]
+      },
+      "rating": 7.243371486663818,
+      "status": "released",
+      "country": "us",
+      "runtime": 89,
+      "tagline": "This house looked like an easy target, until they found what was inside.",
+      "trailer": "https://youtube.com/watch?v=7koudwTqe0Q",
+      "homepage": "https://www.sonypictures.com/movies/dontbreathe",
+      "language": "en",
+      "overview": "A group of teens break into a blind man's home thinking they'll get away with the perfect crime. They're wrong.",
+      "released": "2016-08-26",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "kidnapping",
+        "thief"
+      ],
+      "updated_at": "2026-03-30T17:35:22.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 94,
+      "during_credits": false,
+      "original_title": "Don't Breathe",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "mk",
+        "nb",
+        "nl",
+        "nn",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 48,
+    "id": 1264730874,
+    "listed_at": "2025-06-28T20:24:49.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt2661044",
+        "plex": {
+          "guid": "5d9c086d705e7a001e6dc723",
+          "slug": "the-100"
+        },
+        "slug": "the-100",
+        "tmdb": 48866,
+        "tvdb": 268592,
+        "trakt": 48562
+      },
+      "airs": {
+        "day": "Wednesday",
+        "time": "20:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2014,
+      "title": "The 100",
+      "votes": 23301,
+      "colors": {
+        "poster": [
+          "#9BB870",
+          "#2D4A1E"
+        ]
+      },
+      "genres": [
+        "drama",
+        "science-fiction",
+        "action",
+        "adventure"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/048/562/logos/medium/bf0af8ff52.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/048/562/thumbs/medium/4252a4d8b6.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/048/562/banners/medium/3453fb7781.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/048/562/fanarts/medium/1e3ce34c11.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/048/562/posters/medium/66cfbc0070.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/048/562/cleararts/medium/ae5572cd3a.png.webp"
+        ]
+      },
+      "rating": 7.716707229614258,
+      "status": "ended",
+      "country": "us",
+      "network": "The CW",
+      "runtime": 42,
+      "tagline": "Survival isn't who you are. It's who you become.",
+      "trailer": "https://youtube.com/watch?v=aDrsItJ_HU4",
+      "homepage": "http://www.cwtv.com/shows/the-100/",
+      "language": "en",
+      "overview": "100 years in the future, when the Earth has been abandoned due to radioactivity, the last surviving humans live on an ark orbiting the planet — but the ark won't last forever. So the repressive regime picks 100 expendable juvenile delinquents to send down to Earth to see if the planet is still habitable.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "survival",
+        "post-apocalyptic-future",
+        "apocalypse",
+        "space",
+        "space-travel"
+      ],
+      "updated_at": "2026-03-31T06:42:24.000Z",
+      "first_aired": "2014-03-20T00:00:00.000Z",
+      "certification": "TV-14",
+      "comment_count": 195,
+      "aired_episodes": 100,
+      "original_title": "The 100",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "km",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 49,
+    "id": 1263585226,
+    "listed_at": "2025-06-27T17:15:21.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0108358",
+        "plex": {
+          "guid": "5d7768385af944001f1faa39",
+          "slug": "tombstone"
+        },
+        "slug": "tombstone-1993",
+        "tmdb": 11969,
+        "trakt": 6982
+      },
+      "year": 1993,
+      "title": "Tombstone",
+      "votes": 6741,
+      "colors": {
+        "poster": [
+          "#EBCF98",
+          "#0C0C0B"
+        ]
+      },
+      "genres": [
+        "western",
+        "action"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/006/982/logos/medium/10f84dd0b5.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/006/982/thumbs/medium/6a514c1462.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/006/982/banners/medium/c03df4afd6.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/006/982/fanarts/medium/941c6cc41b.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/006/982/posters/medium/7d8d9bb944.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/006/982/cleararts/medium/c1405547be.png.webp"
+        ]
+      },
+      "rating": 7.943777084350586,
+      "status": "released",
+      "country": "us",
+      "runtime": 130,
+      "tagline": "Every town has a story. Tombstone has a legend.",
+      "trailer": "https://youtube.com/watch?v=XTWYKf5hXIg",
+      "homepage": null,
+      "language": "en",
+      "overview": "Legendary marshal Wyatt Earp, now a weary gunfighter, joins his brothers Morgan and Virgil to pursue their collective fortune in the thriving mining town of Tombstone. But Earp is forced to don a badge again and get help from his notorious pal Doc Holliday when a gang of renegade brigands and rustlers begins terrorizing the town.",
+      "released": "1993-12-25",
+      "languages": [
+        "la",
+        "en"
+      ],
+      "subgenres": [
+        "19th-century",
+        "historical-figure",
+        "gunfighter",
+        "saloon"
+      ],
+      "updated_at": "2026-03-31T08:32:48.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 32,
+      "during_credits": false,
+      "original_title": "Tombstone",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "my",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  }
+]

@@ -5,7 +5,28 @@ import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
 
 export async function render() {
-  const lists = store.getLists();
+  const lists = await store.getLists();
+
+  // Pre-resolve deck posters
+  const deckData = [];
+  for (const l of lists) {
+    const deckItems = [];
+    for (const item of l.items.slice(0, 4)) {
+      if (item.mediaType === 'season') {
+        const cached = await store.getCached(item.showTmdbId || item.tmdbId, 'tv');
+        const sMeta = cached?.seasons?.find(s => s.season_number === item.seasonNumber);
+        deckItems.push(sMeta?.poster_path ? api.IMG.poster(sMeta.poster_path, 'w185') : (cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null));
+      } else if (item.mediaType === 'episode') {
+        const cached = await store.getCached(item.showTmdbId || item.tmdbId, 'tv');
+        deckItems.push(cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null);
+      } else {
+        const cached = await store.getCached(item.tmdbId, item.mediaType);
+        deckItems.push(cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null);
+      }
+    }
+    deckData.push(deckItems.filter(Boolean));
+  }
+
   return `<div class="page">
     <div class="section__header">
       <h1 class="page-title">Lists <small>${lists.length} lists</small></h1>
@@ -15,13 +36,8 @@ export async function render() {
       </div>
     </div>
     <div class="list-grid" id="lists-grid">
-      ${lists.map(l => {
-        // Deck preview - get first 4 items with posters
-        const deckItems = l.items.slice(0, 4).map(item => {
-          const cached = store.getCached(item.tmdbId, item.mediaType);
-          return cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null;
-        }).filter(Boolean);
-
+      ${lists.map((l, idx) => {
+        const deckItems = deckData[idx];
         return `<div class="list-card" data-id="${l.id}">
           ${deckItems.length > 0 ? `<div class="list-deck" style="margin-bottom:12px">
             ${deckItems.map(p => `<div class="list-deck__card"><img src="${p}" loading="lazy"></div>`).join('')}
@@ -46,17 +62,16 @@ export function init() {
        <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="new-list-desc" placeholder="Optional description"></textarea></div>`,
       `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Create</button>`);
     document.getElementById('mc')?.addEventListener('click', hideModal);
-    document.getElementById('ms')?.addEventListener('click', () => {
+    document.getElementById('ms')?.addEventListener('click', async () => {
       const name = document.getElementById('new-list-name')?.value.trim();
       if (!name) return showToast('Name required', 'error');
-      store.createList(name, document.getElementById('new-list-desc')?.value.trim());
+      await store.createList(name, document.getElementById('new-list-desc')?.value.trim());
       hideModal(); showToast('List created', 'success'); location.hash = '/lists';
     });
   });
 
-  // Export all data
-  document.getElementById('export-btn')?.addEventListener('click', () => {
-    const data = store.exportAll();
+  document.getElementById('export-btn')?.addEventListener('click', async () => {
+    const data = await store.exportAll();
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = `whu-export-${new Date().toISOString().slice(0,10)}.json`; a.click();

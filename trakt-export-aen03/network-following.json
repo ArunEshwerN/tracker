@@ -1,0 +1,58 @@
+[
+  {
+    "followed_at": "2025-02-11T09:06:49.000Z",
+    "user": {
+      "ids": {
+        "slug": "clanhold-cinema",
+        "trakt": 12188021
+      },
+      "images": {
+        "avatar": {
+          "full": "https://media.trakt.tv/images/users/012/188/021/avatars/medium/f8b9496fd9.jpg"
+        }
+      },
+      "username": "Clanhold Cinema",
+      "private": false,
+      "deleted": false,
+      "joined_at": "2022-09-02T19:14:15.000Z",
+      "location": "Calgary, Alberta",
+      "about": "",
+      "name": "Clanhold Cinema",
+      "gender": "other",
+      "age": null,
+      "vip": false,
+      "vip_ep": false,
+      "vip_cover_image": null,
+      "director": false
+    },
+    "total_count": 2
+  },
+  {
+    "followed_at": "2025-02-12T19:47:47.000Z",
+    "user": {
+      "ids": {
+        "slug": "dnaxiii",
+        "trakt": 11695019
+      },
+      "images": {
+        "avatar": {
+          "full": "https://media.trakt.tv/images/users/011/695/019/avatars/medium/57e7732642.png"
+        }
+      },
+      "username": "DNAXIII",
+      "private": true,
+      "deleted": false,
+      "joined_at": "2022-01-05T04:29:28.000Z",
+      "location": "",
+      "about": "",
+      "name": "XIII",
+      "gender": "male",
+      "age": null,
+      "vip": false,
+      "vip_ep": false,
+      "vip_cover_image": null,
+      "director": false
+    },
+    "total_count": 2
+  }
+]

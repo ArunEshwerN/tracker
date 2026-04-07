@@ -1,0 +1,140 @@
+[
+  {
+    "rank": 1,
+    "id": 717035843,
+    "listed_at": "2022-07-12T16:37:43.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt0460681",
+        "plex": {
+          "guid": "5d9c086de9d5a1001f4d9d3f",
+          "slug": "supernatural"
+        },
+        "slug": "supernatural",
+        "tmdb": 1622,
+        "tvdb": 78901,
+        "trakt": 1611
+      },
+      "airs": {
+        "day": "Thursday",
+        "time": "20:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2005,
+      "title": "Supernatural",
+      "votes": 27620,
+      "colors": {
+        "poster": [
+          "#B37133",
+          "#422009"
+        ]
+      },
+      "genres": [
+        "drama",
+        "mystery",
+        "fantasy",
+        "horror"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/001/611/logos/medium/8703317e6f.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/001/611/thumbs/medium/c2770d5664.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/001/611/banners/medium/e916110de4.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/001/611/fanarts/medium/964bc9d5b7.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/001/611/posters/medium/409ba6e554.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/001/611/cleararts/medium/3f86169b92.png.webp"
+        ]
+      },
+      "rating": 8.338414192199707,
+      "status": "ended",
+      "country": "us",
+      "network": "The CW",
+      "runtime": 45,
+      "tagline": "Saving people, hunting things, the family business.",
+      "trailer": "https://youtube.com/watch?v=yy96yJjkvjo",
+      "homepage": "https://www.warnerbros.com/tv/supernatural",
+      "language": "en",
+      "overview": "When they were boys, Sam and Dean Winchester lost their mother to a mysterious and demonic supernatural force. Subsequently, their father raised them to be soldiers. He taught them about the paranormal evil that lives in the dark corners and on the back roads of America ... and he taught them how to kill it. Now, the Winchester brothers crisscross the country in their '67 Chevy Impala, battling every kind of supernatural threat they encounter along the way.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "bromance",
+        "monster",
+        "supernatural",
+        "witch",
+        "ghost",
+        "suspenseful",
+        "dramatic",
+        "angel",
+        "demon",
+        "apocalypse",
+        "demon-hunter",
+        "demonic-possession",
+        "paranormal",
+        "paranormal-phenomena"
+      ],
+      "updated_at": "2026-03-26T17:47:27.000Z",
+      "first_aired": "2005-09-13T00:00:00.000Z",
+      "certification": "TV-14",
+      "comment_count": 185,
+      "aired_episodes": 327,
+      "original_title": "Supernatural",
+      "available_translations": [
+        "ar",
+        "be",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "ml",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "uz",
+        "vi",
+        "zh"
+      ]
+    }
+  }
+]

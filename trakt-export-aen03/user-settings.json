@@ -1,0 +1,258 @@
+{
+  "user": {
+    "username": "AEN03",
+    "private": false,
+    "deleted": false,
+    "name": "AEN03",
+    "vip": false,
+    "vip_ep": false,
+    "director": false,
+    "ids": {
+      "slug": "aen03",
+      "trakt": 12087914,
+      "uuid": "13acba967ecf495c2467e1729d4bd03857ceb32e"
+    },
+    "joined_at": "2022-07-12T16:30:07.000Z",
+    "location": "Earth",
+    "about": "Love everything that comes off the screen",
+    "gender": "male",
+    "age": null,
+    "images": {
+      "avatar": {
+        "full": "https://walter-r2.trakt.tv/images/users/012/087/914/avatars/large/f36a9bafa9.png"
+      }
+    },
+    "vip_og": false,
+    "vip_years": 0,
+    "vip_cover_image": null,
+    "dob": "2003-07-19",
+    "email": "aruneshwern03@gmail.com"
+  },
+  "account": {
+    "timezone": "Europe/London",
+    "date_format": "dmy",
+    "time_24hr": false,
+    "cover_image": null,
+    "token": null,
+    "display_ads": true
+  },
+  "browsing": {
+    "watch_popup_action": "now",
+    "hide_watching_now": false,
+    "list_popup_action": "ask",
+    "week_start_day": "1",
+    "watch_after_rating": "",
+    "watch_only_once": false,
+    "other_site_ratings": false,
+    "release_date_ignore_runtime": false,
+    "display_early_ratings": false,
+    "hide_episode_type_tags": false,
+    "hide_unsaved_filters_prompt": false,
+    "spoilers": {
+      "episodes": "show",
+      "shows": "show",
+      "movies": "show",
+      "comments": "show",
+      "ratings": "show",
+      "actors": "show"
+    },
+    "calendar": {
+      "period": "week",
+      "start_day": "today",
+      "layout": "list",
+      "image_type": "logo",
+      "hide_specials": false,
+      "autoscroll": false
+    },
+    "progress": {
+      "on_deck": {
+        "sort": "added",
+        "sort_how": "asc",
+        "refresh": false,
+        "simple_progress": false,
+        "only_favorites": false
+      },
+      "watched": {
+        "refresh": false,
+        "simple_progress": false,
+        "include_specials": false,
+        "include_watchlisted": false,
+        "include_collected": false,
+        "sort": "added",
+        "sort_how": "asc",
+        "use_last_activity": true,
+        "grid_view": false
+      },
+      "collected": {
+        "refresh": false,
+        "simple_progress": false,
+        "include_specials": false,
+        "include_watchlisted": false,
+        "include_watched": false,
+        "sort": "added",
+        "sort_how": "asc",
+        "use_last_activity": true,
+        "grid_view": false
+      }
+    },
+    "watchnow": {
+      "country": "in",
+      "favorites": [],
+      "only_favorites": false
+    },
+    "dark_knight": "false",
+    "app_theme": "purple",
+    "welcome": {
+      "completed_at": "2022-07-12T16:32:06.000Z",
+      "exit_step": null
+    },
+    "genres": {
+      "favorites": [
+        "drama",
+        "family",
+        "fantasy",
+        "history",
+        "home-and-garden",
+        "horror",
+        "mystery",
+        "suspense",
+        "thriller",
+        "war",
+        "western"
+      ],
+      "disliked": null
+    },
+    "comments": {
+      "blocked_uids": []
+    },
+    "recommendations": {
+      "ignore_collected": false,
+      "ignore_watchlisted": false
+    },
+    "rewatching": {
+      "adjust_percentage": false
+    },
+    "profile": {
+      "favorites": {
+        "sort_by": "random",
+        "sort_how": "asc"
+      },
+      "most_watched_shows": {
+        "sort_by": "plays",
+        "tab": "last_30_days"
+      },
+      "most_watched_movies": {
+        "sort_by": "time",
+        "tab": "last_30_days"
+      }
+    },
+    "search": {
+      "image_type": "poster",
+      "recent_queries": [
+        {
+          "query": "seal team",
+          "type": "shows",
+          "created_at": 1773486023
+        },
+        {
+          "query": "the notebook",
+          "type": "movies",
+          "created_at": 1773483368
+        },
+        {
+          "query": "cape fear",
+          "type": "movies",
+          "created_at": 1772967287
+        },
+        {
+          "query": "blade runner 2049",
+          "type": "movies",
+          "created_at": 1772882461
+        },
+        {
+          "query": "blade runner",
+          "type": "movies",
+          "created_at": 1772435577
+        }
+      ]
+    },
+    "yir": {
+      "shows_most_played": "played",
+      "movies_most_played": "watched"
+    }
+  },
+  "connections": {
+    "facebook": false,
+    "twitter": false,
+    "mastodon": false,
+    "google": true,
+    "tumblr": false,
+    "medium": false,
+    "slack": false,
+    "apple": false,
+    "dropbox": false,
+    "microsoft": false
+  },
+  "sharing_text": {
+    "watching": "I'm watching [item]",
+    "watched": "I just watched [item]",
+    "rated": null
+  },
+  "sharing": {
+    "email": {
+      "new_follower": true,
+      "comment_mention": true,
+      "comment_reply": true,
+      "comment_like": true,
+      "list_comment": true,
+      "list_like": true,
+      "pending_collaboration": true,
+      "weekly_digest": false,
+      "mir": true,
+      "streaming_optimizations": true
+    },
+    "app": {
+      "new_follower": true,
+      "comment_mention": true,
+      "comment_reply": true,
+      "comment_like": true,
+      "list_comment": true,
+      "list_like": true,
+      "pending_collaboration": true,
+      "weekly_digest": true,
+      "mir": true
+    }
+  },
+  "limits": {
+    "list": {
+      "count": 5,
+      "item_count": 250
+    },
+    "watchlist": {
+      "item_count": 250
+    },
+    "favorites": {
+      "item_count": 100
+    },
+    "search": {
+      "recent_count": 5
+    },
+    "collection": {
+      "item_count": 100
+    },
+    "notes": {
+      "item_count": 100
+    },
+    "saved_filters": {
+      "count": 5
+    },
+    "recommendations": {
+      "item_count": 100
+    }
+  },
+  "permissions": {
+    "commenting": true,
+    "liking": true,
+    "following": true
+  }
+}

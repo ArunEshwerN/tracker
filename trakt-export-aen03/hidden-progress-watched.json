@@ -1,0 +1,104 @@
+[
+  {
+    "hidden_at": "2025-01-27T19:18:22.000Z",
+    "type": "show",
+    "show": {
+      "title": "Big Sky",
+      "year": 2020,
+      "ids": {
+        "trakt": 158901,
+        "slug": "big-sky-2020",
+        "tvdb": 378023,
+        "imdb": "tt11794642",
+        "tmdb": 100010,
+        "tvrage": null
+      },
+      "aired_episodes": 47
+    }
+  },
+  {
+    "hidden_at": "2025-01-27T19:18:18.000Z",
+    "type": "show",
+    "show": {
+      "title": "True Detective",
+      "year": 2014,
+      "ids": {
+        "trakt": 46375,
+        "slug": "true-detective",
+        "tvdb": 270633,
+        "imdb": "tt2356777",
+        "tmdb": 46648,
+        "tvrage": null
+      },
+      "aired_episodes": 30
+    }
+  },
+  {
+    "hidden_at": "2025-01-27T19:18:14.000Z",
+    "type": "show",
+    "show": {
+      "title": "Better Call Saul",
+      "year": 2015,
+      "ids": {
+        "trakt": 59660,
+        "slug": "better-call-saul",
+        "tvdb": 273181,
+        "imdb": "tt3032476",
+        "tmdb": 60059,
+        "tvrage": null
+      },
+      "aired_episodes": 63
+    }
+  },
+  {
+    "hidden_at": "2025-01-27T19:18:11.000Z",
+    "type": "show",
+    "show": {
+      "title": "Wayward Pines",
+      "year": 2015,
+      "ids": {
+        "trakt": 53085,
+        "slug": "wayward-pines",
+        "tvdb": 269750,
+        "imdb": "tt2618986",
+        "tmdb": 53425,
+        "tvrage": null
+      },
+      "aired_episodes": 20
+    }
+  },
+  {
+    "hidden_at": "2025-01-27T19:18:08.000Z",
+    "type": "show",
+    "show": {
+      "title": "The Night Agent",
+      "year": 2023,
+      "ids": {
+        "trakt": 184471,
+        "slug": "the-night-agent",
+        "tvdb": 407281,
+        "imdb": "tt13918776",
+        "tmdb": 129552,
+        "tvrage": null
+      },
+      "aired_episodes": 30
+    }
+  },
+  {
+    "hidden_at": "2025-01-27T19:18:02.000Z",
+    "type": "show",
+    "show": {
+      "title": "The Twilight Zone",
+      "year": 1959,
+      "ids": {
+        "trakt": 6318,
+        "slug": "the-twilight-zone-1959",
+        "tvdb": 73587,
+        "imdb": "tt0052520",
+        "tmdb": 6357,
+        "tvrage": null
+      },
+      "aired_episodes": 156
+    }
+  }
+]

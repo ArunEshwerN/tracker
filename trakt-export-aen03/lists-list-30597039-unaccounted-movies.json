@@ -1,0 +1,232 @@
+[
+  {
+    "rank": 2,
+    "id": 1170487854,
+    "listed_at": "2025-02-07T15:38:01.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0078788",
+        "plex": {
+          "guid": "5d77682454c0f0001f301a45",
+          "slug": "apocalypse-now"
+        },
+        "slug": "apocalypse-now-1979",
+        "tmdb": 28,
+        "trakt": 23
+      },
+      "year": 1979,
+      "title": "Apocalypse Now",
+      "votes": 14072,
+      "colors": {
+        "poster": [
+          "#BA4842",
+          "#260F11"
+        ]
+      },
+      "genres": [
+        "war",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/000/023/logos/medium/049a011f88.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/000/023/thumbs/medium/41c4ccfbea.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/000/023/banners/medium/c089ceb762.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/000/023/fanarts/medium/ec3bf57624.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/000/023/posters/medium/892cf7e603.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/000/023/cleararts/medium/87d61fa39d.png.webp"
+        ]
+      },
+      "rating": 8.214183807373047,
+      "status": "released",
+      "country": "us",
+      "runtime": 147,
+      "tagline": "This is the end...",
+      "trailer": "https://youtube.com/watch?v=9l-ViOOFH-s",
+      "homepage": "https://www.apocalypsenow.com",
+      "language": "en",
+      "overview": "At the height of the Vietnam war, Captain Benjamin Willard is sent on a dangerous mission that, officially, \"does not exist, nor will it ever exist.\" His goal is to locate - and eliminate - a mysterious Green Beret Colonel named Walter Kurtz, who has been leading his personal army on illegal guerrilla missions into enemy territory.",
+      "released": "1979-08-15",
+      "languages": [
+        "km",
+        "en",
+        "fr",
+        "vi"
+      ],
+      "subgenres": [
+        "central-intelligence-agency-cia",
+        "military",
+        "jungle",
+        "absurd",
+        "surrealism",
+        "brutality",
+        "anti-war",
+        "army",
+        "vietnam-war"
+      ],
+      "updated_at": "2026-03-30T16:58:11.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 40,
+      "during_credits": false,
+      "original_title": "Apocalypse Now",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 1,
+    "id": 1170342153,
+    "listed_at": "2025-02-07T06:18:01.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt0074483",
+        "plex": {
+          "guid": "5d776d16ad5437001f7ccaae",
+          "slug": "the-enforcer-1976"
+        },
+        "slug": "the-enforcer-1976",
+        "tmdb": 10649,
+        "trakt": 5823
+      },
+      "year": 1976,
+      "title": "The Enforcer",
+      "votes": 1727,
+      "colors": {
+        "poster": [
+          "#E8E7E9",
+          "#542326"
+        ]
+      },
+      "genres": [
+        "action",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/005/823/logos/medium/c689a6f631.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/005/823/thumbs/medium/7ef1e12198.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/005/823/banners/medium/82d9157807.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/005/823/fanarts/medium/6b5e7f39b5.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/005/823/posters/medium/bd4bb0ae01.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/005/823/cleararts/medium/01ca36ff34.png.webp"
+        ]
+      },
+      "rating": 6.986681938171387,
+      "status": "released",
+      "country": "us",
+      "runtime": 96,
+      "tagline": "The dirtiest Harry of them all.",
+      "trailer": "https://youtube.com/watch?v=ocz7A2B9H-c",
+      "homepage": null,
+      "language": "en",
+      "overview": "Dirty Harry Callahan returns again, this time saddled with a rookie female partner. Together, they must stop a terrorist group consisting of angry Vietnam veterans.",
+      "released": "1976-12-22",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [],
+      "updated_at": "2026-03-31T08:37:54.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 11,
+      "during_credits": false,
+      "original_title": "The Enforcer",
+      "available_translations": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  }
+]

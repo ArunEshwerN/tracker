@@ -1,0 +1,48 @@
+{
+  "movies": {
+    "plays": 348,
+    "watched": 340,
+    "minutes": 44072,
+    "collected": 0,
+    "ratings": 186,
+    "comments": 0
+  },
+  "shows": {
+    "watched": 73,
+    "collected": 0,
+    "ratings": 48,
+    "comments": 0
+  },
+  "seasons": {
+    "ratings": 40,
+    "comments": 0
+  },
+  "episodes": {
+    "plays": 2020,
+    "watched": 1745,
+    "minutes": 98570,
+    "collected": 0,
+    "ratings": 249,
+    "comments": 0
+  },
+  "network": {
+    "friends": 0,
+    "followers": 0,
+    "following": 2
+  },
+  "ratings": {
+    "total": 523,
+    "distribution": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 33,
+      "6": 81,
+      "7": 223,
+      "8": 133,
+      "9": 32,
+      "10": 20
+    }
+  }
+}

@@ -14,6 +14,7 @@ import * as progress from './pages/progress.js';
 import * as movieDetail from './pages/movie-detail.js';
 import * as showDetail from './pages/show-detail.js';
 import * as episodeDetail from './pages/episode-detail.js';
+import * as seasonDetail from './pages/season-detail.js';
 import * as settings from './pages/settings.js';
 
 const app = document.getElementById('app');
@@ -24,7 +25,7 @@ async function renderPage(page, params = {}) {
   try {
     const content = await page.render(params);
     app.querySelector('.main-content').innerHTML = content;
-    if (page.init) page.init(params);
+    if (page.init) await page.init(params);
   } catch (e) {
     console.error('Page render error:', e);
     app.querySelector('.main-content').innerHTML = `<div class="empty-state"><div class="empty-state__title">Error loading page</div><div class="empty-state__text">${e.message}</div></div>`;
@@ -41,8 +42,12 @@ addRoute('/stats', p => renderPage(stats, p));
 addRoute('/progress', p => renderPage(progress, p));
 addRoute('/movie/:id', p => renderPage(movieDetail, p));
 addRoute('/show/:id', p => renderPage(showDetail, p));
+addRoute('/show/:showId/season/:sn', p => renderPage(seasonDetail, p));
 addRoute('/episode/:showId/:season/:episode', p => renderPage(episodeDetail, p));
 addRoute('/settings', p => renderPage(settings, p));
 
-initStore();
-initRouter();
+async function boot() {
+  await initStore();
+  initRouter();
+}
+boot();

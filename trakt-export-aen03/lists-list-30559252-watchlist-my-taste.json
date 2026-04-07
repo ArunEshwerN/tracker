@@ -1,0 +1,1346 @@
+[
+  {
+    "rank": 4,
+    "id": 1259358761,
+    "listed_at": "2025-06-22T16:13:14.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt6217306",
+        "plex": {
+          "guid": "5d777089cfbb56001fb89710",
+          "slug": "apostle-2018"
+        },
+        "slug": "apostle-2018",
+        "tmdb": 424121,
+        "trakt": 269372
+      },
+      "year": 2018,
+      "title": "Apostle",
+      "votes": 3571,
+      "colors": {
+        "poster": [
+          "#C6BBB4",
+          "#1F1D1B"
+        ]
+      },
+      "genres": [
+        "mystery",
+        "horror"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/269/372/logos/medium/5dca2f38eb.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/269/372/thumbs/medium/40f667d22b.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/269/372/banners/medium/bfc50014dc.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/269/372/fanarts/medium/1881f500a4.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/269/372/posters/medium/98182b4c69.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/movies/000/269/372/cleararts/medium/b48141653a.png.webp"
+        ]
+      },
+      "rating": 6.420610427856445,
+      "status": "released",
+      "country": "gb",
+      "runtime": 129,
+      "tagline": "Your god can't help you.",
+      "trailer": "https://youtube.com/watch?v=J1JdWOqc9Q8",
+      "homepage": null,
+      "language": "en",
+      "overview": "In 1905, a man travels to a remote island in search of his missing sister who has been kidnapped by a mysterious religious cult.",
+      "released": "2018-10-12",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "subgenres": [
+        "murder",
+        "cult",
+        "father-daughter-relationship",
+        "religion",
+        "gore",
+        "1900s"
+      ],
+      "updated_at": "2026-03-30T17:37:52.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 23,
+      "during_credits": false,
+      "original_title": "Apostle",
+      "available_translations": [
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 3,
+    "id": 1259358571,
+    "listed_at": "2025-06-22T16:12:47.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt6519410",
+        "plex": {
+          "guid": "5d9c08cc08fddd001f2a16bb",
+          "slug": "black-spot"
+        },
+        "slug": "black-spot",
+        "tmdb": 70613,
+        "tvdb": 325084,
+        "trakt": 117372
+      },
+      "airs": {
+        "day": "Monday",
+        "time": "21:00",
+        "timezone": "Europe/Brussels"
+      },
+      "year": 2017,
+      "title": "Black Spot",
+      "votes": 724,
+      "colors": {
+        "poster": [
+          "#B4C1C3",
+          "#152023"
+        ]
+      },
+      "genres": [
+        "mystery",
+        "drama",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/117/372/logos/medium/9f2e94089d.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/117/372/thumbs/medium/6b6ad52cb7.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/117/372/banners/medium/10390a9af8.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/117/372/fanarts/medium/2d87942fd5.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/117/372/posters/medium/7abc9e94ae.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/117/372/cleararts/medium/9b050a3234.png.webp"
+        ]
+      },
+      "rating": 7.016574382781982,
+      "status": "ended",
+      "country": "be",
+      "network": "La Une",
+      "runtime": 56,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=u7V2yVKYq_Y",
+      "homepage": null,
+      "language": "fr",
+      "overview": "In the small bordertown of Villefranche, lost in the heart of a large forest, crime rate is six times higher than elsewhere in the area. Each new crime Major Laurène Weiss solves with the help of her unusual team makes her sink deeper and deeper into secrets of the area.",
+      "languages": [
+        "fr"
+      ],
+      "subgenres": [
+        "detective",
+        "investigation",
+        "murder",
+        "police",
+        "supernatural",
+        "forest"
+      ],
+      "updated_at": "2026-03-31T11:31:09.000Z",
+      "first_aired": "2017-03-09T20:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 7,
+      "aired_episodes": 16,
+      "original_title": "Zone blanche",
+      "available_translations": [
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 6,
+    "id": 1259359325,
+    "listed_at": "2025-06-22T16:14:06.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt6218358",
+        "plex": {
+          "guid": "5d776d6aad5437001f7d563a",
+          "slug": "calibre"
+        },
+        "slug": "calibre-2018",
+        "tmdb": 474051,
+        "trakt": 321691
+      },
+      "year": 2018,
+      "title": "Calibre",
+      "votes": 1835,
+      "colors": {
+        "poster": [
+          "#901D1E",
+          "#423737"
+        ]
+      },
+      "genres": [
+        "thriller",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/321/691/logos/medium/4909dc4ba1.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/321/691/thumbs/medium/b834c8e313.jpg.webp"
+        ],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/321/691/fanarts/medium/90ae274e93.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/321/691/posters/medium/efdc153afa.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 6.790190696716309,
+      "status": "released",
+      "country": "gb",
+      "runtime": 101,
+      "tagline": "You can't bury the truth",
+      "trailer": "https://youtube.com/watch?v=x6yaSYAk2KU",
+      "homepage": "https://www.wellingtonfilms.co.uk/calibre",
+      "language": "en",
+      "overview": "Two lifelong friends head up to an isolated Scottish Highlands village for a weekend hunting trip that descends into a never-ending nightmare as they attempt to cover up a horrific hunting accident.",
+      "released": "2018-06-29",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "friendship",
+        "paranoia",
+        "hotel"
+      ],
+      "updated_at": "2026-03-30T17:40:04.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 16,
+      "during_credits": false,
+      "original_title": "Calibre",
+      "available_translations": [
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 10,
+    "id": 1266293390,
+    "listed_at": "2025-06-30T13:07:49.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt19231492",
+        "plex": {
+          "guid": "5fd2a1b82de5fd002dd4c7b1",
+          "slug": "dark-matter-2024"
+        },
+        "slug": "dark-matter-2024",
+        "tmdb": 196322,
+        "tvdb": 393159,
+        "trakt": 170597
+      },
+      "airs": {
+        "day": "Tuesday",
+        "time": "22:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2024,
+      "title": "Dark Matter",
+      "votes": 4237,
+      "colors": {
+        "poster": [
+          "#B6D4D6",
+          "#1E1C20"
+        ]
+      },
+      "genres": [
+        "fantasy",
+        "science-fiction",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/170/597/logos/medium/f3e440d3cd.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/170/597/thumbs/medium/119a7378de.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/170/597/banners/medium/3d46b840e2.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/170/597/fanarts/medium/7f2a2b2f3f.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/170/597/posters/medium/dcc3e5567e.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.639367580413818,
+      "status": "returning series",
+      "country": "us",
+      "network": "Apple TV",
+      "runtime": 55,
+      "tagline": "One life. Infinite possibilities.",
+      "trailer": "https://youtube.com/watch?v=j6ucGt_Xp14",
+      "homepage": "https://tv.apple.com/show/umc.cmc.4luj45vtqpmjsvb6sc2675oeg",
+      "language": "en",
+      "overview": "Jason Dessen is abducted into an alternate version of his life. To get back to his true family, he embarks on a harrowing journey to save them from the most terrifying foe imaginable: himself.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "scientist"
+      ],
+      "updated_at": "2026-03-30T13:47:00.000Z",
+      "first_aired": "2024-05-08T02:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 77,
+      "aired_episodes": 9,
+      "original_title": "Dark Matter",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 2,
+    "id": 1259358303,
+    "listed_at": "2025-06-22T16:12:30.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt3498622",
+        "plex": {
+          "guid": "5d9c0846d4f2a9001f7ff63b",
+          "slug": "fortitude"
+        },
+        "slug": "fortitude",
+        "tmdb": 61335,
+        "tvdb": 281976,
+        "trakt": 60831
+      },
+      "airs": {
+        "day": "Thursday",
+        "time": "21:00",
+        "timezone": "Europe/London"
+      },
+      "year": 2015,
+      "title": "Fortitude",
+      "votes": 1258,
+      "colors": {
+        "poster": [
+          "#B4C8D0",
+          "#686E7D"
+        ]
+      },
+      "genres": [
+        "drama",
+        "mystery",
+        "crime",
+        "fantasy",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/060/831/logos/medium/b264beec2e.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/060/831/thumbs/medium/f39a40857e.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/060/831/banners/medium/944856eee9.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/060/831/fanarts/medium/5686924c68.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/060/831/posters/medium/9d73ce50fb.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/060/831/cleararts/medium/e76b9a336d.png.webp"
+        ]
+      },
+      "rating": 7.124006271362305,
+      "status": "ended",
+      "country": "gb",
+      "network": "Sky Atlantic",
+      "runtime": 42,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=egy3n-7DQAU",
+      "homepage": "https://www.sky.com/watch/title/series/fortitude",
+      "language": "en",
+      "overview": "Fortitude is a place like nowhere else. Although surrounded by the savage beauty of the Arctic landscape, Fortitude is one of the safest towns on earth. There has never been a violent crime here. Until now. In such a close-knit community a murder touches everyone and the unsettling, mysterious horror of this crime threatens the future of the town itself.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "murder",
+        "police",
+        "nordic-noir"
+      ],
+      "updated_at": "2026-03-31T06:34:33.000Z",
+      "first_aired": "2015-01-29T21:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 18,
+      "aired_episodes": 25,
+      "original_title": "Fortitude",
+      "available_translations": [
+        "bg",
+        "bs",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "uk",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 5,
+    "id": 1259359177,
+    "listed_at": "2025-06-22T16:13:42.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt5057140",
+        "plex": {
+          "guid": "5d776c3b7a53e9001e73d829",
+          "slug": "hold-the-dark"
+        },
+        "slug": "hold-the-dark-2018",
+        "tmdb": 395841,
+        "trakt": 238665
+      },
+      "year": 2018,
+      "title": "Hold the Dark",
+      "votes": 2581,
+      "colors": {
+        "poster": [
+          "#A4B1B4",
+          "#263851"
+        ]
+      },
+      "genres": [
+        "thriller",
+        "mystery",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/238/665/logos/medium/0be6a8ffba.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/238/665/thumbs/medium/de24780ffc.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/movies/000/238/665/banners/medium/8b21df7740.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/238/665/fanarts/medium/58667a01f6.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/238/665/posters/medium/92091fb0f7.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 5.864780902862549,
+      "status": "released",
+      "country": "us",
+      "runtime": 125,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=OFAwDO6b5KI",
+      "homepage": null,
+      "language": "en",
+      "overview": "In the grim Alaskan winter, a naturalist hunts for wolves blamed for killing a local boy, but he soon finds himself swept into a chilling mystery.",
+      "released": "2018-09-22",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "murder",
+        "police",
+        "shootout",
+        "soldier",
+        "writer"
+      ],
+      "updated_at": "2026-03-30T17:38:07.000Z",
+      "after_credits": false,
+      "certification": null,
+      "comment_count": 29,
+      "during_credits": false,
+      "original_title": "Hold the Dark",
+      "available_translations": [
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sr",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 12,
+    "id": 1266297483,
+    "listed_at": "2025-06-30T13:14:48.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt31510819",
+        "plex": {
+          "guid": "65e04d051f43644ac5a79a99",
+          "slug": "mobland"
+        },
+        "slug": "mobland",
+        "tmdb": 247718,
+        "tvdb": 446831,
+        "trakt": 228595
+      },
+      "airs": {
+        "day": "Sunday",
+        "time": "03:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2025,
+      "title": "MobLand",
+      "votes": 6368,
+      "colors": {
+        "poster": [
+          "#C25F61",
+          "#191B21"
+        ]
+      },
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/228/595/logos/medium/a249cbb88d.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/228/595/thumbs/medium/6074f6ff5a.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/228/595/banners/medium/c12bf5bbb1.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/228/595/fanarts/medium/f08edbdd28.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/228/595/posters/medium/e48e8ff899.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/228/595/cleararts/medium/b29a313363.png.webp"
+        ]
+      },
+      "rating": 8.360081672668457,
+      "status": "returning series",
+      "country": "us",
+      "network": "Paramount+",
+      "runtime": 60,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=qKGgw7Ob5f4",
+      "homepage": "https://www.paramountplus.com/shows/mobland",
+      "language": "en",
+      "overview": "Two mob families clash in a war that threatens to topple empires and lives.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "betrayal",
+        "gangster",
+        "murder"
+      ],
+      "updated_at": "2026-03-30T13:47:12.000Z",
+      "first_aired": "2025-03-30T07:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 62,
+      "aired_episodes": 10,
+      "original_title": "MobLand",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 9,
+    "id": 1266293355,
+    "listed_at": "2025-06-30T13:07:33.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt24053860",
+        "plex": {
+          "guid": "6369cdb7b4c639d1fdef34f7",
+          "slug": "the-day-of-the-jackal"
+        },
+        "slug": "the-day-of-the-jackal",
+        "tmdb": 222766,
+        "tvdb": 426866,
+        "trakt": 203380
+      },
+      "airs": {
+        "day": "Thursday",
+        "time": "02:00",
+        "timezone": "Europe/London"
+      },
+      "year": 2024,
+      "title": "The Day of the Jackal",
+      "votes": 5963,
+      "colors": {
+        "poster": [
+          "#CF675A",
+          "#291A12"
+        ]
+      },
+      "genres": [
+        "drama",
+        "action",
+        "adventure",
+        "mystery"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/203/380/logos/medium/3d44e6dd42.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/203/380/thumbs/medium/12cce097fe.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/203/380/banners/medium/c24aa67cb8.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/203/380/fanarts/medium/e4f9ec77ba.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/203/380/posters/medium/c944e8b150.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 8.090391159057617,
+      "status": "returning series",
+      "country": "gb",
+      "network": "Sky Showcase",
+      "runtime": 50,
+      "tagline": "The hunter. Hunted.",
+      "trailer": "https://youtube.com/watch?v=EUb_04MdnMI",
+      "homepage": "https://www.sky.com/watch/the-day-of-the-jackal",
+      "language": "en",
+      "overview": "An unrivalled and highly elusive lone assassin, the Jackal, makes his living carrying out hits for the highest fee. But following his latest kill, he meets his match in a tenacious British intelligence officer who starts to track down the Jackal in a thrilling cat-and-mouse chase across Europe, leaving destruction in its wake.",
+      "languages": [
+        "en",
+        "es",
+        "de"
+      ],
+      "subgenres": [
+        "hitman"
+      ],
+      "updated_at": "2026-03-30T13:36:31.000Z",
+      "first_aired": "2024-11-07T02:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 86,
+      "aired_episodes": 10,
+      "original_title": "The Day of the Jackal",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ka",
+        "ko",
+        "lt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 8,
+    "id": 1259361361,
+    "listed_at": "2025-06-22T16:16:14.000Z",
+    "notes": null,
+    "type": "movie",
+    "movie": {
+      "ids": {
+        "imdb": "tt5867314",
+        "plex": {
+          "guid": "5d77703dfb0d55001f5eb8d6",
+          "slug": "the-empty-man"
+        },
+        "slug": "the-empty-man-2020",
+        "tmdb": 516632,
+        "trakt": 364989
+      },
+      "year": 2020,
+      "title": "The Empty Man",
+      "votes": 2961,
+      "colors": {
+        "poster": [
+          "#E1E1E1",
+          "#040404"
+        ]
+      },
+      "genres": [
+        "horror",
+        "mystery"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/movies/000/364/989/logos/medium/73703a12a7.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/movies/000/364/989/thumbs/medium/83a4e62093.jpg.webp"
+        ],
+        "banner": [],
+        "fanart": [
+          "media.trakt.tv/images/movies/000/364/989/fanarts/medium/85a4bf018c.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/movies/000/364/989/posters/medium/a8a07ccf04.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 6.172576904296875,
+      "status": "released",
+      "country": "us",
+      "runtime": 137,
+      "tagline": "The first night you hear him. The second night you see him. The third night he finds you.",
+      "trailer": "https://youtube.com/watch?v=aistYRvIml0",
+      "homepage": "https://www.20thcenturystudios.com/movies/the-empty-man",
+      "language": "en",
+      "overview": "On the trail of a missing girl, an ex-cop comes across a secretive group attempting to summon a terrifying supernatural entity.",
+      "released": "2020-10-23",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "detective",
+        "investigation",
+        "missing-person",
+        "cult",
+        "hospital",
+        "based-on-graphic-novel",
+        "experiment",
+        "occult",
+        "based-on-comic"
+      ],
+      "updated_at": "2026-03-30T17:43:18.000Z",
+      "after_credits": false,
+      "certification": "R",
+      "comment_count": 42,
+      "during_credits": false,
+      "original_title": "The Empty Man",
+      "available_translations": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 11,
+    "id": 1266293761,
+    "listed_at": "2025-06-30T13:08:18.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt13210838",
+        "plex": {
+          "guid": "6365f4db354ca0d2edfad043",
+          "slug": "the-gentlemen"
+        },
+        "slug": "the-gentlemen",
+        "tmdb": 236235,
+        "tvdb": 426845,
+        "trakt": 211407
+      },
+      "airs": {
+        "day": "Thursday",
+        "time": "08:00",
+        "timezone": "Europe/London"
+      },
+      "year": 2024,
+      "title": "The Gentlemen",
+      "votes": 6304,
+      "colors": {
+        "poster": [
+          "#CB9365",
+          "#2E1D20"
+        ]
+      },
+      "genres": [
+        "comedy",
+        "crime",
+        "drama"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/211/407/logos/medium/c0e75a7c81.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/211/407/thumbs/medium/52dca33a54.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/211/407/banners/medium/26e807f397.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/211/407/fanarts/medium/3113cc11ec.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/211/407/posters/medium/eee107da4f.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 8.067893028259277,
+      "status": "returning series",
+      "country": "gb",
+      "network": "Netflix",
+      "runtime": 50,
+      "tagline": "A new class of criminal.",
+      "trailer": "https://youtube.com/watch?v=wyEOwHrpZH4",
+      "homepage": "https://www.netflix.com/title/81437051",
+      "language": "en",
+      "overview": "When aristocratic Eddie inherits the family estate, he discovers that it's home to an enormous weed empire — and its proprietors aren't going anywhere.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "based-on-movie",
+        "hilarious",
+        "dark-comedy",
+        "witty"
+      ],
+      "updated_at": "2026-03-31T13:49:16.000Z",
+      "first_aired": "2024-03-07T08:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 40,
+      "aired_episodes": 8,
+      "original_title": "The Gentlemen",
+      "available_translations": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "lt",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tl",
+        "tr",
+        "uk",
+        "vi",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 7,
+    "id": 1259360241,
+    "listed_at": "2025-06-22T16:14:42.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt2521668",
+        "plex": {
+          "guid": "5d9c086ae264b7001fc43425",
+          "slug": "the-returned"
+        },
+        "slug": "the-returned",
+        "tmdb": 46616,
+        "tvdb": 263677,
+        "trakt": 46344
+      },
+      "airs": {
+        "day": "Monday",
+        "time": "00:00",
+        "timezone": "Europe/Paris"
+      },
+      "year": 2012,
+      "title": "The Returned",
+      "votes": 1800,
+      "colors": {
+        "poster": [
+          "#829EA4",
+          "#323F41"
+        ]
+      },
+      "genres": [
+        "drama",
+        "mystery",
+        "fantasy",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/046/344/logos/medium/dc60f106b3.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/046/344/thumbs/medium/8f36e80acd.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/046/344/banners/medium/a85dbe6efe.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/046/344/fanarts/medium/ecbcca0dbb.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/046/344/posters/medium/2adc73d828.jpg.webp"
+        ],
+        "clearart": []
+      },
+      "rating": 7.862222194671631,
+      "status": "ended",
+      "country": "fr",
+      "network": "Canal+",
+      "runtime": 55,
+      "tagline": "The dead have returned. But this is a homecoming like no other.",
+      "trailer": "https://youtube.com/watch?v=5bv_5IBPVuo",
+      "homepage": "http://lesrevenants.canalplus.fr/",
+      "language": "fr",
+      "overview": "In the shadow of an enormous hydraulic dam, the lives of the residents of a small French town are changed to their core when hundreds of previously dead relatives all return home on the same day.",
+      "languages": [
+        "fr"
+      ],
+      "subgenres": [
+        "based-on-movie",
+        "supernatural",
+        "small-town",
+        "loss-of-loved-one",
+        "teacher"
+      ],
+      "updated_at": "2026-03-31T07:36:58.000Z",
+      "first_aired": "2012-11-25T23:00:00.000Z",
+      "certification": "TV-MA",
+      "comment_count": 21,
+      "aired_episodes": 16,
+      "original_title": "Les Revenants",
+      "available_translations": [
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "pt",
+        "ru",
+        "zh"
+      ]
+    }
+  },
+  {
+    "rank": 1,
+    "id": 1259357875,
+    "listed_at": "2025-06-22T16:11:50.000Z",
+    "notes": null,
+    "type": "show",
+    "show": {
+      "ids": {
+        "imdb": "tt2708480",
+        "plex": {
+          "guid": "5d9c08e61cae62001f74fa9e",
+          "slug": "the-terror"
+        },
+        "slug": "the-terror",
+        "tmdb": 75191,
+        "tvdb": 322191,
+        "trakt": 115673
+      },
+      "airs": {
+        "day": "Monday",
+        "time": "21:00",
+        "timezone": "America/New_York"
+      },
+      "year": 2018,
+      "title": "The Terror",
+      "votes": 3103,
+      "colors": {
+        "poster": [
+          "#C4D7D5",
+          "#071721"
+        ]
+      },
+      "genres": [
+        "drama",
+        "mystery",
+        "fantasy",
+        "science-fiction"
+      ],
+      "images": {
+        "logo": [
+          "media.trakt.tv/images/shows/000/115/673/logos/medium/be92608829.png.webp"
+        ],
+        "thumb": [
+          "media.trakt.tv/images/shows/000/115/673/thumbs/medium/7ebe2e6d49.jpg.webp"
+        ],
+        "banner": [
+          "media.trakt.tv/images/shows/000/115/673/banners/medium/2501cce252.jpg.webp"
+        ],
+        "fanart": [
+          "media.trakt.tv/images/shows/000/115/673/fanarts/medium/4e29d14e5b.jpg.webp"
+        ],
+        "poster": [
+          "media.trakt.tv/images/shows/000/115/673/posters/medium/55c0f78e04.jpg.webp"
+        ],
+        "clearart": [
+          "media.trakt.tv/images/shows/000/115/673/cleararts/medium/72ef775cbc.png.webp"
+        ]
+      },
+      "rating": 7.517885684967041,
+      "status": "returning series",
+      "country": "us",
+      "network": "AMC+",
+      "runtime": 44,
+      "tagline": "",
+      "trailer": "https://youtube.com/watch?v=OPos66MpHe8",
+      "homepage": null,
+      "language": "en",
+      "overview": "A chilling anthology series featuring stories of people in terrifying situations inspired by true historical events.",
+      "languages": [
+        "en"
+      ],
+      "subgenres": [
+        "anthology",
+        "horror-anthology"
+      ],
+      "updated_at": "2026-03-31T11:44:13.000Z",
+      "first_aired": "2018-03-27T01:00:00.000Z",
+      "certification": "TV-14",
+      "comment_count": 38,
+      "aired_episodes": 20,
+      "original_title": "The Terror",
+      "available_translations": [
+        "ar",
+        "bg",
+        "bs",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fr",
+        "he",
+        "hr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "lt",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "zh"
+      ]
+    }
+  }
+]

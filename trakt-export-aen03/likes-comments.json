@@ -1,0 +1,107 @@
+[
+  {
+    "liked_at": "2025-12-26T21:01:46.000Z",
+    "type": "comment",
+    "comment": {
+      "id": 896171,
+      "comment": "I'm starting to feel like Rian Johnson was a one and done for me in terms of making good murder mystery movies. Knives Out was great, Glass Onion was a huge step down, and this, despite not having all of the same issues that Glass Onion had, still somehow managed to be a step down again.\r\n\r\nDaniel Craig is great (as he always in in these movies) but that's probably where my praise for this ends. I felt that the charm that was present in the first two movies was glaringly absent from this one. The first 30 minutes were not compelling to me at all, and quite honestly, the dialogue throughout this was downright laughable at times.\r\n\r\nA very forgettable experience.",
+      "spoiler": false,
+      "review": false,
+      "parent_id": 0,
+      "created_at": "2025-12-12T14:37:11.000Z",
+      "updated_at": "2025-12-12T14:37:11.000Z",
+      "replies": 0,
+      "likes": 51,
+      "user_rating": 5,
+      "language": "en",
+      "user_stats": {
+        "rating": 5,
+        "play_count": 1,
+        "completed_count": 1
+      },
+      "user": {
+        "username": "ragreynolds",
+        "private": false,
+        "deleted": false,
+        "name": "ragreynolds",
+        "vip": true,
+        "vip_ep": false,
+        "director": false,
+        "ids": {
+          "slug": "ragreynolds",
+          "trakt": 1185358
+        }
+      }
+    }
+  },
+  {
+    "liked_at": "2025-12-26T21:01:38.000Z",
+    "type": "comment",
+    "comment": {
+      "id": 770741,
+      "comment": "12 votes already and we don’t even have a release date. Can these people please share the upcoming lottery numbers because they are obviously psychics.",
+      "spoiler": false,
+      "review": false,
+      "parent_id": 0,
+      "created_at": "2025-02-08T19:18:22.000Z",
+      "updated_at": "2025-02-08T19:18:22.000Z",
+      "replies": 2,
+      "likes": 80,
+      "user_rating": null,
+      "language": "en",
+      "user_stats": {
+        "rating": null,
+        "play_count": 1,
+        "completed_count": 1
+      },
+      "user": {
+        "username": "BlankStar",
+        "private": false,
+        "deleted": false,
+        "name": "Jef Verbeeck",
+        "vip": false,
+        "vip_ep": false,
+        "director": false,
+        "ids": {
+          "slug": "blankstar",
+          "trakt": 1261435
+        }
+      }
+    }
+  },
+  {
+    "liked_at": "2025-12-21T09:42:06.000Z",
+    "type": "comment",
+    "comment": {
+      "id": 551233,
+      "comment": "Damn, I totally forgot that in the beginning this was a really scary show. Rewatching and loving it!",
+      "spoiler": false,
+      "review": false,
+      "parent_id": 0,
+      "created_at": "2023-03-23T20:59:38.000Z",
+      "updated_at": "2023-03-23T20:59:38.000Z",
+      "replies": 0,
+      "likes": 3,
+      "user_rating": 10,
+      "language": "en",
+      "user_stats": {
+        "rating": 10,
+        "play_count": 1,
+        "completed_count": 1
+      },
+      "user": {
+        "username": "MrEvilized",
+        "private": false,
+        "deleted": false,
+        "name": "MrEvilized",
+        "vip": false,
+        "vip_ep": false,
+        "director": false,
+        "ids": {
+          "slug": "mrevilized",
+          "trakt": 12550815
+        }
+      }
+    }
+  }
+]

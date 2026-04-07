@@ -7,24 +7,31 @@ import { showToast } from '../components/toast.js';
 
 export async function render(params) {
   const id = parseInt(params.id);
-  let show = store.getCached(id, 'tv');
-  if (!show || !show.external_ids) { try { show = await api.getTV(id); store.setCache(id, 'tv', show); } catch { if (!show) return `<div class="page"><div class="empty-state"><div class="empty-state__title">Show not found</div></div></div>`; } }
-  const custom = store.getCustomMedia(id, 'tv');
+  let show = await store.getCached(id, 'tv');
+  if (!show || !show.external_ids) { try { show = await api.getTV(id); await store.setCache(id, 'tv', show); } catch { if (!show) return `<div class="page"><div class="empty-state"><div class="empty-state__title">Show not found</div></div></div>`; } }
+  const custom = await store.getCustomMedia(id, 'tv');
   const bgImg = custom.background || (show.backdrop_path ? api.IMG.backdrop(show.backdrop_path) : '');
   const posterImg = custom.poster || (show.poster_path ? api.IMG.poster(show.poster_path) : '');
-  const rating = store.getRating(id, 'tv');
-  const notes = store.getNotes(id, 'tv');
-  const watchedEps = store.getShowWatchedEpisodes(id);
+  const rating = await store.getRating(id, 'tv');
+  const notes = await store.getNotes(id, 'tv');
+  const watchedEps = await store.getShowWatchedEpisodes(id);
   const totalEps = show.number_of_episodes || 0;
   const pct = totalEps > 0 ? Math.round((watchedEps.length / totalEps) * 100) : 0;
-  const progress = store.getProgress(id);
-  const inLists = store.getLists().filter(l => l.items.some(i => i.tmdbId == id && i.mediaType === 'tv'));
+  const progress = await store.getProgress(id);
+  const lists = await store.getLists();
+  const inLists = lists.filter(l => l.items.some(i => i.tmdbId == id && i.mediaType === 'tv'));
   const cast = (show.credits?.cast || []).slice(0, 20);
 
+  // Pre-resolve season ratings
+  const seasonRatings = {};
+  for (const s of (show.seasons||[])) {
+    if (s.season_number > 0) seasonRatings[s.season_number] = await store.getRating(id,'tv',s.season_number);
+  }
+
   return `<div class="page">
-    ${bgImg ? `<div class="detail-hero" style="background-image:url('${bgImg}')">` : '<div>'}
+    ${bgImg ? `<div class="detail-hero" style="background-image:url('${bgImg}')"><button class="bg-edit-overlay" id="edit-bg">🖼 Change Background</button>` : '<div>'}
       <div class="detail-header">
-        <div class="detail-poster">${posterImg ? `<img src="${posterImg}">` : '<div class="no-poster" style="height:300px">No Poster</div>'}</div>
+        <div class="detail-poster">${posterImg ? `<img src="${posterImg}">` : '<div class="no-poster" style="height:300px">No Poster</div>'}<div class="poster-edit-overlay" id="edit-poster"><span>📷 Change</span></div></div>
         <div class="detail-info">
           <h1 class="detail-title">${escapeHtml(show.name)} <span style="font-weight:400;color:var(--text-sec)">(${getYear(show.first_air_date)}${show.status==='Ended'?'–'+getYear(show.last_air_date):'–'})</span></h1>
           <div class="detail-meta">
@@ -59,23 +66,17 @@ export async function render(params) {
     <div class="detail-section"><div class="detail-section__title">Notes</div>
       <textarea class="form-textarea" id="show-notes">${escapeHtml(notes)}</textarea>
       <button class="btn btn--sm" id="save-notes" style="margin-top:8px">Save</button></div>
-    <div class="detail-section"><div class="detail-section__title">Customize</div>
-      <div class="custom-media-row">
-        <button class="btn btn--sm" id="set-poster">Change Poster</button>
-        <button class="btn btn--sm" id="set-bg">Change Background</button>
-        ${custom.poster||custom.background?'<button class="btn btn--sm btn--danger" id="reset-custom">Reset</button>':''}
-      </div></div>
     <div class="detail-section"><div class="detail-section__title">Seasons</div>
       <div id="seasons-container">${(show.seasons||[]).filter(s=>s.season_number>0).map(s=>{
         const sW=watchedEps.filter(e=>e.seasonNumber===s.season_number).length;
         const sT=s.episode_count||0;const sPct=sT>0?Math.round((sW/sT)*100):0;
-        const sR=store.getRating(id,'tv',s.season_number);
+        const sR=seasonRatings[s.season_number];
         const sPoster=s.poster_path?api.IMG.poster(s.poster_path,'w92'):'';
         return `<div class="season-block">
           <div class="season-header" data-season="${s.season_number}">
             <span class="season-header__arrow" id="arrow-${s.season_number}">▶</span>
-            ${sPoster?`<img src="${sPoster}" class="season-header__poster">`:''}
-            <span class="season-header__name">Season ${s.season_number}</span>
+            ${sPoster?`<img src="${sPoster}" class="season-header__poster">`:'' }
+            <a href="#/show/${id}/season/${s.season_number}" class="season-header__name" style="color:var(--text)">Season ${s.season_number}</a>
             <div class="season-header__progress"><div class="progress-bar"><div class="progress-bar__fill" style="width:${sPct}%"></div></div><span>${sW}/${sT}</span></div>
             <span class="season-header__rating" id="srating-${s.season_number}">${sR?`★ ${sR}`:''}</span>
             <button class="btn btn--sm" data-rate-season="${s.season_number}" onclick="event.stopPropagation()">Rate</button>
@@ -87,11 +88,11 @@ export async function render(params) {
   </div>`;
 }
 
-export function init(params) {
+export async function init(params) {
   const id = parseInt(params.id);
-  const show = store.getCached(id, 'tv');
+  const show = await store.getCached(id, 'tv');
+  const custom = await store.getCustomMedia(id, 'tv');
 
-  // Season expand + load episodes
   document.querySelectorAll('.season-header[data-season]').forEach(header => {
     header.addEventListener('click', async () => {
       const sn=parseInt(header.dataset.season);
@@ -101,78 +102,76 @@ export function init(params) {
       epsEl.classList.add('open');arrow.classList.add('open');
       if(epsEl.dataset.loaded)return;
       epsEl.innerHTML='<div class="loading">Loading episodes</div>';
-      try{const season=await api.getSeason(id,sn);epsEl.dataset.loaded='1';renderEpisodes(epsEl,id,sn,season.episodes||[],show);}
+      try{const season=await api.getSeason(id,sn);epsEl.dataset.loaded='1';await renderEpisodes(epsEl,id,sn,season.episodes||[],show);}
       catch{epsEl.innerHTML='<div style="padding:12px;color:#ef5350">Failed to load</div>';}
     });
   });
 
-  // Rate season (with real-time sync)
   document.querySelectorAll('[data-rate-season]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const sn=parseInt(btn.dataset.rateSeason);const cur=store.getRating(id,'tv',sn);
+    btn.addEventListener('click', async ()=>{
+      const sn=parseInt(btn.dataset.rateSeason);const cur=await store.getRating(id,'tv',sn);
       showModal(`Rate Season ${sn}`,renderRating(cur,{id:'sr'}),`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
       let sel=cur;initRating('sr',v=>sel=v);
       document.getElementById('mc')?.addEventListener('click',hideModal);
-      document.getElementById('ms')?.addEventListener('click',()=>{
-        if(sel) store.setRating(id,'tv',sel,sn);
+      document.getElementById('ms')?.addEventListener('click', async ()=>{
+        if(sel) await store.setRating(id,'tv',sel,sn);
         hideModal();showToast(`Season ${sn}: ${sel}/10`,'success');
-        // Real-time update season header rating
         const sRel = document.getElementById(`srating-${sn}`);
         if (sRel) sRel.textContent = sel ? `★ ${sel}` : '';
       });
     });
   });
 
-  // Rate show (real-time sync)
-  document.getElementById('rate-show')?.addEventListener('click',()=>{
-    const cur=store.getRating(id,'tv');
+  document.getElementById('rate-show')?.addEventListener('click', async ()=>{
+    const cur=await store.getRating(id,'tv');
     showModal('Rate Show',renderRating(cur,{id:'shr'}),`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
     let sel=cur;initRating('shr',v=>sel=v);
     document.getElementById('mc')?.addEventListener('click',hideModal);
-    document.getElementById('ms')?.addEventListener('click',()=>{
-      if(sel) store.setRating(id,'tv',sel);
+    document.getElementById('ms')?.addEventListener('click', async ()=>{
+      if(sel) await store.setRating(id,'tv',sel);
       hideModal();showToast(`Rated ${sel}/10`,'success');
       const el = document.getElementById('show-rating-display');
       if (el) el.textContent = sel ? sel+'/10' : 'Rate Show';
     });
   });
 
-  document.getElementById('add-to-list')?.addEventListener('click',()=>{
-    const ls=store.getLists();
+  document.getElementById('add-to-list')?.addEventListener('click', async ()=>{
+    const ls=await store.getLists();
     showModal('Add to List',ls.map(l=>`<div class="media-row" style="cursor:pointer" data-la="${l.id}"><div class="media-row__info"><div class="media-row__title">${escapeHtml(l.name)}</div></div></div>`).join(''));
-    document.querySelectorAll('[data-la]').forEach(el=>{el.addEventListener('click',()=>{store.addToList(el.dataset.la,{tmdbId:id,mediaType:'tv',title:show?.name||''});hideModal();showToast('Added!','success');});});
+    document.querySelectorAll('[data-la]').forEach(el=>{el.addEventListener('click', async ()=>{await store.addToList(el.dataset.la,{tmdbId:id,mediaType:'tv',title:show?.name||''});hideModal();showToast('Added!','success');});});
   });
 
-  document.getElementById('track-show')?.addEventListener('click',()=>{
-    const p=store.getProgress(id);const next=!p?'watching':p.status==='watching'?'archived':p.status==='archived'?'dropped':'watching';
-    store.setProgress(id,next,show?.name||'');showToast(`Show: ${next}`,'success');location.hash=`/show/${id}`;
+  document.getElementById('track-show')?.addEventListener('click', async ()=>{
+    const p=await store.getProgress(id);const next=!p?'watching':p.status==='watching'?'archived':p.status==='archived'?'dropped':'watching';
+    await store.setProgress(id,next,show?.name||'');showToast(`Show: ${next}`,'success');location.hash=`/show/${id}`;
   });
 
-  document.getElementById('save-notes')?.addEventListener('click',()=>{store.setNotes(id,'tv',document.getElementById('show-notes').value);showToast('Saved','success');});
+  document.getElementById('save-notes')?.addEventListener('click', async ()=>{await store.setNotes(id,'tv',document.getElementById('show-notes').value);showToast('Saved','success');});
 
-  // Custom poster/bg
-  document.getElementById('set-poster')?.addEventListener('click',()=>{
-    showModal('Custom Poster URL',`<div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="cust-url" placeholder="https://..."></div>`,`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
+  document.getElementById('edit-poster')?.addEventListener('click',()=>{
+    showModal('Custom Poster URL',`<div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="cust-url" placeholder="https://..."></div>${custom.poster?'<button class="btn btn--sm btn--danger" id="reset-p" style="margin-top:8px">Reset to Default</button>':''}`,`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
     document.getElementById('mc')?.addEventListener('click',hideModal);
-    document.getElementById('ms')?.addEventListener('click',()=>{const u=document.getElementById('cust-url')?.value.trim();if(u){store.setCustomMedia(id,'tv',{poster:u});hideModal();location.hash=`/show/${id}`;}});
+    document.getElementById('reset-p')?.addEventListener('click', async ()=>{await store.clearCustomMedia(id,'tv','poster');hideModal();location.hash=`/show/${id}`;});
+    document.getElementById('ms')?.addEventListener('click', async ()=>{const u=document.getElementById('cust-url')?.value.trim();if(u){await store.setCustomMedia(id,'tv',{poster:u});hideModal();location.hash=`/show/${id}`;}});
   });
-  document.getElementById('set-bg')?.addEventListener('click',()=>{
-    showModal('Custom Background URL',`<div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="cust-url" placeholder="https://..."></div>`,`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
+  document.getElementById('edit-bg')?.addEventListener('click',()=>{
+    showModal('Custom Background URL',`<div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="cust-url" placeholder="https://..."></div>${custom.background?'<button class="btn btn--sm btn--danger" id="reset-b" style="margin-top:8px">Reset to Default</button>':''}`,`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
     document.getElementById('mc')?.addEventListener('click',hideModal);
-    document.getElementById('ms')?.addEventListener('click',()=>{const u=document.getElementById('cust-url')?.value.trim();if(u){store.setCustomMedia(id,'tv',{background:u});hideModal();location.hash=`/show/${id}`;}});
+    document.getElementById('reset-b')?.addEventListener('click', async ()=>{await store.clearCustomMedia(id,'tv','background');hideModal();location.hash=`/show/${id}`;});
+    document.getElementById('ms')?.addEventListener('click', async ()=>{const u=document.getElementById('cust-url')?.value.trim();if(u){await store.setCustomMedia(id,'tv',{background:u});hideModal();location.hash=`/show/${id}`;}});
   });
-  document.getElementById('reset-custom')?.addEventListener('click',()=>{store.clearCustomMedia(id,'tv','poster');store.clearCustomMedia(id,'tv','background');location.hash=`/show/${id}`;});
 }
 
-function renderEpisodes(container,showId,sn,episodes,show) {
-  container.innerHTML=episodes.map(ep=>{
-    const watched=store.getEpisodeWatched(showId,sn,ep.episode_number);
-    const epR=store.getRating(showId,'tv',sn,ep.episode_number);
+async function renderEpisodes(container,showId,sn,episodes,show) {
+  const epCards = [];
+  for (const ep of episodes) {
+    const watched = await store.getEpisodeWatched(showId,sn,ep.episode_number);
+    const epR = await store.getRating(showId,'tv',sn,ep.episode_number);
     const still=ep.still_path?api.IMG.still(ep.still_path):'';
-    return `<div class="episode-row">
+    epCards.push(`<div class="episode-row">
       <input type="checkbox" class="episode-row__check" ${watched?'checked':''} data-ep="${ep.episode_number}">
       <span class="episode-row__num">E${String(ep.episode_number).padStart(2,'0')}</span>
-      ${still?`<img src="${still}" style="width:80px;height:45px;object-fit:cover;border-radius:3px;flex-shrink:0" loading="lazy">`:''}
+      ${still?`<img src="${still}" style="width:80px;height:45px;object-fit:cover;border-radius:3px;flex-shrink:0" loading="lazy">`:'' }
       <a href="#/episode/${showId}/${sn}/${ep.episode_number}" class="episode-row__title" style="color:var(--text)">${escapeHtml(ep.name||'')}</a>
       <span class="episode-row__rating" id="eprating-${sn}-${ep.episode_number}">${ratingDisplay(epR)}</span>
       <span class="episode-row__date">${ep.runtime?formatRuntime(ep.runtime):''}</span>
@@ -180,25 +179,25 @@ function renderEpisodes(container,showId,sn,episodes,show) {
         <button class="btn btn--sm btn--ghost" data-rate-ep="${ep.episode_number}" title="Rate">★</button>
         <button class="btn btn--sm btn--ghost" data-log-ep="${ep.episode_number}" title="Log at date">📅</button>
       </div>
-    </div>`;
-  }).join('');
+    </div>`);
+  }
+  container.innerHTML = epCards.join('');
 
-  // Watch checkbox
   container.querySelectorAll('.episode-row__check[data-ep]').forEach(cb=>{
-    cb.addEventListener('change',()=>{
+    cb.addEventListener('change', async ()=>{
       const en=parseInt(cb.dataset.ep);
       if(cb.checked){
         const ep=episodes.find(e=>e.episode_number===en);
-        store.addWatch({tmdbId:ep.id,mediaType:'episode',showTmdbId:showId,showTitle:show?.name||'',seasonNumber:sn,episodeNumber:en,title:ep?.name||'',posterPath:show?.poster_path||'',stillPath:ep.still_path||''});
+        await store.addWatch({tmdbId:ep.id,mediaType:'episode',showTmdbId:showId,showTitle:show?.name||'',seasonNumber:sn,episodeNumber:en,title:ep?.name||'',posterPath:show?.poster_path||'',stillPath:ep.still_path||''});
         showToast(`S${String(sn).padStart(2,'0')}E${String(en).padStart(2,'0')} watched`,'success');
       } else {
-        const h=store.getHistory().find(e=>e.showTmdbId==showId&&e.seasonNumber===sn&&e.episodeNumber===en);
-        if(h)store.removeWatch(h.id);
+        const hist = await store.getHistory();
+        const h=hist.find(e=>e.showTmdbId==showId&&e.seasonNumber===sn&&e.episodeNumber===en);
+        if(h) await store.removeWatch(h.id);
       }
     });
   });
 
-  // Log at date
   container.querySelectorAll('[data-log-ep]').forEach(btn=>{
     btn.addEventListener('click',()=>{
       const en=parseInt(btn.dataset.logEp);const ep=episodes.find(e=>e.episode_number===en);const now=new Date().toISOString().slice(0,16);
@@ -206,25 +205,23 @@ function renderEpisodes(container,showId,sn,episodes,show) {
         `<div class="form-group"><label class="form-label">When?</label><input type="datetime-local" class="form-input" id="log-date" value="${now}"></div>`,
         `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Log</button>`);
       document.getElementById('mc')?.addEventListener('click',hideModal);
-      document.getElementById('ms')?.addEventListener('click',()=>{
+      document.getElementById('ms')?.addEventListener('click', async ()=>{
         const dt=document.getElementById('log-date')?.value;
-        store.addWatch({tmdbId:ep.id,mediaType:'episode',showTmdbId:showId,showTitle:show?.name||'',seasonNumber:sn,episodeNumber:en,title:ep?.name||'',posterPath:show?.poster_path||'',stillPath:ep.still_path||'',watchedAt:dt?new Date(dt).toISOString():undefined});
-        hideModal();showToast('Logged!','success');renderEpisodes(container,showId,sn,episodes,show);
+        await store.addWatch({tmdbId:ep.id,mediaType:'episode',showTmdbId:showId,showTitle:show?.name||'',seasonNumber:sn,episodeNumber:en,title:ep?.name||'',posterPath:show?.poster_path||'',stillPath:ep.still_path||'',watchedAt:dt?new Date(dt).toISOString():undefined});
+        hideModal();showToast('Logged!','success');await renderEpisodes(container,showId,sn,episodes,show);
       });
     });
   });
 
-  // Rate episode (real-time sync)
   container.querySelectorAll('[data-rate-ep]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const en=parseInt(btn.dataset.rateEp);const cur=store.getRating(showId,'tv',sn,en);
+    btn.addEventListener('click', async ()=>{
+      const en=parseInt(btn.dataset.rateEp);const cur=await store.getRating(showId,'tv',sn,en);
       showModal(`Rate S${sn}E${en}`,renderRating(cur,{id:'er'}),`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
       let sel=cur;initRating('er',v=>sel=v);
       document.getElementById('mc')?.addEventListener('click',hideModal);
-      document.getElementById('ms')?.addEventListener('click',()=>{
-        if(sel) store.setRating(showId,'tv',sel,sn,en);
+      document.getElementById('ms')?.addEventListener('click', async ()=>{
+        if(sel) await store.setRating(showId,'tv',sel,sn,en);
         hideModal();showToast(`Rated ${sel}/10`,'success');
-        // Real-time update
         const el = document.getElementById(`eprating-${sn}-${en}`);
         if (el) el.innerHTML = ratingDisplay(sel);
       });
