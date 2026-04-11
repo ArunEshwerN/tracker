@@ -104,7 +104,8 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
 /* === MEDIA ITEMS === */
 .media-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--border); transition: background .1s; }
 .media-row:hover { background: var(--hover); }
-.media-row__poster { width: 40px; height: 60px; object-fit: cover; border-radius: 2px; background: var(--surface); flex-shrink: 0; }
+.media-row__poster { width: 40px; height: 60px; object-fit: cover; border-radius: 2px; background: var(--surface); flex-shrink: 0; display: block; overflow: hidden; }
+.media-row__poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .media-row__info { flex: 1; min-width: 0; }
 .media-row__title { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .media-row__title a { color: var(--text); }
@@ -152,7 +153,9 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
 .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
 .badge--movie { background: rgba(66,165,245,.15); color: var(--blue); }
 .badge--tv { background: rgba(171,71,188,.15); color: var(--purple); }
+.badge--season { background: rgba(171,71,188,.15); color: var(--purple); }
 .badge--episode { background: rgba(171,71,188,.15); color: var(--purple); }
+.badge--person { background: rgba(46,125,50,.12); color: var(--green); }
 .badge--watched { background: rgba(76,175,80,.12); color: var(--green); }
 .badge--watching { background: rgba(255,152,0,.12); color: var(--yellow); }
 .badge--dropped { background: rgba(239,83,80,.12); color: #ef5350; }
@@ -329,10 +332,11 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
 
 /* === CAST GRID === */
 .cast-grid { display: flex; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
-.cast-card { flex: 0 0 90px; text-align: center; }
+.cast-card { flex: 0 0 90px; text-align: center; color: var(--text); display: block; }
 .cast-card img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 6px; background: var(--elevated); }
 .cast-card__name { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cast-card__char { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cast-card:hover .cast-card__name { color: var(--accent); }
 
 /* === SHOW MORE === */
 .show-more-wrap { position: relative; overflow: hidden; }
@@ -354,6 +358,17 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
 .detail-hero .detail-poster img { border-radius: var(--radius); box-shadow: 0 4px 20px rgba(0,0,0,.3); }
 .detail-hero .detail-title { text-shadow: 0 1px 8px rgba(0,0,0,.15); }
 .detail-hero .ext-links { margin-top: 6px; }
+.detail-header--person { align-items: flex-start; }
+.detail-poster--person { width: 220px; }
+.detail-poster--person img { aspect-ratio: 2/3; object-fit: cover; border-radius: var(--radius); }
+.person-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.person-stats .stat-card { min-width: 120px; flex: 0 0 140px; }
+.person-work-toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.person-work-toolbar__title { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.person-work-toolbar__select { width: 220px; max-width: 100%; }
+.person-work-item { align-items: flex-start; }
+.person-work-item .media-row__poster { width: 56px; height: 84px; }
+.person-work-item__roles { color: var(--text-sec); line-height: 1.5; }
 
 /* Poster hover edit overlay */
 .detail-poster { position: relative; }
@@ -465,6 +480,9 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
   .history-card--landscape { flex: 0 0 160px; }
   .progress-row { flex-wrap: wrap; }
   .progress-row__bar { min-width: 120px; }
+  .detail-poster--person { width: 180px; }
+  .person-work-toolbar { flex-direction: column; align-items: stretch; }
+  .person-work-toolbar__select { width: 100%; }
 }
 
 /* === PROGRESS ROW === */

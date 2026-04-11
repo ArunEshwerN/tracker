@@ -17,7 +17,7 @@ export function renderHeader() {
       ${NAV.map(n => `<a href="#${n.path}" class="${current === n.path || (n.path !== '/' && current.startsWith(n.path)) ? 'active' : ''}">${n.label}</a>`).join('')}
     </nav>
     <div class="search-container">
-      <input type="text" class="search-input" id="global-search" placeholder="Search movies & shows…" autocomplete="off">
+      <input type="text" class="search-input" id="global-search" placeholder="Search movies, shows & people…" autocomplete="off">
       <div class="search-results" id="search-results"></div>
     </div>
   </header>`;

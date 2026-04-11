@@ -15,6 +15,7 @@ import * as movieDetail from './pages/movie-detail.js';
 import * as showDetail from './pages/show-detail.js';
 import * as episodeDetail from './pages/episode-detail.js';
 import * as seasonDetail from './pages/season-detail.js';
+import * as personDetail from './pages/person-detail.js';
 import * as settings from './pages/settings.js';
 
 const app = document.getElementById('app');
@@ -44,6 +45,7 @@ addRoute('/movie/:id', p => renderPage(movieDetail, p));
 addRoute('/show/:id', p => renderPage(showDetail, p));
 addRoute('/show/:showId/season/:sn', p => renderPage(seasonDetail, p));
 addRoute('/episode/:showId/:season/:episode', p => renderPage(episodeDetail, p));
+addRoute('/person/:id', p => renderPage(personDetail, p));
 addRoute('/settings', p => renderPage(settings, p));
 
 async function boot() {

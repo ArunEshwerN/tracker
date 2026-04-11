@@ -4,6 +4,7 @@ import { formatDate, formatRuntime, getYear, escapeHtml } from '../utils.js';
 import { renderRating, initRating, ratingDisplay } from '../components/rating.js';
 import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
+import { renderCastSection } from '../components/cast.js';
 
 export async function render(params) {
   const id = parseInt(params.id);
@@ -20,7 +21,7 @@ export async function render(params) {
   const progress = await store.getProgress(id);
   const lists = await store.getLists();
   const inLists = lists.filter(l => l.items.some(i => i.tmdbId == id && i.mediaType === 'tv'));
-  const cast = (show.credits?.cast || []).slice(0, 20);
+  const cast = show.credits?.cast || [];
 
   // Pre-resolve season ratings
   const seasonRatings = {};
@@ -58,11 +59,7 @@ export async function render(params) {
         </div>
       </div>
     </div>
-    ${cast.length>0?`<div class="detail-section"><div class="detail-section__title">Cast</div>
-      <div class="cast-grid">${cast.map(c=>`<div class="cast-card">
-        ${c.profile_path?`<img src="${api.IMG.profile(c.profile_path)}">`:`<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect fill='%23252530' width='80' height='80'/%3E%3Ctext x='40' y='45' text-anchor='middle' fill='%2375758a' font-size='24'%3E?%3C/text%3E%3C/svg%3E">`}
-        <div class="cast-card__name">${escapeHtml(c.name)}</div><div class="cast-card__char">${escapeHtml(c.character)}</div>
-      </div>`).join('')}</div></div>`:''}
+    ${renderCastSection('Cast', cast)}
     <div class="detail-section"><div class="detail-section__title">Notes</div>
       <textarea class="form-textarea" id="show-notes">${escapeHtml(notes)}</textarea>
       <button class="btn btn--sm" id="save-notes" style="margin-top:8px">Save</button></div>

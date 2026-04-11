@@ -4,6 +4,7 @@ import { formatDate, formatRuntime, escapeHtml } from '../utils.js';
 import { renderRating, initRating, ratingDisplay } from '../components/rating.js';
 import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
+import { mergeCastMembers, renderCastSection } from '../components/cast.js';
 
 export async function render(params) {
   const showId = parseInt(params.showId), sn = parseInt(params.season), en = parseInt(params.episode);
@@ -11,13 +12,17 @@ export async function render(params) {
   if (!show) { try { show = await api.getTV(showId); await store.setCache(showId, 'tv', show); } catch { return `<div class="page"><div class="empty-state"><div class="empty-state__title">Show not found</div></div></div>`; } }
   let season;
   try { season = await api.getSeason(showId, sn); } catch { return `<div class="page"><div class="empty-state"><div class="empty-state__title">Season not found</div></div></div>`; }
-  const ep = season.episodes?.find(e => e.episode_number === en);
+  let ep;
+  try { ep = await api.getEpisode(showId, sn, en); } catch { ep = season.episodes?.find(e => e.episode_number === en); }
   if (!ep) return `<div class="page"><div class="empty-state"><div class="empty-state__title">Episode not found</div></div></div>`;
 
   // External IDs
-  let extIds = {};
-  try { extIds = await api.getEpisodeExternalIds(showId, sn, en); } catch {}
+  let extIds = ep.external_ids || {};
+  if (!extIds.imdb_id) {
+    try { extIds = await api.getEpisodeExternalIds(showId, sn, en); } catch {}
+  }
   const showImdb = show.external_ids?.imdb_id;
+  const episodeCast = mergeCastMembers(ep.credits?.cast || [], ep.guest_stars || []);
 
   // Images: season poster (portrait) for left, episode still for hero bg
   const custom = await store.getCustomMedia(`${showId}_s${sn}e${en}`, 'episode');
@@ -125,13 +130,7 @@ export async function render(params) {
     <div class="detail-section"><div class="detail-section__title">Watch History</div>
       <div id="ep-hist">${watches.length===0?'<div style="padding:12px;color:var(--text-muted);font-size:13px">No watches</div>':
         watches.map(h=>`<div class="media-row"><div class="media-row__info"><div class="media-row__meta">${formatDate(h.watchedAt)} at ${new Date(h.watchedAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true})}</div></div><button class="btn btn--sm btn--danger" data-rm="${h.id}">✕</button></div>`).join('')}</div></div>
-
-
-    ${ep.guest_stars?.length?`<div class="detail-section"><div class="detail-section__title">Guest Stars</div>
-      <div class="cast-grid">${ep.guest_stars.slice(0,15).map(c=>`<div class="cast-card">
-        ${c.profile_path?`<img src="${api.IMG.profile(c.profile_path)}">`:`<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect fill='%23252530' width='80' height='80'/%3E%3Ctext x='40' y='45' text-anchor='middle' fill='%2375758a' font-size='24'%3E?%3C/text%3E%3C/svg%3E">`}
-        <div class="cast-card__name">${escapeHtml(c.name)}</div><div class="cast-card__char">${escapeHtml(c.character)}</div>
-      </div>`).join('')}</div></div>`:''}
+    ${renderCastSection('Cast', episodeCast)}
   </div>`;
 }
 

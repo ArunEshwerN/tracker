@@ -26,12 +26,14 @@ async function get(endpoint, params = {}, retries = 3) {
   throw new Error(`TMDB rate limit exceeded: ${endpoint}`);
 }
 
-export const searchMulti = (q) => q?.length >= 2 ? get('/search/multi', { query: q, include_adult: 'false' }).then(d => d.results.filter(r => r.media_type === 'movie' || r.media_type === 'tv')) : Promise.resolve([]);
+export const searchMulti = (q) => q?.length >= 2 ? get('/search/multi', { query: q, include_adult: 'false' }).then(d => d.results.filter(r => r.media_type === 'movie' || r.media_type === 'tv' || r.media_type === 'person')) : Promise.resolve([]);
 export const searchMovies = (q) => get('/search/movie', { query: q }).then(d => d.results);
 export const searchTV = (q) => get('/search/tv', { query: q }).then(d => d.results);
 export const getMovie = (id) => get(`/movie/${id}`, { append_to_response: 'credits,external_ids' });
 export const getTV = (id) => get(`/tv/${id}`, { append_to_response: 'credits,external_ids' });
-export const getSeason = (tvId, sn) => get(`/tv/${tvId}/season/${sn}`);
+export const getSeason = (tvId, sn) => get(`/tv/${tvId}/season/${sn}`, { append_to_response: 'credits,aggregate_credits' });
+export const getEpisode = (tvId, sn, en) => get(`/tv/${tvId}/season/${sn}/episode/${en}`, { append_to_response: 'credits,external_ids' });
+export const getPerson = (id) => get(`/person/${id}`, { append_to_response: 'combined_credits,external_ids' });
 export const getEpisodeExternalIds = (tvId, sn, en) => get(`/tv/${tvId}/season/${sn}/episode/${en}/external_ids`);
 export const findByImdb = (imdbId) => get(`/find/${imdbId}`, { external_source: 'imdb_id' });
 export const getTrending = (type = 'all', window = 'week') => get(`/trending/${type}/${window}`).then(d => d.results);

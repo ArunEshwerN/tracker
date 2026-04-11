@@ -6,12 +6,13 @@ import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
 import { navigate } from '../router.js';
 
-const MEDIA_TYPE_FILTERS = ['movie', 'tv', 'season', 'episode'];
+const MEDIA_TYPE_FILTERS = ['movie', 'tv', 'season', 'episode', 'person'];
 const MEDIA_TYPE_LABELS = {
   movie: 'Movies',
   tv: 'TV Shows',
   season: 'TV Seasons',
   episode: 'TV Episodes',
+  person: 'People',
 };
 const SORT_OPTIONS = [
   { value: 'custom', label: 'Custom Order' },
@@ -319,7 +320,7 @@ async function renderItems() {
 
   if (visibleItems.length === 0) {
     container.innerHTML = list.items.length === 0
-      ? `<div class="empty-state" style="width:100%"><div class="empty-state__icon">📋</div><div class="empty-state__title">Empty list</div><div class="empty-state__text">Use Add Items to search movies and shows and drop them straight into this list.</div></div>`
+      ? `<div class="empty-state" style="width:100%"><div class="empty-state__icon">📋</div><div class="empty-state__title">Empty list</div><div class="empty-state__text">Use Add Items to search movies, shows, and people and drop them straight into this list.</div></div>`
       : `<div class="empty-state" style="width:100%"><div class="empty-state__icon">🔎</div><div class="empty-state__title">No matching items</div><div class="empty-state__text">Try a different search term or adjust the type, genre, year, or sort filters.</div></div>`;
     return;
   }
@@ -334,7 +335,7 @@ async function renderItems() {
       </div>
       <div class="list-poster-item__info">
         <div class="list-poster-item__title"><a href="#${item.route}" style="color:var(--text)">${escapeHtml(item.title)}</a></div>
-        <div class="list-poster-item__sub">${item.displayYear ? `${item.displayYear} · ` : ''}<span class="badge badge--${item.mediaType}">${item.mediaType}</span>${item.plays > 0 ? ` · ×${item.plays}` : ''}</div>
+        <div class="list-poster-item__sub">${item.displayYear ? `${item.displayYear} · ` : ''}<span class="badge badge--${item.mediaType}">${item.mediaType}</span>${item.metaSuffix ? ` · ${escapeHtml(item.metaSuffix)}` : ''}${item.plays > 0 ? ` · ×${item.plays}` : ''}</div>
       </div>
     </div>`).join('');
 
@@ -434,8 +435,12 @@ async function getListSummary(list) {
   const history = await store.getHistory();
   let totalRuntime = 0;
   let watchedCount = 0;
+  let trackableCount = 0;
 
   for (const item of list.items) {
+    if (item.mediaType === 'person') continue;
+    trackableCount++;
+
     if (item.mediaType === 'episode') {
       totalRuntime += 45;
     } else if (item.mediaType === 'season') {
@@ -460,7 +465,7 @@ async function getListSummary(list) {
   return {
     totalRuntime,
     watchedCount,
-    pctComplete: list.items.length > 0 ? Math.round((watchedCount / list.items.length) * 100) : 0,
+    pctComplete: trackableCount > 0 ? Math.round((watchedCount / trackableCount) * 100) : 0,
   };
 }
 
@@ -471,6 +476,32 @@ async function getListItemDetails(items) {
 }
 
 async function buildListItemDetail(item) {
+  if (item.mediaType === 'person') {
+    const cached = await store.getCached(item.tmdbId, 'person');
+    const title = cached?.name || item.title || `#${item.tmdbId}`;
+    const department = cached?.known_for_department || '';
+    const searchTitles = [
+      ...(cached?.combined_credits?.cast || []).map(entry => entry?.title || entry?.name || ''),
+      ...(cached?.combined_credits?.crew || []).map(entry => entry?.title || entry?.name || ''),
+    ].filter(Boolean);
+
+    return {
+      ...item,
+      title,
+      route: `/person/${item.tmdbId}`,
+      poster: cached?.profile_path ? api.IMG.profile(cached.profile_path, 'w185') : null,
+      isLandscape: false,
+      rating: null,
+      plays: 0,
+      noteText: item.notes ? item.notes.replace(/"/g, '&quot;').replace(/\n/g, ' ') : '',
+      displayYear: '',
+      filterYearNumber: null,
+      filterGenres: [],
+      metaSuffix: department,
+      searchText: `${title} ${department} ${searchTitles.join(' ')}`.toLowerCase(),
+    };
+  }
+
   const isEpisode = item.mediaType === 'episode';
   const isSeason = item.mediaType === 'season';
   const showId = item.showTmdbId || item.tmdbId;
@@ -526,6 +557,7 @@ async function buildListItemDetail(item) {
     displayYear,
     filterYearNumber: displayYear ? Number(displayYear) : null,
     filterGenres: genres,
+    metaSuffix: '',
     searchText: `${title} ${cached?.title || ''} ${cached?.name || ''} ${genres.join(' ')}`.toLowerCase(),
   };
 }
@@ -540,8 +572,8 @@ async function openAddItemsModal() {
   const overlay = showModal(
     'Add Items',
     `<div class="form-group">
-      <label class="form-label">Search movies and shows</label>
-      <input class="form-input" id="list-add-search" placeholder="Start typing a title..." autofocus>
+      <label class="form-label">Search movies, shows, and people</label>
+      <input class="form-input" id="list-add-search" placeholder="Start typing a title or person..." autofocus>
     </div>
     <div class="list-add-search-results" id="list-add-results">
       <div class="list-add-search-hint">Type at least 2 characters. Click any result to add it to this list.</div>
@@ -608,14 +640,17 @@ async function openAddItemsModal() {
       const key = `${item.media_type}_${item.id}`;
       const title = item.title || item.name || 'Untitled';
       const year = getFilterYear(item.release_date || item.first_air_date);
-      const poster = item.poster_path ? api.IMG.poster(item.poster_path, 'w92') : '';
+      const poster = item.media_type === 'person'
+        ? (item.profile_path ? api.IMG.profile(item.profile_path, 'w185') : '')
+        : (item.poster_path ? api.IMG.poster(item.poster_path, 'w92') : '');
       const added = existingKeys.has(key);
+      const metaSuffix = item.media_type === 'person' ? (item.known_for_department || '') : year;
 
       return `<button type="button" class="list-add-search-result" data-add-key="${key}" ${added ? 'disabled' : ''}>
         ${poster ? `<img src="${poster}" class="list-add-search-result__poster" loading="lazy" alt="${escapeHtml(title)}">` : '<div class="list-add-search-result__poster no-poster">?</div>'}
         <div class="list-add-search-result__body">
           <div class="list-add-search-result__title">${escapeHtml(title)}</div>
-          <div class="list-add-search-result__meta"><span class="badge badge--${item.media_type}">${item.media_type}</span>${year ? `<span>${year}</span>` : ''}</div>
+          <div class="list-add-search-result__meta"><span class="badge badge--${item.media_type}">${item.media_type}</span>${metaSuffix ? `<span>${escapeHtml(metaSuffix)}</span>` : ''}</div>
         </div>
         <div class="list-add-search-result__state">${added ? buildAddedBadge().outerHTML : '<span class="badge">Add</span>'}</div>
       </button>`;

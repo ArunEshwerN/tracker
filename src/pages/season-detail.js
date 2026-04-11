@@ -4,6 +4,7 @@ import { formatDate, formatRuntime, getYear, escapeHtml } from '../utils.js';
 import { renderRating, initRating, ratingDisplay } from '../components/rating.js';
 import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
+import { mergeCastMembers, renderCastSection } from '../components/cast.js';
 
 export async function render(params) {
   const showId = parseInt(params.showId), sn = parseInt(params.sn);
@@ -24,6 +25,7 @@ export async function render(params) {
   const pct = totalEps > 0 ? Math.round((watchedEps.length / totalEps) * 100) : 0;
   const showYear = getYear(show.first_air_date);
   const endYear = show.status === 'Ended' ? getYear(show.last_air_date) : '';
+  const seasonCast = mergeCastMembers(season.aggregate_credits?.cast || [], season.credits?.cast || []);
 
   // Prev/Next season
   const allSeasons = (show.seasons || []).filter(s => s.season_number > 0);
@@ -88,6 +90,8 @@ export async function render(params) {
           </div>
         </div>`); } return cards.join('');})()}</div>
     </div>
+
+    ${renderCastSection('Cast', seasonCast)}
 
     <div class="detail-section"><div class="detail-section__title">Notes</div>
       <textarea class="form-textarea" id="season-notes">${escapeHtml(await store.getNotes(`${showId}_s${sn}`, 'season'))}</textarea>
