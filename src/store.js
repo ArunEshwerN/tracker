@@ -31,6 +31,41 @@ async function scheduleSave() {
   }, 2000);
 }
 
+function getListPositionValue(list) {
+  const position = Number(list?.position);
+  return Number.isFinite(position) && position > 0 ? position : null;
+}
+
+function sortListsByPosition(lists) {
+  return lists
+    .map((list, index) => ({
+      list,
+      index,
+      position: getListPositionValue(list) ?? Number.POSITIVE_INFINITY,
+    }))
+    .sort((a, b) => a.position - b.position || a.index - b.index)
+    .map(({ list }, index) => ({ ...list, position: index + 1 }));
+}
+
+async function normalizeListPositions() {
+  const currentLists = await db.lists.toArray();
+  if (currentLists.length === 0) return { lists: [], changed: false };
+
+  const normalizedLists = sortListsByPosition(currentLists);
+  const currentById = new Map(currentLists.map(list => [list.id, list]));
+  const updates = normalizedLists.filter(list => getListPositionValue(currentById.get(list.id)) !== list.position);
+
+  if (updates.length > 0) {
+    await db.transaction('rw', db.lists, async () => {
+      for (const list of updates) {
+        await db.lists.update(list.id, { position: list.position });
+      }
+    });
+  }
+
+  return { lists: normalizedLists, changed: updates.length > 0 };
+}
+
 /* ===== HISTORY ===== */
 export async function getHistory() {
   return db.history.orderBy('watchedAt').reverse().toArray();
@@ -93,7 +128,9 @@ export async function getShowWatchedEpisodes(showId) {
 
 /* ===== LISTS ===== */
 export async function getLists() {
-  const lists = await db.lists.toArray();
+  const { lists, changed } = await normalizeListPositions();
+  if (lists.length === 0) return [];
+  if (changed) scheduleSave();
   for (const list of lists) {
     list.items = await db.listItems.where('listId').equals(list.id).sortBy('position');
   }
@@ -101,6 +138,8 @@ export async function getLists() {
 }
 
 export async function getList(id) {
+  const { changed } = await normalizeListPositions();
+  if (changed) scheduleSave();
   const list = await db.lists.get(id);
   if (!list) return null;
   list.items = await db.listItems.where('listId').equals(list.id).sortBy('position');
@@ -108,7 +147,17 @@ export async function getList(id) {
 }
 
 export async function createList(name, desc = '', isDefault = false) {
-  const list = { id: crypto.randomUUID(), name, description: desc, isDefault, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+  const { lists, changed } = await normalizeListPositions();
+  if (changed) scheduleSave();
+  const list = {
+    id: crypto.randomUUID(),
+    name,
+    description: desc,
+    isDefault,
+    position: lists.length + 1,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
   await db.lists.add(list);
   list.items = [];
   scheduleSave();
@@ -124,7 +173,36 @@ export async function updateList(id, updates) {
 export async function deleteList(id) {
   await db.lists.delete(id);
   await db.listItems.where('listId').equals(id).delete();
+  await normalizeListPositions();
   scheduleSave();
+}
+
+export async function reorderLists(listIds) {
+  const { lists: currentLists, changed } = await normalizeListPositions();
+  if (changed) scheduleSave();
+  const currentById = new Map(currentLists.map(list => [list.id, list]));
+  const orderedIds = [];
+  const seenIds = new Set();
+
+  for (const id of listIds) {
+    if (!currentById.has(id) || seenIds.has(id)) continue;
+    orderedIds.push(id);
+    seenIds.add(id);
+  }
+
+  for (const list of currentLists) {
+    if (seenIds.has(list.id)) continue;
+    orderedIds.push(list.id);
+  }
+
+  await db.transaction('rw', db.lists, async () => {
+    for (let i = 0; i < orderedIds.length; i++) {
+      await db.lists.update(orderedIds[i], { position: i + 1 });
+    }
+  });
+
+  scheduleSave();
+  return await getLists();
 }
 
 export async function addToList(listId, item) {
@@ -156,6 +234,15 @@ export async function removeFromList(listId, tmdbId, mediaType) {
   return await getList(listId);
 }
 
+export async function removeListItemById(listId, itemId) {
+  await db.listItems.delete(Number(itemId));
+  const remaining = await db.listItems.where('listId').equals(listId).sortBy('position');
+  for (let i = 0; i < remaining.length; i++) await db.listItems.update(remaining[i]._id, { position: i + 1 });
+  await db.lists.update(listId, { updatedAt: new Date().toISOString() });
+  scheduleSave();
+  return await getList(listId);
+}
+
 export async function reorderList(listId, newItems) {
   // Delete old items and re-add with new positions
   await db.listItems.where('listId').equals(listId).delete();
@@ -180,12 +267,30 @@ export async function moveItemTo(listId, tmdbId, mediaType, newPos) {
   return await getList(listId);
 }
 
+export async function moveListItemTo(listId, itemId, newPos) {
+  const items = await db.listItems.where('listId').equals(listId).sortBy('position');
+  const idx = items.findIndex(i => i._id === Number(itemId));
+  if (idx === -1) return await getList(listId);
+  const [item] = items.splice(idx, 1);
+  const insertIdx = Math.max(0, Math.min(newPos - 1, items.length));
+  items.splice(insertIdx, 0, item);
+  for (let i = 0; i < items.length; i++) await db.listItems.update(items[i]._id, { position: i + 1 });
+  await db.lists.update(listId, { updatedAt: new Date().toISOString() });
+  scheduleSave();
+  return await getList(listId);
+}
+
 export async function updateListItemNote(listId, tmdbId, mediaType, notes) {
   const items = await db.listItems.where({ listId, tmdbId: Number(tmdbId), mediaType }).toArray();
   if (items.length > 0) {
     await db.listItems.update(items[0]._id, { notes });
     scheduleSave();
   }
+}
+
+export async function updateListItemNoteById(itemId, notes) {
+  await db.listItems.update(Number(itemId), { notes });
+  scheduleSave();
 }
 
 /* ===== RATINGS ===== */
@@ -287,9 +392,10 @@ export async function compactCache() { return 0; /* no-op: Dexie has no size iss
 
 /* ===== EXPORT / IMPORT ===== */
 export async function exportAll() {
+  const { lists } = await normalizeListPositions();
   return {
     history: await db.history.toArray(),
-    lists: await db.lists.toArray(),
+    lists,
     listItems: await db.listItems.toArray(),
     ratings: await db.ratings.toArray(),
     progress: await db.progress.toArray(),
@@ -347,6 +453,7 @@ export async function importAll(data) {
       }
     }
   });
+  await normalizeListPositions();
 }
 
 /* ===== MIGRATE FROM LOCALSTORAGE ===== */
@@ -461,4 +568,5 @@ export async function initStore() {
   // Ensure default watchlist exists
   const lists = await getLists();
   if (!lists.find(l => l.isDefault)) await createList('Watchlist', 'Default watchlist', true);
+  await normalizeListPositions();
 }

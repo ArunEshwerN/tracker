@@ -1,8 +1,11 @@
+import Sortable from 'sortablejs';
 import * as store from '../store.js';
 import * as api from '../api.js';
 import { formatDate, escapeHtml } from '../utils.js';
 import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
+
+let suppressCardNavigationUntil = 0;
 
 export async function render() {
   const lists = await store.getLists();
@@ -79,7 +82,29 @@ export function init() {
     showToast('Data exported!', 'success');
   });
 
-  document.querySelectorAll('.list-card').forEach(card => {
-    card.addEventListener('click', () => { location.hash = `/lists/${card.dataset.id}`; });
+  const grid = document.getElementById('lists-grid');
+  if (grid && grid.querySelectorAll('.list-card[data-id]').length > 1) {
+    Sortable.create(grid, {
+      animation: 150,
+      draggable: '.list-card[data-id]',
+      ghostClass: 'sortable-ghost',
+      onEnd: async (evt) => {
+        if (evt.oldIndex === evt.newIndex) return;
+        suppressCardNavigationUntil = Date.now() + 300;
+        const orderedIds = [...grid.querySelectorAll('.list-card[data-id]')].map(card => card.dataset.id);
+        await store.reorderLists(orderedIds);
+      }
+    });
+  }
+
+  document.querySelectorAll('.list-card[data-id]').forEach(card => {
+    card.addEventListener('click', (event) => {
+      if (Date.now() < suppressCardNavigationUntil) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      location.hash = `/lists/${card.dataset.id}`;
+    });
   });
 }

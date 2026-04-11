@@ -1,147 +1,676 @@
 import Sortable from 'sortablejs';
 import * as store from '../store.js';
 import * as api from '../api.js';
-import { formatDate, formatRuntime, escapeHtml, getYear } from '../utils.js';
+import { formatRuntime, escapeHtml, debounce } from '../utils.js';
 import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
-import { ratingDisplay } from '../components/rating.js';
 import { navigate } from '../router.js';
 
-let listId = null, searchQ = '';
+const MEDIA_TYPE_FILTERS = ['movie', 'tv', 'season', 'episode'];
+const MEDIA_TYPE_LABELS = {
+  movie: 'Movies',
+  tv: 'TV Shows',
+  season: 'TV Seasons',
+  episode: 'TV Episodes',
+};
+const SORT_OPTIONS = [
+  { value: 'custom', label: 'Custom Order' },
+  { value: 'rating', label: 'Rating High-Low' },
+  { value: 'alpha', label: 'Title A-Z' },
+];
+
+let listId = null;
+let searchQ = '';
+let sortMode = 'custom';
+let activeGenres = new Set();
+let activeTypes = new Set(MEDIA_TYPE_FILTERS);
+let yearRange = { min: null, max: null };
+let availableYearBounds = { min: null, max: null };
+let preserveStateOnNextInit = false;
+let listSortable = null;
 
 export async function render(params) {
-  listId = params.id;
-  const list = await store.getList(listId);
+  const currentListId = params.id;
+  const list = await store.getList(currentListId);
   if (!list) return `<div class="page"><div class="empty-state"><div class="empty-state__title">List not found</div><a href="#/lists" class="btn">← Back</a></div></div>`;
-  const history = await store.getHistory();
-  let totalRuntime = 0, watchedCount = 0;
-  for (const item of list.items) {
-    if (item.mediaType === 'episode') { totalRuntime += 45; }
-    else if (item.mediaType === 'season') { const c = await store.getCached(item.tmdbId || item.showTmdbId, 'tv'); const sCnt = c?.seasons?.find(s => s.season_number === item.seasonNumber)?.episode_count || 10; totalRuntime += sCnt * 45; }
-    else { const c = await store.getCached(item.tmdbId, item.mediaType); if (c?.runtime) totalRuntime += c.runtime; else totalRuntime += item.mediaType === 'movie' ? 120 : 600; }
-    if (item.mediaType === 'episode') { if (history.some(h => h.showTmdbId == item.tmdbId && h.seasonNumber === item.seasonNumber && h.episodeNumber === item.episodeNumber)) watchedCount++; }
-    else { if (history.some(h => h.tmdbId == item.tmdbId)) watchedCount++; }
-  }
-  const pctComplete = list.items.length > 0 ? Math.round((watchedCount / list.items.length) * 100) : 0;
+
+  const summary = await getListSummary(list);
 
   return `<div class="page">
     <div class="section__header" style="margin-bottom:4px">
       <h1 class="page-title"><a href="#/lists" style="color:var(--text-muted)">Lists</a> / ${escapeHtml(list.name)}</h1>
-      <div class="btn-group">${!list.isDefault?`<button class="btn btn--sm btn--danger" id="delete-list">Delete</button>`:''}<button class="btn btn--sm" id="edit-list">Edit</button></div>
+      <div class="btn-group"><button class="btn btn--sm btn--primary" id="add-list-item">+ Add Items</button><button class="btn btn--sm" id="edit-list">Edit</button>${!list.isDefault ? `<button class="btn btn--sm btn--danger" id="delete-list">Delete</button>` : ''}</div>
     </div>
     <div class="stats-row" style="margin-bottom:16px">
       <div class="stat-card"><div class="stat-card__label">Items</div><div class="stat-card__value">${list.items.length}</div></div>
-      <div class="stat-card"><div class="stat-card__label">Runtime</div><div class="stat-card__value">${formatRuntime(totalRuntime)}</div></div>
-      <div class="stat-card stat-card--green"><div class="stat-card__label">Completed</div><div class="stat-card__value">${pctComplete}%</div>
-        <div class="progress-bar progress-bar--green" style="margin-top:6px"><div class="progress-bar__fill" style="width:${pctComplete}%"></div></div></div>
+      <div class="stat-card"><div class="stat-card__label">Runtime</div><div class="stat-card__value">${formatRuntime(summary.totalRuntime)}</div></div>
+      <div class="stat-card stat-card--green"><div class="stat-card__label">Completed</div><div class="stat-card__value">${summary.pctComplete}%</div>
+        <div class="progress-bar progress-bar--green" style="margin-top:6px"><div class="progress-bar__fill" style="width:${summary.pctComplete}%"></div></div></div>
     </div>
-    <div class="filters-bar"><input type="text" class="form-input" id="list-search" placeholder="Search in list…"></div>
+    <div class="filters-bar">
+      <input type="text" class="form-input" id="list-search" placeholder="Search in list...">
+      <select class="form-select" id="list-sort" style="width:180px">
+        ${SORT_OPTIONS.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}
+      </select>
+    </div>
+    <div class="list-filter-group">
+      <div class="list-filter-group__label">Year Range</div>
+      <div id="list-year-filter"></div>
+    </div>
+    <div class="list-filter-group">
+      <div class="list-filter-group__label">Type</div>
+      <div class="list-filter-chips" id="list-type-filters"></div>
+    </div>
+    <div class="list-filter-group">
+      <div class="list-filter-group__label">Genres</div>
+      <div class="list-filter-chips" id="list-genre-filters"></div>
+    </div>
     <div class="list-poster-grid" id="list-items"></div>
   </div>`;
 }
 
 export async function init(params) {
-  listId = params.id; searchQ = '';
+  const isSameList = params.id === listId;
+  listId = params.id;
+
+  if (!preserveStateOnNextInit || !isSameList) resetListState();
+  preserveStateOnNextInit = false;
+
+  await renderFilterControls();
+  syncBasicInputs();
   await renderItems();
-  document.getElementById('list-search')?.addEventListener('input', e => { searchQ = e.target.value.trim().toLowerCase(); renderItems(); });
-  document.getElementById('delete-list')?.addEventListener('click', async () => { if (confirm('Delete this list?')) { await store.deleteList(listId); showToast('Deleted', 'success'); navigate('/lists'); } });
+
+  document.getElementById('list-search')?.addEventListener('input', async event => {
+    searchQ = event.target.value.trim().toLowerCase();
+    await renderItems();
+  });
+  document.getElementById('list-sort')?.addEventListener('change', async event => {
+    sortMode = event.target.value;
+    await renderItems();
+  });
+  document.getElementById('add-list-item')?.addEventListener('click', openAddItemsModal);
+  document.getElementById('delete-list')?.addEventListener('click', async () => {
+    if (confirm('Delete this list?')) {
+      teardownSortable();
+      await store.deleteList(listId);
+      showToast('Deleted', 'success');
+      navigate('/lists');
+    }
+  });
   document.getElementById('edit-list')?.addEventListener('click', async () => {
     const list = await store.getList(listId);
-    showModal('Edit List', `<div class="form-group"><label class="form-label">Name</label><input class="form-input" id="edit-name" value="${escapeHtml(list.name)}"></div><div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="edit-desc">${escapeHtml(list.description)}</textarea></div>`,
-      `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
+    showModal(
+      'Edit List',
+      `<div class="form-group"><label class="form-label">Name</label><input class="form-input" id="edit-name" value="${escapeHtml(list.name)}"></div><div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="edit-desc">${escapeHtml(list.description)}</textarea></div>`,
+      `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`
+    );
     document.getElementById('mc')?.addEventListener('click', hideModal);
-    document.getElementById('ms')?.addEventListener('click', async () => { await store.updateList(listId, { name: document.getElementById('edit-name').value.trim(), description: document.getElementById('edit-desc').value.trim() }); hideModal(); showToast('Updated', 'success'); navigate(`/lists/${listId}`); });
+    document.getElementById('ms')?.addEventListener('click', async () => {
+      await store.updateList(listId, {
+        name: document.getElementById('edit-name').value.trim(),
+        description: document.getElementById('edit-desc').value.trim(),
+      });
+      hideModal();
+      showToast('Updated', 'success');
+      navigate(`/lists/${listId}`);
+    });
   });
 }
 
-async function renderItems() {
-  const list = await store.getList(listId); if (!list) return;
-  let items = list.items;
-  if (searchQ) items = items.filter(i => (i.title || '').toLowerCase().includes(searchQ));
-  const container = document.getElementById('list-items');
+function resetListState() {
+  searchQ = '';
+  sortMode = 'custom';
+  activeGenres = new Set();
+  activeTypes = new Set(MEDIA_TYPE_FILTERS);
+  yearRange = { min: null, max: null };
+}
 
-  if (items.length === 0) {
-    container.innerHTML = '<div class="empty-state" style="width:100%"><div class="empty-state__icon">📋</div><div class="empty-state__title">Empty list</div><div class="empty-state__text">Search for items and add them from their detail page</div></div>';
+function syncBasicInputs() {
+  const searchInput = document.getElementById('list-search');
+  const sortInput = document.getElementById('list-sort');
+  if (searchInput) searchInput.value = searchQ;
+  if (sortInput) sortInput.value = sortMode;
+}
+
+async function renderFilterControls() {
+  const list = await store.getList(listId);
+  if (!list) return;
+
+  const itemDetails = await getListItemDetails(list.items);
+  const meta = getFilterMeta(itemDetails);
+  normalizeFilterState(meta);
+
+  const yearContainer = document.getElementById('list-year-filter');
+  const typeContainer = document.getElementById('list-type-filters');
+  const genreContainer = document.getElementById('list-genre-filters');
+  if (!yearContainer || !typeContainer || !genreContainer) return;
+
+  yearContainer.innerHTML = renderYearRange(meta);
+  typeContainer.innerHTML = MEDIA_TYPE_FILTERS.map(type => {
+    const hasItems = meta.availableTypes.includes(type);
+    const active = hasItems && activeTypes.has(type);
+    return `<button type="button" class="filter-chip ${active ? 'active' : ''}" data-type-filter="${type}" ${hasItems ? '' : 'disabled'}>${MEDIA_TYPE_LABELS[type]}</button>`;
+  }).join('');
+  genreContainer.innerHTML = meta.genres.length > 0
+    ? [
+        `<button type="button" class="filter-chip ${activeGenres.size === 0 ? 'active' : ''}" data-genre-reset>All Genres</button>`,
+        ...meta.genres.map(genre => `<button type="button" class="filter-chip ${activeGenres.has(genre) ? 'active' : ''}" data-genre-filter="${escapeHtml(genre)}">${escapeHtml(genre)}</button>`),
+      ].join('')
+    : '<span class="list-filter-empty">No genre data available</span>';
+
+  bindYearRangeControls(meta);
+
+  typeContainer.querySelectorAll('[data-type-filter]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const type = btn.dataset.typeFilter;
+      if (!meta.availableTypes.includes(type)) return;
+
+      const selectedAvailableTypes = meta.availableTypes.filter(value => activeTypes.has(value));
+      if (activeTypes.has(type)) {
+        if (selectedAvailableTypes.length === 1) return;
+        activeTypes.delete(type);
+      } else {
+        activeTypes.add(type);
+      }
+
+      await renderFilterControls();
+      await renderItems();
+    });
+  });
+
+  genreContainer.querySelector('[data-genre-reset]')?.addEventListener('click', async () => {
+    activeGenres.clear();
+    await renderFilterControls();
+    await renderItems();
+  });
+  genreContainer.querySelectorAll('[data-genre-filter]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const genre = btn.dataset.genreFilter;
+      if (activeGenres.has(genre)) activeGenres.delete(genre);
+      else activeGenres.add(genre);
+      await renderFilterControls();
+      await renderItems();
+    });
+  });
+}
+
+function normalizeFilterState(meta) {
+  availableYearBounds = { min: meta.minYear, max: meta.maxYear };
+  activeGenres = new Set([...activeGenres].filter(genre => meta.genres.includes(genre)));
+
+  const selectedAvailableTypes = meta.availableTypes.filter(type => activeTypes.has(type));
+  if (meta.availableTypes.length > 0) {
+    activeTypes = new Set(selectedAvailableTypes.length > 0 ? selectedAvailableTypes : meta.availableTypes);
+  } else {
+    activeTypes = new Set();
+  }
+
+  if (meta.minYear === null || meta.maxYear === null) {
+    yearRange = { min: null, max: null };
+  } else if (yearRange.min === null || yearRange.max === null) {
+    yearRange = { min: meta.minYear, max: meta.maxYear };
+  } else {
+    const min = Math.max(meta.minYear, Math.min(yearRange.min, meta.maxYear));
+    const max = Math.max(meta.minYear, Math.min(yearRange.max, meta.maxYear));
+    yearRange = { min: Math.min(min, max), max: Math.max(min, max) };
+  }
+
+  if (!SORT_OPTIONS.some(option => option.value === sortMode)) sortMode = 'custom';
+}
+
+function renderYearRange(meta) {
+  if (meta.minYear === null || meta.maxYear === null) {
+    return '<div class="list-year-range list-year-range--empty">No year data available</div>';
+  }
+
+  const fill = getYearRangeFill(meta.minYear, meta.maxYear, yearRange.min, yearRange.max);
+  const isDefaultRange = yearRange.min === meta.minYear && yearRange.max === meta.maxYear;
+  return `<div class="list-year-range">
+    <div class="list-year-range__header">
+      <span class="list-year-range__value" id="list-year-range-label">${yearRange.min} - ${yearRange.max}</span>
+      <button type="button" class="list-year-range__reset" id="list-year-reset" ${isDefaultRange ? 'disabled' : ''} style="${isDefaultRange ? 'visibility:hidden' : ''}">Reset</button>
+    </div>
+    <div class="list-year-range__sliders">
+      <div class="list-year-range__track"></div>
+      <div class="list-year-range__fill" id="list-year-range-fill" style="left:${fill.left}%;width:${fill.width}%"></div>
+      <input type="range" id="list-year-min" min="${meta.minYear}" max="${meta.maxYear}" value="${yearRange.min}" class="list-year-range__input">
+      <input type="range" id="list-year-max" min="${meta.minYear}" max="${meta.maxYear}" value="${yearRange.max}" class="list-year-range__input">
+    </div>
+    <div class="list-year-range__ends"><span>${meta.minYear}</span><span>${meta.maxYear}</span></div>
+  </div>`;
+}
+
+function bindYearRangeControls(meta) {
+  const minInput = document.getElementById('list-year-min');
+  const maxInput = document.getElementById('list-year-max');
+  const resetBtn = document.getElementById('list-year-reset');
+
+  if (minInput && maxInput) {
+    const applyYearRange = async source => {
+      let nextMin = parseInt(minInput.value, 10);
+      let nextMax = parseInt(maxInput.value, 10);
+
+      if (source === 'min' && nextMin > nextMax) nextMax = nextMin;
+      if (source === 'max' && nextMax < nextMin) nextMin = nextMax;
+
+      minInput.value = String(nextMin);
+      maxInput.value = String(nextMax);
+      yearRange = { min: nextMin, max: nextMax };
+      updateYearRangeUi(meta.minYear, meta.maxYear, nextMin, nextMax);
+      await renderItems();
+    };
+
+    minInput.addEventListener('input', async () => applyYearRange('min'));
+    maxInput.addEventListener('input', async () => applyYearRange('max'));
+  }
+
+  resetBtn?.addEventListener('click', async () => {
+    yearRange = { min: meta.minYear, max: meta.maxYear };
+    updateYearRangeUi(meta.minYear, meta.maxYear, yearRange.min, yearRange.max);
+    await renderFilterControls();
+    await renderItems();
+  });
+}
+
+function updateYearRangeUi(minYear, maxYear, selectedMin, selectedMax) {
+  const label = document.getElementById('list-year-range-label');
+  const fillEl = document.getElementById('list-year-range-fill');
+  const resetBtn = document.getElementById('list-year-reset');
+  if (label) label.textContent = `${selectedMin} - ${selectedMax}`;
+  if (fillEl) {
+    const fill = getYearRangeFill(minYear, maxYear, selectedMin, selectedMax);
+    fillEl.style.left = `${fill.left}%`;
+    fillEl.style.width = `${fill.width}%`;
+  }
+  if (resetBtn) {
+    const isDefaultRange = selectedMin === minYear && selectedMax === maxYear;
+    resetBtn.disabled = isDefaultRange;
+    resetBtn.style.visibility = isDefaultRange ? 'hidden' : 'visible';
+  }
+}
+
+function getYearRangeFill(minYear, maxYear, selectedMin, selectedMax) {
+  const span = Math.max(maxYear - minYear, 1);
+  const left = ((selectedMin - minYear) / span) * 100;
+  const right = ((selectedMax - minYear) / span) * 100;
+  return {
+    left: Math.max(0, Math.min(left, 100)),
+    width: Math.max(0, Math.min(right - left, 100)),
+  };
+}
+
+async function renderItems() {
+  const list = await store.getList(listId);
+  if (!list) return;
+
+  const container = document.getElementById('list-items');
+  if (!container) return;
+
+  const itemDetails = await getListItemDetails(list.items);
+  const meta = getFilterMeta(itemDetails);
+  const hasTypeFilter = meta.availableTypes.some(type => !activeTypes.has(type));
+  const hasGenreFilter = activeGenres.size > 0;
+  const hasYearFilter = meta.minYear !== null && (yearRange.min !== meta.minYear || yearRange.max !== meta.maxYear);
+  const hasFiltering = Boolean(searchQ || hasTypeFilter || hasGenreFilter || hasYearFilter);
+  const visibleItems = sortItemDetails(itemDetails.filter(matchesFilters));
+  const canReorder = sortMode === 'custom' && !hasFiltering;
+
+  teardownSortable();
+
+  if (visibleItems.length === 0) {
+    container.innerHTML = list.items.length === 0
+      ? `<div class="empty-state" style="width:100%"><div class="empty-state__icon">📋</div><div class="empty-state__title">Empty list</div><div class="empty-state__text">Use Add Items to search movies and shows and drop them straight into this list.</div></div>`
+      : `<div class="empty-state" style="width:100%"><div class="empty-state__icon">🔎</div><div class="empty-state__title">No matching items</div><div class="empty-state__text">Try a different search term or adjust the type, genre, year, or sort filters.</div></div>`;
     return;
   }
 
-  const cards = [];
-  for (const item of items) {
-    const isEp = item.mediaType === 'episode';
-    const isSeason = item.mediaType === 'season';
-    const cacheId = isEp ? (item.showTmdbId||item.tmdbId) : (isSeason ? (item.showTmdbId||item.tmdbId) : item.tmdbId);
-    const cacheType = (isEp || isSeason) ? 'tv' : item.mediaType;
-    const cached = await store.getCached(cacheId, cacheType);
-    let poster = null, isLandscape = false;
-    if (isEp) {
-      isLandscape = true;
-      if (cached?.backdrop_path) poster = api.IMG.backdrop(cached.backdrop_path);
-      else if (cached?.poster_path) { poster = api.IMG.poster(cached.poster_path, 'w342'); isLandscape = false; }
-    } else if (isSeason) {
-      const sMeta = cached?.seasons?.find(s => s.season_number === item.seasonNumber);
-      poster = sMeta?.poster_path ? api.IMG.poster(sMeta.poster_path, 'w342') : (cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w342') : null);
-    } else {
-      poster = cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w342') : null;
-    }
-    const title = isEp ? (item.title || `${item.seasonNumber}x${String(item.episodeNumber||0).padStart(2,'0')}`) : (isSeason ? (item.title || `Season ${item.seasonNumber}`) : (cached?.title || cached?.name || item.title || '#' + item.tmdbId));
-    const year = (isEp || isSeason) ? '' : getYear(cached?.release_date || cached?.first_air_date);
-    const route = isEp ? `/episode/${item.showTmdbId||item.tmdbId}/${item.seasonNumber}/${item.episodeNumber}` : (isSeason ? `/show/${item.showTmdbId||item.tmdbId}/season/${item.seasonNumber}` : (item.mediaType === 'movie' ? `/movie/${item.tmdbId}` : `/show/${item.tmdbId}`));
-    const rating = isEp ? await store.getRating(item.showTmdbId||item.tmdbId, 'tv', item.seasonNumber, item.episodeNumber) : (isSeason ? await store.getRating(item.showTmdbId||item.tmdbId, 'tv', item.seasonNumber) : await store.getRating(item.tmdbId, item.mediaType));
-    const plays = (isEp || isSeason) ? 0 : await store.getPlayCount(item.tmdbId, item.mediaType === 'tv' ? 'movie' : item.mediaType);
-    const noteText = item.notes ? item.notes.replace(/"/g, '&quot;').replace(/\n/g, ' ') : '';
-
-    cards.push(`<div class="list-poster-item ${isLandscape?'list-poster-item--landscape':''}" data-tmdb="${item.tmdbId}" data-type="${item.mediaType}" ${isEp?`data-sn="${item.seasonNumber}" data-en="${item.episodeNumber}"`:''}>
-      <input type="number" class="list-poster-item__pos" value="${item.position}" min="1" max="${list.items.length}" data-pos-input title="Change position">
-      ${rating ? `<span class="list-poster-item__rating">\u2605${rating}</span>` : ''}
-      <a href="#${route}">${poster ? `<img src="${poster}" alt="${escapeHtml(title)}" style="${isLandscape?'aspect-ratio:16/9':''}">` : `<div class="no-poster">${escapeHtml(title)}</div>`}</a>
+  container.innerHTML = visibleItems.map(item => `<div class="list-poster-item ${item.isLandscape ? 'list-poster-item--landscape' : ''}" data-item-id="${item._id}">
+      <input type="number" class="list-poster-item__pos" value="${item.position}" min="1" max="${list.items.length}" data-pos-input title="${canReorder ? 'Change position' : 'Position editing is available only in Custom Order with no active filters'}" ${canReorder ? '' : 'disabled'}>
+      ${item.rating ? `<span class="list-poster-item__rating">★${item.rating}</span>` : ''}
+      <a href="#${item.route}">${item.poster ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" style="${item.isLandscape ? 'aspect-ratio:16/9' : ''}">` : `<div class="no-poster">${escapeHtml(item.title)}</div>`}</a>
       <div class="list-poster-item__actions">
-        <button class="btn btn--sm btn--ghost ${noteText?'has-tooltip':''}" data-note="${item.tmdbId}|${item.mediaType}" title="Note" ${noteText?`data-tooltip="${noteText}"`:''}>📝</button>
-        <button class="btn btn--sm btn--danger" data-rm="${item.tmdbId}|${item.mediaType}" title="Remove">\u2715</button>
+        <button class="btn btn--sm btn--ghost ${item.noteText ? 'has-tooltip' : ''}" data-note-id="${item._id}" title="Note" ${item.noteText ? `data-tooltip="${item.noteText}"` : ''}>📝</button>
+        <button class="btn btn--sm btn--danger" data-remove-id="${item._id}" title="Remove">✕</button>
       </div>
       <div class="list-poster-item__info">
-        <div class="list-poster-item__title"><a href="#${route}" style="color:var(--text)">${escapeHtml(title)}</a></div>
-        <div class="list-poster-item__sub">${year?year+' \u00b7 ':''}<span class="badge badge--${item.mediaType}">${item.mediaType}</span>${plays>0?' \u00b7 \u00d7'+plays:''}</div>
+        <div class="list-poster-item__title"><a href="#${item.route}" style="color:var(--text)">${escapeHtml(item.title)}</a></div>
+        <div class="list-poster-item__sub">${item.displayYear ? `${item.displayYear} · ` : ''}<span class="badge badge--${item.mediaType}">${item.mediaType}</span>${item.plays > 0 ? ` · ×${item.plays}` : ''}</div>
       </div>
-    </div>`);
-  }
-  container.innerHTML = cards.join('');
+    </div>`).join('');
 
-  if (!searchQ) {
-    Sortable.create(container, {
-      animation: 150, ghostClass: 'sortable-ghost',
+  if (canReorder && visibleItems.length > 1) {
+    listSortable = Sortable.create(container, {
+      animation: 150,
+      ghostClass: 'sortable-ghost',
       onEnd: async () => {
         const newOrder = [...container.querySelectorAll('.list-poster-item')].map(el => {
-          return list.items.find(i => i.tmdbId == el.dataset.tmdb && i.mediaType === el.dataset.type);
+          return list.items.find(item => item._id === Number(el.dataset.itemId));
         }).filter(Boolean);
-        await store.reorderList(listId, newOrder); await renderItems();
+        await store.reorderList(listId, newOrder);
+        await renderItems();
       }
     });
   }
 
   container.querySelectorAll('[data-pos-input]').forEach(inp => {
-    inp.addEventListener('click', e => e.stopPropagation());
+    inp.addEventListener('click', event => event.stopPropagation());
     inp.addEventListener('change', async () => {
+      if (inp.disabled) return;
       const row = inp.closest('.list-poster-item');
-      await store.moveItemTo(listId, row.dataset.tmdb, row.dataset.type, parseInt(inp.value));
+      await store.moveListItemTo(listId, Number(row.dataset.itemId), parseInt(inp.value, 10));
       await renderItems();
     });
   });
 
-  container.querySelectorAll('[data-rm]').forEach(btn => {
-    btn.addEventListener('click', async e => { e.preventDefault();
-      const [tmdbId, mediaType] = btn.dataset.rm.split('|');
-      await store.removeFromList(listId, tmdbId, mediaType); showToast('Removed', 'success'); await renderItems();
+  container.querySelectorAll('[data-remove-id]').forEach(btn => {
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      await store.removeListItemById(listId, Number(btn.dataset.removeId));
+      showToast('Removed', 'success');
+      await refreshListPage();
     });
   });
 
-  container.querySelectorAll('[data-note]').forEach(btn => {
-    btn.addEventListener('click', async e => { e.preventDefault();
-      const [tmdbId, mediaType] = btn.dataset.note.split('|');
+  container.querySelectorAll('[data-note-id]').forEach(btn => {
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      const itemId = Number(btn.dataset.noteId);
       const currentList = await store.getList(listId);
-      const item = currentList.items.find(i => i.tmdbId == tmdbId && i.mediaType === mediaType);
+      const item = currentList.items.find(entry => entry._id === itemId);
       showModal('Note', `<textarea class="form-textarea" id="note-text">${escapeHtml(item?.notes || '')}</textarea>`, `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
       document.getElementById('mc')?.addEventListener('click', hideModal);
-      document.getElementById('ms')?.addEventListener('click', async () => { await store.updateListItemNote(listId, tmdbId, mediaType, document.getElementById('note-text').value); hideModal(); showToast('Saved', 'success'); await renderItems(); });
+      document.getElementById('ms')?.addEventListener('click', async () => {
+        await store.updateListItemNoteById(itemId, document.getElementById('note-text').value);
+        hideModal();
+        showToast('Saved', 'success');
+        await renderItems();
+      });
     });
   });
+}
+
+function matchesFilters(item) {
+  if (searchQ && !item.searchText.includes(searchQ)) return false;
+  if (!activeTypes.has(item.mediaType)) return false;
+  if (activeGenres.size > 0 && !item.filterGenres.some(genre => activeGenres.has(genre))) return false;
+  if (yearRange.min !== null) {
+    const hasConstrainedYearRange = availableYearBounds.min !== null && availableYearBounds.max !== null &&
+      (yearRange.min !== availableYearBounds.min || yearRange.max !== availableYearBounds.max);
+    if (item.filterYearNumber === null) return !hasConstrainedYearRange;
+    if (item.filterYearNumber < yearRange.min || item.filterYearNumber > yearRange.max) return false;
+  }
+  return true;
+}
+
+function sortItemDetails(items) {
+  const sorted = [...items];
+  if (sortMode === 'rating') {
+    sorted.sort((a, b) => {
+      const ratingA = a.rating ?? -1;
+      const ratingB = b.rating ?? -1;
+      return ratingB - ratingA || a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }) || a.position - b.position;
+    });
+    return sorted;
+  }
+  if (sortMode === 'alpha') {
+    sorted.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }) || a.position - b.position);
+    return sorted;
+  }
+  sorted.sort((a, b) => a.position - b.position);
+  return sorted;
+}
+
+function getFilterMeta(itemDetails) {
+  const years = [...new Set(itemDetails.map(item => item.filterYearNumber).filter(year => Number.isFinite(year)))].sort((a, b) => a - b);
+  return {
+    availableTypes: [...new Set(itemDetails.map(item => item.mediaType))],
+    genres: [...new Set(itemDetails.flatMap(item => item.filterGenres))].sort((a, b) => a.localeCompare(b)),
+    minYear: years.length > 0 ? years[0] : null,
+    maxYear: years.length > 0 ? years[years.length - 1] : null,
+  };
+}
+
+async function getListSummary(list) {
+  const history = await store.getHistory();
+  let totalRuntime = 0;
+  let watchedCount = 0;
+
+  for (const item of list.items) {
+    if (item.mediaType === 'episode') {
+      totalRuntime += 45;
+    } else if (item.mediaType === 'season') {
+      const cached = await store.getCached(item.showTmdbId || item.tmdbId, 'tv');
+      const seasonMeta = cached?.seasons?.find(season => season.season_number === item.seasonNumber);
+      totalRuntime += (seasonMeta?.episode_count || 10) * 45;
+    } else {
+      const cached = await store.getCached(item.tmdbId, item.mediaType);
+      if (cached?.runtime) totalRuntime += cached.runtime;
+      else totalRuntime += item.mediaType === 'movie' ? 120 : 600;
+    }
+
+    if (item.mediaType === 'episode') {
+      if (history.some(entry => entry.showTmdbId == (item.showTmdbId || item.tmdbId) && entry.seasonNumber === item.seasonNumber && entry.episodeNumber === item.episodeNumber)) {
+        watchedCount++;
+      }
+    } else if (history.some(entry => entry.tmdbId == item.tmdbId)) {
+      watchedCount++;
+    }
+  }
+
+  return {
+    totalRuntime,
+    watchedCount,
+    pctComplete: list.items.length > 0 ? Math.round((watchedCount / list.items.length) * 100) : 0,
+  };
+}
+
+async function getListItemDetails(items) {
+  const details = [];
+  for (const item of items) details.push(await buildListItemDetail(item));
+  return details;
+}
+
+async function buildListItemDetail(item) {
+  const isEpisode = item.mediaType === 'episode';
+  const isSeason = item.mediaType === 'season';
+  const showId = item.showTmdbId || item.tmdbId;
+  const cacheId = (isEpisode || isSeason) ? showId : item.tmdbId;
+  const cacheType = (isEpisode || isSeason) ? 'tv' : item.mediaType;
+  const cached = await store.getCached(cacheId, cacheType);
+  const seasonMeta = (isEpisode || isSeason) ? cached?.seasons?.find(season => season.season_number === item.seasonNumber) : null;
+
+  let poster = null;
+  let isLandscape = false;
+  if (isEpisode) {
+    isLandscape = true;
+    if (cached?.backdrop_path) poster = api.IMG.backdrop(cached.backdrop_path);
+    else if (cached?.poster_path) {
+      poster = api.IMG.poster(cached.poster_path, 'w342');
+      isLandscape = false;
+    }
+  } else if (isSeason) {
+    poster = seasonMeta?.poster_path ? api.IMG.poster(seasonMeta.poster_path, 'w342') : (cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w342') : null);
+  } else {
+    poster = cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w342') : null;
+  }
+
+  const title = isEpisode
+    ? (item.title || `${cached?.name || 'Episode'} ${item.seasonNumber}x${String(item.episodeNumber || 0).padStart(2, '0')}`)
+    : (isSeason ? (item.title || `Season ${item.seasonNumber}`) : (cached?.title || cached?.name || item.title || `#${item.tmdbId}`));
+  const displayYear = getFilterYear(
+    item.mediaType === 'movie'
+      ? cached?.release_date
+      : item.mediaType === 'tv'
+        ? cached?.first_air_date
+        : seasonMeta?.air_date || cached?.first_air_date
+  );
+  const route = isEpisode
+    ? `/episode/${showId}/${item.seasonNumber}/${item.episodeNumber}`
+    : (isSeason ? `/show/${showId}/season/${item.seasonNumber}` : (item.mediaType === 'movie' ? `/movie/${item.tmdbId}` : `/show/${item.tmdbId}`));
+  const rating = isEpisode
+    ? await store.getRating(showId, 'tv', item.seasonNumber, item.episodeNumber)
+    : (isSeason ? await store.getRating(showId, 'tv', item.seasonNumber) : await store.getRating(item.tmdbId, item.mediaType));
+  const plays = item.mediaType === 'movie' ? await store.getPlayCount(item.tmdbId, 'movie') : 0;
+  const noteText = item.notes ? item.notes.replace(/"/g, '&quot;').replace(/\n/g, ' ') : '';
+  const genres = (cached?.genres || []).map(genre => genre.name).filter(Boolean);
+
+  return {
+    ...item,
+    title,
+    route,
+    poster,
+    isLandscape,
+    rating,
+    plays,
+    noteText,
+    displayYear,
+    filterYearNumber: displayYear ? Number(displayYear) : null,
+    filterGenres: genres,
+    searchText: `${title} ${cached?.title || ''} ${cached?.name || ''} ${genres.join(' ')}`.toLowerCase(),
+  };
+}
+
+function getFilterYear(dateStr) {
+  return dateStr ? dateStr.slice(0, 4) : '';
+}
+
+async function openAddItemsModal() {
+  const currentList = await store.getList(listId);
+  const existingKeys = new Set((currentList?.items || []).map(item => `${item.mediaType}_${item.tmdbId}`));
+  const overlay = showModal(
+    'Add Items',
+    `<div class="form-group">
+      <label class="form-label">Search movies and shows</label>
+      <input class="form-input" id="list-add-search" placeholder="Start typing a title..." autofocus>
+    </div>
+    <div class="list-add-search-results" id="list-add-results">
+      <div class="list-add-search-hint">Type at least 2 characters. Click any result to add it to this list.</div>
+    </div>`,
+    `<button class="btn" id="mc">Close</button>`
+  );
+  document.getElementById('mc')?.addEventListener('click', hideModal);
+
+  const input = overlay.querySelector('#list-add-search');
+  const resultsEl = overlay.querySelector('#list-add-results');
+  const latestResults = new Map();
+  let searchToken = 0;
+
+  const bindResultClicks = () => {
+    resultsEl.querySelectorAll('[data-add-key]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const key = btn.dataset.addKey;
+        if (existingKeys.has(key)) {
+          showToast('Already in this list', 'info');
+          return;
+        }
+
+        const result = latestResults.get(key);
+        if (!result) return;
+
+        const mediaType = result.media_type;
+        const tmdbId = Number(result.id);
+        const title = result.title || result.name || '';
+        const beforeCount = currentList?.items.length || 0;
+        const cached = await store.getCached(tmdbId, mediaType);
+        if (!cached) await store.setCache(tmdbId, mediaType, result);
+
+        const updatedList = await store.addToList(listId, { tmdbId, mediaType, title });
+        if ((updatedList?.items.length || 0) <= beforeCount) {
+          existingKeys.add(key);
+          btn.disabled = true;
+          btn.querySelector('.list-add-search-result__state')?.replaceChildren(buildAddedBadge());
+          showToast('Already in this list', 'info');
+          return;
+        }
+
+        hideModal();
+        showToast('Added!', 'success');
+        await refreshListPage();
+      });
+    });
+  };
+
+  const renderResults = (items, query) => {
+    latestResults.clear();
+    for (const item of items) latestResults.set(`${item.media_type}_${item.id}`, item);
+
+    if (query.length < 2) {
+      resultsEl.innerHTML = '<div class="list-add-search-hint">Type at least 2 characters. Click any result to add it to this list.</div>';
+      return;
+    }
+
+    if (items.length === 0) {
+      resultsEl.innerHTML = `<div class="list-add-search-hint">No results found for "${escapeHtml(query)}".</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = items.slice(0, 10).map(item => {
+      const key = `${item.media_type}_${item.id}`;
+      const title = item.title || item.name || 'Untitled';
+      const year = getFilterYear(item.release_date || item.first_air_date);
+      const poster = item.poster_path ? api.IMG.poster(item.poster_path, 'w92') : '';
+      const added = existingKeys.has(key);
+
+      return `<button type="button" class="list-add-search-result" data-add-key="${key}" ${added ? 'disabled' : ''}>
+        ${poster ? `<img src="${poster}" class="list-add-search-result__poster" loading="lazy" alt="${escapeHtml(title)}">` : '<div class="list-add-search-result__poster no-poster">?</div>'}
+        <div class="list-add-search-result__body">
+          <div class="list-add-search-result__title">${escapeHtml(title)}</div>
+          <div class="list-add-search-result__meta"><span class="badge badge--${item.media_type}">${item.media_type}</span>${year ? `<span>${year}</span>` : ''}</div>
+        </div>
+        <div class="list-add-search-result__state">${added ? buildAddedBadge().outerHTML : '<span class="badge">Add</span>'}</div>
+      </button>`;
+    }).join('');
+
+    bindResultClicks();
+  };
+
+  const runSearch = debounce(async rawQuery => {
+    const query = rawQuery.trim();
+    searchToken += 1;
+    const token = searchToken;
+
+    if (query.length < 2) {
+      renderResults([], query);
+      return;
+    }
+
+    resultsEl.innerHTML = '<div class="list-add-search-hint">Searching...</div>';
+
+    try {
+      const results = await api.searchMulti(query);
+      if (token !== searchToken) return;
+      renderResults(results, query);
+    } catch {
+      if (token !== searchToken) return;
+      resultsEl.innerHTML = '<div class="list-add-search-hint">Search failed. Please try again.</div>';
+    }
+  }, 300);
+
+  input?.addEventListener('input', () => runSearch(input.value));
+  input?.focus();
+}
+
+function buildAddedBadge() {
+  const badge = document.createElement('span');
+  badge.className = 'badge badge--watched';
+  badge.textContent = 'Added';
+  return badge;
+}
+
+function teardownSortable() {
+  if (!listSortable) return;
+  listSortable.destroy();
+  listSortable = null;
+}
+
+async function refreshListPage() {
+  preserveStateOnNextInit = true;
+  teardownSortable();
+  const main = document.querySelector('.main-content');
+  if (!main) {
+    preserveStateOnNextInit = false;
+    return;
+  }
+  main.innerHTML = await render({ id: listId });
+  await init({ id: listId });
 }
