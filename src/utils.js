@@ -57,6 +57,35 @@ export function getYear(dateStr) {
   return dateStr.slice(0, 4);
 }
 
+export function toSlug(value) {
+  if (!value) return '';
+  return value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-');
+}
+
+export function buildTraktShowSlug(show) {
+  return toSlug(show?.name || show?.original_name || '');
+}
+
+export function buildTraktSeasonUrl(show, seasonNumber) {
+  const slug = buildTraktShowSlug(show);
+  if (!slug) return '';
+  return `https://trakt.tv/shows/${slug}/seasons/${seasonNumber}`;
+}
+
+export function buildTraktEpisodeUrl(show, seasonNumber, episodeNumber) {
+  const slug = buildTraktShowSlug(show);
+  if (!slug) return '';
+  return `https://trakt.tv/shows/${slug}/seasons/${seasonNumber}/episodes/${episodeNumber}`;
+}
+
 export function daysAgo(n) {
   const d = new Date();
   d.setDate(d.getDate() - n);

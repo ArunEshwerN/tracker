@@ -22,6 +22,9 @@ export async function render() {
       } else if (item.mediaType === 'episode') {
         const cached = await store.getCached(item.showTmdbId || item.tmdbId, 'tv');
         deckItems.push(cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null);
+      } else if (item.mediaType === 'person') {
+        const cached = await store.getCached(item.tmdbId, 'person');
+        deckItems.push(cached?.profile_path ? api.IMG.profile(cached.profile_path, 'w185') : null);
       } else {
         const cached = await store.getCached(item.tmdbId, item.mediaType);
         deckItems.push(cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null);

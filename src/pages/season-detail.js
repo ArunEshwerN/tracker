@@ -1,6 +1,6 @@
 import * as store from '../store.js';
 import * as api from '../api.js';
-import { formatDate, formatRuntime, getYear, escapeHtml } from '../utils.js';
+import { formatDate, formatRuntime, getYear, escapeHtml, buildTraktSeasonUrl } from '../utils.js';
 import { renderRating, initRating, ratingDisplay } from '../components/rating.js';
 import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
@@ -26,6 +26,7 @@ export async function render(params) {
   const showYear = getYear(show.first_air_date);
   const endYear = show.status === 'Ended' ? getYear(show.last_air_date) : '';
   const seasonCast = mergeCastMembers(season.aggregate_credits?.cast || [], season.credits?.cast || []);
+  const traktSeasonUrl = buildTraktSeasonUrl(show, sn);
 
   // Prev/Next season
   const allSeasons = (show.seasons || []).filter(s => s.season_number > 0);
@@ -59,7 +60,7 @@ export async function render(params) {
           </div>
           <div class="ext-links">
             ${show.external_ids?.imdb_id ? `<a href="https://www.imdb.com/title/${show.external_ids.imdb_id}/episodes?season=${sn}" target="_blank" class="ext-link">IMDb</a>` : ''}
-            ${show.external_ids?.imdb_id ? `<a href="https://trakt.tv/search/imdb/${show.external_ids.imdb_id}" target="_blank" class="ext-link">Trakt</a>` : ''}
+            ${traktSeasonUrl ? `<a href="${traktSeasonUrl}" target="_blank" class="ext-link">Trakt</a>` : (show.external_ids?.imdb_id ? `<a href="https://trakt.tv/search/imdb/${show.external_ids.imdb_id}" target="_blank" class="ext-link">Trakt</a>` : '')}
           </div>
           <div class="detail-overview" style="margin-top:12px">${escapeHtml(season.overview || show.overview || '')}</div>
         </div>

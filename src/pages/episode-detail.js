@@ -1,6 +1,6 @@
 import * as store from '../store.js';
 import * as api from '../api.js';
-import { formatDate, formatRuntime, escapeHtml } from '../utils.js';
+import { formatDate, formatRuntime, escapeHtml, buildTraktEpisodeUrl } from '../utils.js';
 import { renderRating, initRating, ratingDisplay } from '../components/rating.js';
 import { showModal, hideModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
@@ -23,6 +23,7 @@ export async function render(params) {
   }
   const showImdb = show.external_ids?.imdb_id;
   const episodeCast = mergeCastMembers(ep.credits?.cast || [], ep.guest_stars || []);
+  const traktEpisodeUrl = buildTraktEpisodeUrl(show, sn, en);
 
   // Images: season poster (portrait) for left, episode still for hero bg
   const custom = await store.getCustomMedia(`${showId}_s${sn}e${en}`, 'episode');
@@ -98,7 +99,7 @@ export async function render(params) {
           ${plays>0?`<div style="font-size:13px;color:var(--text-sec);margin-top:4px">Played <strong>${plays}</strong> time${plays>1?'s':''} · Last: ${formatDate(watches[0].watchedAt)} at ${new Date(watches[0].watchedAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true})}</div>`:''}
           <div class="ext-links">
             ${extIds.imdb_id?`<a href="https://www.imdb.com/title/${extIds.imdb_id}" target="_blank" class="ext-link">IMDb</a>`:''}
-            ${showImdb?`<a href="https://trakt.tv/search/imdb/${showImdb}" target="_blank" class="ext-link">Trakt</a>`:''}
+            ${traktEpisodeUrl?`<a href="${traktEpisodeUrl}" target="_blank" class="ext-link">Trakt</a>`:(showImdb?`<a href="https://trakt.tv/search/imdb/${showImdb}" target="_blank" class="ext-link">Trakt</a>`:'')}
           </div>
           <div class="detail-overview" style="margin-top:12px">${escapeHtml(ep.overview || '')}</div>
 
