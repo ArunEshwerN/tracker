@@ -1,13 +1,31 @@
 const API_KEY = '94cab605dac73711cc33678f4995fb06';
 const BASE = 'https://api.themoviedb.org/3';
-const IMG_BASE = 'https://image.tmdb.org/t/p';
+
+function localTmdbImage(imagePath, size) {
+  if (!imagePath) return null;
+
+  const query = new URLSearchParams({
+    path: imagePath,
+    size,
+  });
+
+  return `/api/image?${query.toString()}`;
+}
 
 export const IMG = {
-  poster: (path, size = 'w342') => path ? `${IMG_BASE}/${size}${path}` : null,
-  backdrop: (path, size = 'w1280') => path ? `${IMG_BASE}/${size}${path}` : null,
-  still: (path, size = 'w780') => path ? `${IMG_BASE}/${size}${path}` : null,
-  profile: (path, size = 'w185') => path ? `${IMG_BASE}/${size}${path}` : null,
+  // Use one canonical poster size so thumbnails and detail pages share a
+  // single on-disk image rather than downloading w92, w185 and w342 copies.
+  poster: imagePath => localTmdbImage(imagePath, 'w342'),
+
+  backdrop: imagePath => localTmdbImage(imagePath, 'w1280'),
+
+  still: imagePath => localTmdbImage(imagePath, 'w780'),
+
+  // Detailed person pages request h632; cast/search cards use w185.
+  profile: (imagePath, size = 'w185') =>
+    localTmdbImage(imagePath, size === 'h632' ? 'h632' : 'w185'),
 };
+
 
 async function get(endpoint, params = {}, retries = 3) {
   const url = new URL(`${BASE}${endpoint}`);

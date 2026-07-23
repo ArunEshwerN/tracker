@@ -1,4 +1,4 @@
-import Sortable from 'sortablejs';
+﻿import Sortable from 'sortablejs';
 import * as store from '../store.js';
 import * as api from '../api.js';
 import { formatRuntimeSmart, escapeHtml, debounce } from '../utils.js';
@@ -30,8 +30,8 @@ let yearRange = { min: null, max: null };
 let availableYearBounds = { min: null, max: null };
 let preserveStateOnNextInit = false;
 let listSortable = null;
-let selectionMode = false;
-let selectedItems = new Set();
+let isSelecting = false;
+let selectedIds = new Set();
 
 export async function render(params) {
   const currentListId = params.id;
@@ -43,7 +43,7 @@ export async function render(params) {
   return `<div class="page">
     <div class="section__header" style="margin-bottom:4px">
       <h1 class="page-title"><a href="#/lists" style="color:var(--text-muted)">Lists</a> / ${escapeHtml(list.name)}</h1>
-      <div class="btn-group"><button class="btn btn--sm btn--primary" id="add-list-item">+ Add Items</button><button class="btn btn--sm" id="toggle-select">${selectionMode ? '✓ Done' : '☐ Select'}</button><button class="btn btn--sm" id="edit-list">Edit</button>${!list.isDefault ? `<button class="btn btn--sm btn--danger" id="delete-list">Delete</button>` : ''}</div>
+      <div class="btn-group"><button class="btn btn--sm" id="toggle-select">☐ Select</button><button class="btn btn--sm btn--primary" id="add-list-item">+ Add Items</button><button class="btn btn--sm" id="edit-list">Edit</button>${!list.isDefault ? `<button class="btn btn--sm btn--danger" id="delete-list">Delete</button>` : ''}</div>
     </div>
     <div class="stats-row" style="margin-bottom:16px">
       <div class="stat-card"><div class="stat-card__label">Items</div><div class="stat-card__value">${list.items.length}</div></div>
@@ -70,7 +70,6 @@ export async function render(params) {
       <div class="list-filter-chips" id="list-genre-filters"></div>
     </div>
     <div class="list-poster-grid" id="list-items"></div>
-    <div class="list-selection-bar" id="selection-bar" style="display:none"></div>
   </div>`;
 }
 
@@ -94,15 +93,10 @@ export async function init(params) {
     await renderItems();
   });
   document.getElementById('add-list-item')?.addEventListener('click', openAddItemsModal);
-  document.getElementById('toggle-select')?.addEventListener('click', () => {
-    selectionMode = !selectionMode;
-    selectedItems.clear();
-    const btn = document.getElementById('toggle-select');
-    if (btn) btn.textContent = selectionMode ? '✓ Done' : '☐ Select';
-    renderItems();
-  });
+  document.getElementById('toggle-select')?.addEventListener('click', toggleSelectMode);
   document.getElementById('delete-list')?.addEventListener('click', async () => {
     if (confirm('Delete this list?')) {
+      exitSelectMode();
       teardownSortable();
       await store.deleteList(listId);
       showToast('Deleted', 'success');
@@ -135,8 +129,7 @@ function resetListState() {
   activeGenres = new Set();
   activeTypes = new Set(MEDIA_TYPE_FILTERS);
   yearRange = { min: null, max: null };
-  selectionMode = false;
-  selectedItems = new Set();
+  exitSelectMode();
 }
 
 function syncBasicInputs() {
@@ -327,7 +320,7 @@ async function renderItems() {
   const hasYearFilter = meta.minYear !== null && (yearRange.min !== meta.minYear || yearRange.max !== meta.maxYear);
   const hasFiltering = Boolean(searchQ || hasTypeFilter || hasGenreFilter || hasYearFilter);
   const visibleItems = sortItemDetails(itemDetails.filter(matchesFilters));
-  const canReorder = sortMode === 'custom' && !hasFiltering && !selectionMode;
+  const canReorder = sortMode === 'custom' && !hasFiltering;
 
   teardownSortable();
 
@@ -335,19 +328,14 @@ async function renderItems() {
     container.innerHTML = list.items.length === 0
       ? `<div class="empty-state" style="width:100%"><div class="empty-state__icon">📋</div><div class="empty-state__title">Empty list</div><div class="empty-state__text">Use Add Items to search movies, shows, and people and drop them straight into this list.</div></div>`
       : `<div class="empty-state" style="width:100%"><div class="empty-state__icon">🔎</div><div class="empty-state__title">No matching items</div><div class="empty-state__text">Try a different search term or adjust the type, genre, year, or sort filters.</div></div>`;
-    updateSelectionBar();
     return;
   }
 
-  container.innerHTML = visibleItems.map(item => {
-    const isSelected = selectedItems.has(item._id);
-    return `<div class="list-poster-item ${item.isLandscape ? 'list-poster-item--landscape' : ''} ${selectionMode ? 'list-poster-item--selectable' : ''} ${isSelected ? 'list-poster-item--selected' : ''}" data-item-id="${item._id}">
-      ${selectionMode ? `<div class="list-poster-item__select-check ${isSelected ? 'checked' : ''}" data-select-id="${item._id}"></div>` : ''}
-      ${!selectionMode ? `<input type="number" class="list-poster-item__pos" value="${item.position}" min="1" max="${list.items.length}" data-pos-input title="${canReorder ? 'Change position' : 'Position editing is available only in Custom Order with no active filters'}" ${canReorder ? '' : 'disabled'}>` : ''}
+  container.innerHTML = visibleItems.map(item => `<div class="list-poster-item ${item.isLandscape ? 'list-poster-item--landscape' : ''}" data-item-id="${item._id}">
+      <input type="number" class="list-poster-item__pos" value="${item.position}" min="1" max="${list.items.length}" data-pos-input title="${canReorder ? 'Change position' : 'Position editing is available only in Custom Order with no active filters'}" ${canReorder ? '' : 'disabled'}>
       ${item.rating ? `<span class="list-poster-item__rating">★${item.rating}</span>` : ''}
-      <a href="#${item.route}" ${selectionMode ? 'tabindex="-1"' : ''}>${item.poster ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" style="${item.isLandscape ? 'aspect-ratio:16/9' : ''}">` : `<div class="no-poster">${escapeHtml(item.title)}</div>`}</a>
+      <a href="#${item.route}">${item.poster ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" style="${item.isLandscape ? 'aspect-ratio:16/9' : ''}">` : `<div class="no-poster">${escapeHtml(item.title)}</div>`}</a>
       <div class="list-poster-item__actions">
-        <button class="btn btn--sm btn--ghost" data-move-id="${item._id}" title="Move/Copy to another list">↗</button>
         <button class="btn btn--sm btn--ghost ${item.noteText ? 'has-tooltip' : ''}" data-note-id="${item._id}" title="Note" ${item.noteText ? `data-tooltip="${item.noteText}"` : ''}>📝</button>
         <button class="btn btn--sm btn--danger" data-remove-id="${item._id}" title="Remove">✕</button>
       </div>
@@ -355,8 +343,7 @@ async function renderItems() {
         <div class="list-poster-item__title"><a href="#${item.route}" style="color:var(--text)">${escapeHtml(item.title)}</a></div>
         <div class="list-poster-item__sub">${item.displayYear ? `${item.displayYear} · ` : ''}<span class="badge badge--${item.mediaType}">${item.mediaType}</span>${item.metaSuffix ? ` · ${escapeHtml(item.metaSuffix)}` : ''}${item.plays > 0 ? ` · ×${item.plays}` : ''}</div>
       </div>
-    </div>`;
-  }).join('');
+    </div>`).join('');
 
   if (canReorder && visibleItems.length > 1) {
     listSortable = Sortable.create(container, {
@@ -372,7 +359,6 @@ async function renderItems() {
     });
   }
 
-  // Position inputs
   container.querySelectorAll('[data-pos-input]').forEach(inp => {
     inp.addEventListener('click', event => event.stopPropagation());
     inp.addEventListener('change', async () => {
@@ -383,50 +369,18 @@ async function renderItems() {
     });
   });
 
-  // Selection mode click handling
-  if (selectionMode) {
-    container.querySelectorAll('.list-poster-item--selectable').forEach(card => {
-      card.addEventListener('click', (event) => {
-        if (event.target.closest('[data-move-id]') || event.target.closest('[data-note-id]') || event.target.closest('[data-remove-id]')) return;
-        event.preventDefault();
-        const itemId = Number(card.dataset.itemId);
-        if (selectedItems.has(itemId)) selectedItems.delete(itemId);
-        else selectedItems.add(itemId);
-        card.classList.toggle('list-poster-item--selected', selectedItems.has(itemId));
-        const check = card.querySelector('.list-poster-item__select-check');
-        if (check) check.classList.toggle('checked', selectedItems.has(itemId));
-        updateSelectionBar();
-      });
-    });
-  }
-
-  // Individual move button
-  container.querySelectorAll('[data-move-id]').forEach(btn => {
-    btn.addEventListener('click', async event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const itemId = Number(btn.dataset.moveId);
-      await openTransferModal([itemId]);
-    });
-  });
-
-  // Remove button
   container.querySelectorAll('[data-remove-id]').forEach(btn => {
     btn.addEventListener('click', async event => {
       event.preventDefault();
-      event.stopPropagation();
       await store.removeListItemById(listId, Number(btn.dataset.removeId));
-      selectedItems.delete(Number(btn.dataset.removeId));
       showToast('Removed', 'success');
       await refreshListPage();
     });
   });
 
-  // Note button
   container.querySelectorAll('[data-note-id]').forEach(btn => {
     btn.addEventListener('click', async event => {
       event.preventDefault();
-      event.stopPropagation();
       const itemId = Number(btn.dataset.noteId);
       const currentList = await store.getList(listId);
       const item = currentList.items.find(entry => entry._id === itemId);
@@ -441,122 +395,16 @@ async function renderItems() {
     });
   });
 
-  updateSelectionBar();
-}
-
-function updateSelectionBar() {
-  const bar = document.getElementById('selection-bar');
-  if (!bar) return;
-
-  if (!selectionMode || selectedItems.size === 0) {
-    bar.style.display = 'none';
-    return;
+  // Selection mode: apply selecting class and bind clicks
+  if (isSelecting) {
+    container.classList.add('selecting');
+    container.querySelectorAll('.list-poster-item').forEach(el => {
+      if (selectedIds.has(el.dataset.itemId)) el.classList.add('selected');
+      el.addEventListener('click', handleSelectClick);
+    });
+  } else {
+    container.classList.remove('selecting');
   }
-
-  bar.style.display = 'flex';
-  bar.innerHTML = `
-    <span class="list-selection-bar__count">${selectedItems.size} selected</span>
-    <div class="list-selection-bar__actions">
-      <button class="btn btn--sm" id="select-all-btn">Select All</button>
-      <button class="btn btn--sm" id="deselect-all-btn">Deselect All</button>
-      <button class="btn btn--sm btn--primary" id="bulk-move-btn">↗ Move to…</button>
-      <button class="btn btn--sm btn--danger" id="bulk-remove-btn">✕ Remove</button>
-    </div>
-  `;
-
-  bar.querySelector('#select-all-btn')?.addEventListener('click', () => {
-    document.querySelectorAll('.list-poster-item[data-item-id]').forEach(card => {
-      const id = Number(card.dataset.itemId);
-      selectedItems.add(id);
-      card.classList.add('list-poster-item--selected');
-      const check = card.querySelector('.list-poster-item__select-check');
-      if (check) check.classList.add('checked');
-    });
-    updateSelectionBar();
-  });
-
-  bar.querySelector('#deselect-all-btn')?.addEventListener('click', () => {
-    selectedItems.clear();
-    document.querySelectorAll('.list-poster-item--selected').forEach(card => {
-      card.classList.remove('list-poster-item--selected');
-      const check = card.querySelector('.list-poster-item__select-check');
-      if (check) check.classList.remove('checked');
-    });
-    updateSelectionBar();
-  });
-
-  bar.querySelector('#bulk-move-btn')?.addEventListener('click', () => {
-    openTransferModal([...selectedItems]);
-  });
-
-  bar.querySelector('#bulk-remove-btn')?.addEventListener('click', async () => {
-    const count = selectedItems.size;
-    if (!confirm(`Remove ${count} item${count > 1 ? 's' : ''} from this list?`)) return;
-    for (const itemId of selectedItems) {
-      await store.removeListItemById(listId, itemId);
-    }
-    selectedItems.clear();
-    showToast(`Removed ${count} item${count > 1 ? 's' : ''}`, 'success');
-    await refreshListPage();
-  });
-}
-
-async function openTransferModal(itemIds) {
-  const allLists = await store.getLists();
-  const targetLists = allLists.filter(l => l.id !== listId);
-
-  if (targetLists.length === 0) {
-    showToast('No other lists to move to. Create a new list first.', 'info');
-    return;
-  }
-
-  const count = itemIds.length;
-  const noun = count === 1 ? 'item' : `${count} items`;
-
-  showModal(
-    `Move or Copy ${noun}`,
-    `<p style="font-size:13px;color:var(--text-sec);margin-bottom:16px">Choose a destination list. <strong>Move</strong> removes from the current list. <strong>Copy</strong> keeps items in both.</p>
-    <div class="transfer-list-targets">
-      ${targetLists.map(l => `<div class="transfer-target" data-target-id="${l.id}">
-        <div class="transfer-target__info">
-          <div class="transfer-target__name">${escapeHtml(l.name)}${l.isDefault ? ' <span class="badge badge--watched">default</span>' : ''}</div>
-          <div class="transfer-target__meta">${l.items.length} items</div>
-        </div>
-        <div class="transfer-target__actions">
-          <button class="btn btn--sm btn--primary" data-transfer-move="${l.id}">Move</button>
-          <button class="btn btn--sm" data-transfer-copy="${l.id}">Copy</button>
-        </div>
-      </div>`).join('')}
-    </div>`,
-    `<button class="btn" id="mc">Cancel</button>`
-  );
-
-  document.getElementById('mc')?.addEventListener('click', hideModal);
-
-  document.querySelectorAll('[data-transfer-move]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const targetId = btn.dataset.transferMove;
-      hideModal();
-      const result = await store.transferItemsBetweenLists(listId, itemIds, targetId, false);
-      selectedItems.clear();
-      const targetList = allLists.find(l => l.id === targetId);
-      showToast(`Moved ${result.transferred} item${result.transferred > 1 ? 's' : ''} to ${targetList?.name || 'list'}`, 'success');
-      await refreshListPage();
-    });
-  });
-
-  document.querySelectorAll('[data-transfer-copy]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const targetId = btn.dataset.transferCopy;
-      hideModal();
-      const result = await store.transferItemsBetweenLists(listId, itemIds, targetId, true);
-      const targetList = allLists.find(l => l.id === targetId);
-      const skipped = result.total - result.transferred;
-      let msg = `Copied ${result.transferred} item${result.transferred > 1 ? 's' : ''} to ${targetList?.name || 'list'}`;
-      if (skipped > 0) msg += ` (${skipped} already there)`;
-      showToast(msg, 'success');
-    });
-  });
 }
 
 function matchesFilters(item) {
@@ -786,4 +634,117 @@ async function refreshListPage() {
   }
   main.innerHTML = await render({ id: listId });
   await init({ id: listId });
+}
+
+/* ===== SELECTION MODE ===== */
+function toggleSelectMode() {
+  if (isSelecting) {
+    exitSelectMode();
+  } else {
+    isSelecting = true;
+    selectedIds.clear();
+    const btn = document.getElementById('toggle-select');
+    if (btn) { btn.textContent = '✕ Cancel'; btn.classList.add('btn--primary'); }
+    const container = document.getElementById('list-items');
+    container?.classList.add('selecting');
+    // Re-bind item clicks for selection
+    container?.querySelectorAll('.list-poster-item').forEach(el => {
+      el.addEventListener('click', handleSelectClick);
+    });
+    updateSelectBar();
+  }
+}
+
+function exitSelectMode() {
+  isSelecting = false;
+  selectedIds.clear();
+  const btn = document.getElementById('toggle-select');
+  if (btn) { btn.textContent = '☐ Select'; btn.classList.remove('btn--primary'); }
+  const container = document.getElementById('list-items');
+  container?.classList.remove('selecting');
+  container?.querySelectorAll('.list-poster-item.selected').forEach(el => el.classList.remove('selected'));
+  removeSelectBar();
+}
+
+function handleSelectClick(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const el = e.currentTarget;
+  const id = el.dataset.itemId;
+  if (selectedIds.has(id)) {
+    selectedIds.delete(id);
+    el.classList.remove('selected');
+  } else {
+    selectedIds.add(id);
+    el.classList.add('selected');
+  }
+  updateSelectBar();
+}
+
+function updateSelectBar() {
+  removeSelectBar();
+  if (!isSelecting) return;
+  const count = selectedIds.size;
+  const bar = document.createElement('div');
+  bar.className = 'list-select-bar';
+  bar.id = 'list-select-bar';
+  bar.innerHTML = `
+    <div class="list-select-bar__count">${count} item${count !== 1 ? 's' : ''} selected</div>
+    <button class="btn btn--sm" id="sel-all">Select All</button>
+    <button class="btn btn--sm" id="sel-copy" ${count === 0 ? 'disabled' : ''}>Copy to…</button>
+    <button class="btn btn--sm btn--primary" id="sel-move" ${count === 0 ? 'disabled' : ''}>Move to…</button>
+    <button class="btn btn--sm" id="sel-cancel">Cancel</button>
+  `;
+  document.body.appendChild(bar);
+  bar.querySelector('#sel-cancel')?.addEventListener('click', exitSelectMode);
+  bar.querySelector('#sel-all')?.addEventListener('click', selectAll);
+  bar.querySelector('#sel-copy')?.addEventListener('click', () => openBulkModal('copy'));
+  bar.querySelector('#sel-move')?.addEventListener('click', () => openBulkModal('move'));
+}
+
+function removeSelectBar() {
+  document.getElementById('list-select-bar')?.remove();
+}
+
+function selectAll() {
+  const container = document.getElementById('list-items');
+  container?.querySelectorAll('.list-poster-item').forEach(el => {
+    selectedIds.add(el.dataset.itemId);
+    el.classList.add('selected');
+  });
+  updateSelectBar();
+}
+
+async function openBulkModal(mode) {
+  const allLists = await store.getLists();
+  const otherLists = allLists.filter(l => l.id !== listId);
+  if (otherLists.length === 0) {
+    showToast('No other lists available. Create one first.', 'info');
+    return;
+  }
+  const count = selectedIds.size;
+  const verb = mode === 'move' ? 'Move' : 'Copy';
+  showModal(
+    `${verb} ${count} item${count !== 1 ? 's' : ''} to…`,
+    otherLists.map(l => `<div class="media-row" style="cursor:pointer" data-target-list="${l.id}"><div class="media-row__info"><div class="media-row__title">${escapeHtml(l.name)}</div><div class="media-row__meta">${l.items.length} items</div></div></div>`).join(''),
+    `<button class="btn" id="mc">Cancel</button>`
+  );
+  document.getElementById('mc')?.addEventListener('click', hideModal);
+  document.querySelectorAll('[data-target-list]').forEach(el => {
+    el.addEventListener('click', async () => {
+      const targetId = el.dataset.targetList;
+      const ids = [...selectedIds];
+      let moved = 0;
+      if (mode === 'move') {
+        moved = await store.moveItemsToList(listId, ids, targetId);
+      } else {
+        moved = await store.copyItemsToList(listId, ids, targetId);
+      }
+      hideModal();
+      const targetList = otherLists.find(l => l.id === targetId);
+      showToast(`${verb === 'Move' ? 'Moved' : 'Copied'} ${moved} item${moved !== 1 ? 's' : ''} to ${targetList?.name || 'list'}`, 'success');
+      exitSelectMode();
+      await refreshListPage();
+    });
+  });
 }
