@@ -25,6 +25,12 @@ export function titleKeyOf(h) {
     : `movie_${h.tmdbId}`;
 }
 
+/** Rows stamped with the Unix epoch are imports whose real watch date is unknown —
+    keep them out of period selectors and period stats (they'd render as "January 1970"). */
+export function isDated(h) {
+  return !!h.watchedAt && !h.watchedAt.startsWith('1970-01-01');
+}
+
 /** Collapse raw history rows into unique titles with play/episode counts. */
 export function collectTitles(watches) {
   const map = new Map();

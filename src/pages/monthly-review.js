@@ -11,6 +11,7 @@ import {
   MONTH_NAMES,
   DOW_SHORT,
   titleKeyOf,
+  isDated,
   collectTitles,
   loadArt,
   posterUrl,
@@ -49,8 +50,9 @@ export async function render(params = {}) {
   // Months that actually have activity, newest first.
   const counts = {};
   for (const h of history) {
-    const ym = h.watchedAt?.slice(0, 7);
-    if (ym) counts[ym] = (counts[ym] || 0) + 1;
+    if (!isDated(h)) continue;
+    const ym = h.watchedAt.slice(0, 7);
+    counts[ym] = (counts[ym] || 0) + 1;
   }
   const months = Object.keys(counts).sort().reverse();
 
@@ -63,7 +65,7 @@ export async function render(params = {}) {
   const newerMonth = idx > 0 ? months[idx - 1] : null;
   const olderMonth = idx >= 0 && idx < months.length - 1 ? months[idx + 1] : (idx === -1 ? months[0] : null);
 
-  const watches = history.filter(h => h.watchedAt?.startsWith(month));
+  const watches = history.filter(h => isDated(h) && h.watchedAt.startsWith(month));
   ctx = { month, months, newerMonth, olderMonth, watches: [], art: null };
 
   const nav = `

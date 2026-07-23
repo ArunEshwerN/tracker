@@ -11,6 +11,7 @@ import {
   MONTH_SHORT,
   DOW_SHORT,
   titleKeyOf,
+  isDated,
   collectTitles,
   loadArt,
   posterUrl,
@@ -40,8 +41,9 @@ export async function render(params = {}) {
 
   const counts = {};
   for (const h of history) {
-    const y = h.watchedAt?.slice(0, 4);
-    if (y && /^\d{4}$/.test(y)) counts[y] = (counts[y] || 0) + 1;
+    if (!isDated(h)) continue;
+    const y = h.watchedAt.slice(0, 4);
+    if (/^\d{4}$/.test(y)) counts[y] = (counts[y] || 0) + 1;
   }
   const years = Object.keys(counts).sort().reverse();
 
@@ -66,7 +68,7 @@ export async function render(params = {}) {
       <a class="btn btn--sm btn--ghost" href="#/monthly-review">Monthly wraps →</a>
     </div>`;
 
-  const watches = history.filter(h => h.watchedAt?.startsWith(year));
+  const watches = history.filter(h => isDated(h) && h.watchedAt.startsWith(year));
 
   if (watches.length === 0) {
     return `<div class="page review">${nav}
