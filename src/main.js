@@ -1,5 +1,4 @@
 import './styles/index.css';
-import './styles/modern.css';
 
 import {
   initTheme,
@@ -38,7 +37,16 @@ async function renderPage(page, params = {}) {
   app.innerHTML =
     renderHeader() +
     '<main class="main-content">' +
-      '<div class="loading">Loading</div>' +
+      '<div class="page-skeleton">' +
+        '<div class="skeleton page-skeleton__title"></div>' +
+        '<div class="page-skeleton__stats">' +
+          '<div class="skeleton page-skeleton__stat"></div>'.repeat(4) +
+        '</div>' +
+        '<div class="skeleton page-skeleton__band"></div>' +
+        '<div class="page-skeleton__posters">' +
+          '<div class="skeleton page-skeleton__poster"></div>'.repeat(8) +
+        '</div>' +
+      '</div>' +
     '</main>';
 
   initThemeToggle();
@@ -106,7 +114,9 @@ addRoute(
 );
 
 addRoute('/monthly-review', params => renderPage(monthlyReview, params));
+addRoute('/monthly-review/:month', params => renderPage(monthlyReview, params));
 addRoute('/yearly-review', params => renderPage(yearlyReview, params));
+addRoute('/yearly-review/:year', params => renderPage(yearlyReview, params));
 
 async function boot() {
   await initStore();

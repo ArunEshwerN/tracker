@@ -27,8 +27,8 @@ function updateThemeMeta(theme) {
   meta.setAttribute(
     'content',
     theme === 'dark'
-      ? '#090b10'
-      : '#f6f7fb'
+      ? '#0c1116'
+      : '#f5f2ec'
   );
 }
 
@@ -39,24 +39,8 @@ function syncThemeButton() {
   const theme = getTheme();
   const switchingToDark = theme === 'light';
 
-  const icon = button.querySelector(
-    '.theme-toggle__icon'
-  );
-
-  const label = button.querySelector(
-    '.theme-toggle__label'
-  );
-
-  if (icon) {
-    icon.textContent = switchingToDark ? '☾' : '☀';
-  }
-
-  if (label) {
-    label.textContent = switchingToDark
-      ? 'Dark'
-      : 'Light';
-  }
-
+  // Icon swap is handled in CSS via html[data-theme];
+  // only accessibility attributes are synced here.
   const accessibleLabel = switchingToDark
     ? 'Switch to dark theme'
     : 'Switch to light theme';
