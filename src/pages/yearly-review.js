@@ -190,7 +190,7 @@ export async function render(params = {}) {
     poster: posterUrl(art.get(t.key)),
     title: t.title,
     sub: ratingOf(ratings, t.key) ? `★ ${ratingOf(ratings, t.key)}` : '',
-    count: t.type === 'movie' ? `×${t.plays}` : `${t.plays} eps`,
+    count: t.type === 'movie' ? `×${t.plays}` : `${t.plays} ep${t.plays === 1 ? '' : 's'}`,
   });
 
   /* ---------- loved this year (rated 9+) ---------- */
