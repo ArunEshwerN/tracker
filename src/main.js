@@ -1,10 +1,20 @@
 import './styles/index.css';
-import { addRoute, init as initRouter } from './router.js';
+import './styles/modern.css';
+
+import {
+  initTheme,
+  initThemeToggle,
+} from './theme.js';
+
+import {
+  addRoute,
+  init as initRouter,
+} from './router.js';
+
 import { initStore } from './store.js';
 import { renderHeader } from './components/header.js';
 import { initSearch } from './components/search.js';
 
-// Pages
 import * as dashboard from './pages/dashboard.js';
 import * as history from './pages/history.js';
 import * as lists from './pages/lists.js';
@@ -17,39 +27,90 @@ import * as episodeDetail from './pages/episode-detail.js';
 import * as seasonDetail from './pages/season-detail.js';
 import * as personDetail from './pages/person-detail.js';
 import * as settings from './pages/settings.js';
+import * as monthlyReview from './pages/monthly-review.js';
+import * as yearlyReview from './pages/yearly-review.js';
+
+initTheme();
 
 const app = document.getElementById('app');
 
 async function renderPage(page, params = {}) {
-  app.innerHTML = renderHeader() + '<main class="main-content"><div class="loading">Loading</div></main>';
+  app.innerHTML =
+    renderHeader() +
+    '<main class="main-content">' +
+      '<div class="loading">Loading</div>' +
+    '</main>';
+
+  initThemeToggle();
   initSearch();
+
   try {
     const content = await page.render(params);
-    app.querySelector('.main-content').innerHTML = content;
-    if (page.init) await page.init(params);
-  } catch (e) {
-    console.error('Page render error:', e);
-    app.querySelector('.main-content').innerHTML = `<div class="empty-state"><div class="empty-state__title">Error loading page</div><div class="empty-state__text">${e.message}</div></div>`;
+    const main = app.querySelector('.main-content');
+
+    if (!main) return;
+
+    main.innerHTML = content;
+
+    if (page.init) {
+      await page.init(params);
+    }
+  } catch (error) {
+    console.error('Page render error:', error);
+
+    const main = app.querySelector('.main-content');
+
+    if (main) {
+      main.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state__title">
+            Error loading page
+          </div>
+
+          <div class="empty-state__text">
+            ${error.message}
+          </div>
+        </div>
+      `;
+    }
   }
-  // Re-init search after page render (header re-rendered)
-  initSearch();
 }
 
-addRoute('/', p => renderPage(dashboard, p));
-addRoute('/history', p => renderPage(history, p));
-addRoute('/lists', p => renderPage(lists, p));
-addRoute('/lists/:id', p => renderPage(listDetail, p));
-addRoute('/stats', p => renderPage(stats, p));
-addRoute('/progress', p => renderPage(progress, p));
-addRoute('/movie/:id', p => renderPage(movieDetail, p));
-addRoute('/show/:id', p => renderPage(showDetail, p));
-addRoute('/show/:showId/season/:sn', p => renderPage(seasonDetail, p));
-addRoute('/episode/:showId/:season/:episode', p => renderPage(episodeDetail, p));
-addRoute('/person/:id', p => renderPage(personDetail, p));
-addRoute('/settings', p => renderPage(settings, p));
+addRoute('/', params => renderPage(dashboard, params));
+addRoute('/history', params => renderPage(history, params));
+addRoute('/lists', params => renderPage(lists, params));
+addRoute('/lists/:id', params => renderPage(listDetail, params));
+addRoute('/stats', params => renderPage(stats, params));
+addRoute('/progress', params => renderPage(progress, params));
+addRoute('/movie/:id', params => renderPage(movieDetail, params));
+addRoute('/show/:id', params => renderPage(showDetail, params));
+
+addRoute(
+  '/show/:showId/season/:sn',
+  params => renderPage(seasonDetail, params)
+);
+
+addRoute(
+  '/episode/:showId/:season/:episode',
+  params => renderPage(episodeDetail, params)
+);
+
+addRoute(
+  '/person/:id',
+  params => renderPage(personDetail, params)
+);
+
+addRoute(
+  '/settings',
+  params => renderPage(settings, params)
+);
+
+addRoute('/monthly-review', params => renderPage(monthlyReview, params));
+addRoute('/yearly-review', params => renderPage(yearlyReview, params));
 
 async function boot() {
   await initStore();
   initRouter();
 }
+
 boot();

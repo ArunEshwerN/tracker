@@ -353,77 +353,36 @@ export async function updateListItemNoteById(itemId, notes) {
   scheduleSave();
 }
 
-export async function moveItemToList(sourceListId, itemId, targetListId) {
-  const item = await db.listItems.get(Number(itemId));
-  if (!item) return null;
-
-  // Check uniqueness in target list
-  const existing = await db.listItems.where({ listId: targetListId, tmdbId: item.tmdbId, mediaType: item.mediaType }).toArray();
-  const duplicate = existing.find(i => {
-    if (item.mediaType === 'episode') return i.seasonNumber === item.seasonNumber && i.episodeNumber === item.episodeNumber;
-    if (item.mediaType === 'season') return i.seasonNumber === item.seasonNumber;
-    return true;
-  });
-  if (duplicate) return { error: 'duplicate' };
-
-  // Add to target
+export async function copyItemsToList(sourceListId, itemIds, targetListId) {
+  const sourceItems = await db.listItems.where('listId').equals(sourceListId).toArray();
   const targetCount = await db.listItems.where('listId').equals(targetListId).count();
-  const { _id, listId: _oldListId, position: _oldPos, ...itemData } = item;
-  await db.listItems.add({ ...itemData, listId: targetListId, position: targetCount + 1, addedAt: new Date().toISOString() });
+  let added = 0;
+  for (const _id of itemIds) {
+    const item = sourceItems.find(i => i._id === Number(_id));
+    if (!item) continue;
+    const { _id: ignore, listId: ignoreList, position: ignorePos, ...rest } = item;
+    await db.listItems.add({ ...rest, listId: targetListId, position: targetCount + added + 1, addedAt: new Date().toISOString() });
+    added++;
+  }
+  if (added > 0) {
+    await db.lists.update(targetListId, { updatedAt: new Date().toISOString() });
+    scheduleSave();
+  }
+  return added;
+}
 
-  // Remove from source and reorder
-  await db.listItems.delete(Number(itemId));
+export async function moveItemsToList(sourceListId, itemIds, targetListId) {
+  const added = await copyItemsToList(sourceListId, itemIds, targetListId);
+  // Remove originals from source
+  for (const _id of itemIds) {
+    await db.listItems.delete(Number(_id));
+  }
+  // Reorder remaining source items
   const remaining = await db.listItems.where('listId').equals(sourceListId).sortBy('position');
   for (let i = 0; i < remaining.length; i++) await db.listItems.update(remaining[i]._id, { position: i + 1 });
-
-  // Update timestamps
   await db.lists.update(sourceListId, { updatedAt: new Date().toISOString() });
-  await db.lists.update(targetListId, { updatedAt: new Date().toISOString() });
   scheduleSave();
-  return { ok: true };
-}
-
-export async function copyItemToList(itemId, targetListId) {
-  const item = await db.listItems.get(Number(itemId));
-  if (!item) return null;
-
-  // Check uniqueness in target list
-  const existing = await db.listItems.where({ listId: targetListId, tmdbId: item.tmdbId, mediaType: item.mediaType }).toArray();
-  const duplicate = existing.find(i => {
-    if (item.mediaType === 'episode') return i.seasonNumber === item.seasonNumber && i.episodeNumber === item.episodeNumber;
-    if (item.mediaType === 'season') return i.seasonNumber === item.seasonNumber;
-    return true;
-  });
-  if (duplicate) return { error: 'duplicate' };
-
-  // Add to target
-  const targetCount = await db.listItems.where('listId').equals(targetListId).count();
-  const { _id, listId: _oldListId, position: _oldPos, ...itemData } = item;
-  await db.listItems.add({ ...itemData, listId: targetListId, position: targetCount + 1, addedAt: new Date().toISOString() });
-
-  await db.lists.update(targetListId, { updatedAt: new Date().toISOString() });
-  scheduleSave();
-  return { ok: true };
-}
-
-export async function bulkMoveItemsToList(sourceListId, itemIds, targetListId) {
-  let moved = 0, skipped = 0;
-  for (const id of itemIds) {
-    const result = await moveItemToList(sourceListId, id, targetListId);
-    if (result?.ok) moved++;
-    else skipped++;
-  }
-  return { moved, skipped };
-}
-
-export async function bulkCopyItemsToList(itemIds, targetListId) {
-  let copied = 0, skipped = 0;
-  for (const id of itemIds) {
-    const result = await copyItemToList(id, targetListId);
-    if (result?.ok) copied++;
-    else skipped++;
-  }
-  return { copied, skipped };
+  return added;
 }
 
 /* ===== RATINGS ===== */
@@ -506,166 +465,409 @@ export async function setProgress(showId, status, title = '') {
 }
 
 /* ===== CACHE (not auto-saved to JSON) ===== */
-const CACHE_TTL = 30 * 86400000;
+/* ===== PERSISTENT LOCAL TMDB CACHE ===== */
 
+const CACHE_REFRESH_AGE = 30 * 86400000;
+const missingDiskCacheKeys = new Set();
+
+function buildCacheKey(tmdbId, mediaType) {
+  return `${mediaType}_${tmdbId}`;
+}
+
+async function persistCacheEntryToDisk(entry) {
+  const response = await fetch(
+    `/api/cache/${encodeURIComponent(entry.key)}`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(entry),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Unable to persist metadata cache: ${response.status}`);
+  }
+}
+
+/**
+ * Copies old IndexedDB metadata into data/tmdb-metadata.
+ *
+ * The endpoint returns only its key index, so subsequent starts do not upload
+ * the complete cache again.
+ */
+async function mirrorMetadataCacheToDisk() {
+  try {
+    const response = await fetch('/api/cache');
+    if (!response.ok) return;
+
+    const diskIndex = await response.json();
+    const diskKeys = new Set(diskIndex.keys || []);
+    const localEntries = await db.cache.toArray();
+
+    const missingEntries = localEntries.filter(entry =>
+      entry?.key &&
+      entry?.data &&
+      !diskKeys.has(entry.key)
+    );
+
+    if (missingEntries.length === 0) return;
+
+    await fetch('/api/cache', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(missingEntries),
+    });
+
+    console.log(
+      `[Cache] Copied ${missingEntries.length} metadata records to disk`
+    );
+  } catch {
+    // The application still works from IndexedDB if the local endpoint fails.
+  }
+}
+
+/**
+ * Returns cached metadata regardless of age.
+ *
+ * Age should decide whether information is refreshed, not whether existing
+ * poster paths and titles suddenly become unavailable.
+ */
 export async function getCached(tmdbId, mediaType) {
-  const key = `${mediaType}_${tmdbId}`;
-  const e = await db.cache.get(key);
-  if (!e) return null;
-  if (Date.now() - new Date(e.at).getTime() > CACHE_TTL) return null;
-  return e.data;
+  const key = buildCacheKey(tmdbId, mediaType);
+  const localEntry = await db.cache.get(key);
+
+  if (localEntry?.data) {
+    return localEntry.data;
+  }
+
+  if (missingDiskCacheKeys.has(key)) {
+    return null;
+  }
+
+  try {
+    const response = await fetch(
+      `/api/cache/${encodeURIComponent(key)}`,
+      {
+        headers: {
+          Accept: 'application/json',
+        },
+      }
+    );
+
+    if (response.status === 404) {
+      missingDiskCacheKeys.add(key);
+      return null;
+    }
+
+    if (!response.ok) return null;
+
+    const diskEntry = await response.json();
+
+    if (!diskEntry?.data) return null;
+
+    await db.cache.put(diskEntry);
+    return diskEntry.data;
+  } catch {
+    return null;
+  }
+}
+
+export async function isCacheStale(
+  tmdbId,
+  mediaType,
+  maxAgeMs = CACHE_REFRESH_AGE
+) {
+  const key = buildCacheKey(tmdbId, mediaType);
+
+  // This also restores the record from disk when using a new browser.
+  const data = await getCached(tmdbId, mediaType);
+  if (!data) return true;
+
+  const entry = await db.cache.get(key);
+  if (!entry?.at) return true;
+
+  const cachedAt = Date.parse(entry.at);
+  if (!Number.isFinite(cachedAt)) return true;
+
+  return Date.now() - cachedAt > maxAgeMs;
 }
 
 export async function setCache(tmdbId, mediaType, data) {
-  const key = `${mediaType}_${tmdbId}`;
-  await db.cache.put({ key, data, at: new Date().toISOString() });
+  const key = buildCacheKey(tmdbId, mediaType);
+
+  const entry = {
+    key,
+    data,
+    at: new Date().toISOString(),
+  };
+
+  await db.cache.put(entry);
+  missingDiskCacheKeys.delete(key);
+
+  try {
+    await persistCacheEntryToDisk(entry);
+  } catch {
+    // IndexedDB remains the fallback if disk persistence is unavailable.
+  }
 }
 
-export async function compactCache() { return 0; /* no-op: Dexie has no size issues */ }
+export async function getAllCachedEntries() {
+  return db.cache.toArray();
+}
+
+export async function compactCache() {
+  // Metadata is intentionally retained. The user can delete
+  // data/tmdb-metadata manually if a complete rebuild is ever wanted.
+  return 0;
+}
+
+/* ===== TV RUNTIME CALCULATIONS ===== */
 
 function getTvEpisodeRuntimeHint(show) {
   const candidates = [
-    ...(Array.isArray(show?.episode_run_time) ? show.episode_run_time : []),
+    ...(Array.isArray(show?.episode_run_time)
+      ? show.episode_run_time
+      : []),
     show?.last_episode_to_air?.runtime,
     show?.next_episode_to_air?.runtime,
   ]
     .map(value => Number(value))
     .filter(value => Number.isFinite(value) && value > 0);
 
-  return candidates.length > 0 ? Math.round(candidates.reduce((sum, value) => sum + value, 0) / candidates.length) : 0;
+  if (candidates.length === 0) return 0;
+
+  const total = candidates.reduce((sum, value) => sum + value, 0);
+  return Math.round(total / candidates.length);
+}
+
+function getKnownSeasonEpisodeCount(show) {
+  if (!Array.isArray(show?.seasons)) return 0;
+
+  return show.seasons
+    .filter(season => Number(season?.season_number) > 0)
+    .reduce((sum, season) => {
+      const count = Number(season?.episode_count);
+      return sum + (
+        Number.isFinite(count) && count > 0
+          ? count
+          : 0
+      );
+    }, 0);
 }
 
 async function ensureTvRuntimeSource(showId, showData = undefined) {
-  let show = showData || await getCached(showId, 'tv');
-  if (!show) return null;
+  const numericShowId = Number(showId);
+  let show = showData || await getCached(numericShowId, 'tv');
 
-  const hasEpisodeCounts = Number.isFinite(Number(show.number_of_episodes)) && Number(show.number_of_episodes) > 0;
-  const hasSeasonMeta = Array.isArray(show.seasons) && show.seasons.length > 0;
-  const hasRuntimeHint = getTvEpisodeRuntimeHint(show) > 0;
-  if (hasEpisodeCounts && (hasSeasonMeta || hasRuntimeHint)) return show;
+  const totalEpisodeCount = Number(show?.number_of_episodes);
+  const seasonEpisodeCount = getKnownSeasonEpisodeCount(show);
 
-  try {
-    const fresh = await api.getTV(showId);
-    show = {
-      ...show,
-      ...fresh,
-      _runtimeMinutes: show?._runtimeMinutes,
-      _seasonRuntimeMinutes: show?._seasonRuntimeMinutes,
-    };
-    await setCache(showId, 'tv', show);
-  } catch {
+  const hasRuntimeSource = Boolean(
+    show &&
+    (
+      (Number.isFinite(totalEpisodeCount) && totalEpisodeCount > 0) ||
+      seasonEpisodeCount > 0
+    )
+  );
+
+  if (hasRuntimeSource) {
     return show;
   }
 
-  return show;
+  try {
+    const fresh = await api.getTV(numericShowId);
+
+    const merged = {
+      ...(show || {}),
+      ...fresh,
+
+      // Preserve runtime values already calculated locally.
+      _runtimeMinutes: show?._runtimeMinutes,
+      _seasonRuntimeMinutes: show?._seasonRuntimeMinutes,
+    };
+
+    await setCache(numericShowId, 'tv', merged);
+    return merged;
+  } catch {
+    // Existing partial metadata is still useful while offline.
+    return show || null;
+  }
 }
 
 async function persistTvRuntimeCache(showId, show, updates) {
   const merged = {
     ...show,
     ...updates,
+
     _seasonRuntimeMinutes: {
       ...(show?._seasonRuntimeMinutes || {}),
       ...(updates?._seasonRuntimeMinutes || {}),
     },
   };
-  await setCache(showId, 'tv', merged);
+
+  await setCache(Number(showId), 'tv', merged);
   return merged;
 }
 
-export async function getSeasonRuntimeMinutes(showId, seasonNumber, showData = undefined) {
-  let show = await ensureTvRuntimeSource(showId, showData);
+/**
+ * Returns the estimated runtime for one season.
+ *
+ * TMDB does not always provide every individual episode runtime. When exact
+ * values are unavailable, WHU uses the show's usual episode runtime or a
+ * 45-minute fallback.
+ */
+export async function getSeasonRuntimeMinutes(
+  showId,
+  seasonNumber,
+  showData = undefined
+) {
+  const numericShowId = Number(showId);
+  const numericSeasonNumber = Number(seasonNumber);
+
+  if (
+    !Number.isFinite(numericShowId) ||
+    !Number.isFinite(numericSeasonNumber)
+  ) {
+    return 0;
+  }
+
+  let show = await ensureTvRuntimeSource(
+    numericShowId,
+    showData
+  );
+
   if (!show) return 0;
 
-  const cachedRuntime = Number(show?._seasonRuntimeMinutes?.[seasonNumber]);
-  if (Number.isFinite(cachedRuntime) && cachedRuntime > 0) return cachedRuntime;
+  const cachedRuntime = Number(
+    show?._seasonRuntimeMinutes?.[numericSeasonNumber]
+  );
 
-  const seasonMeta = show.seasons?.find(season => season.season_number === Number(seasonNumber));
-  const hintedEpisodeRuntime = getTvEpisodeRuntimeHint(show);
+  if (Number.isFinite(cachedRuntime) && cachedRuntime > 0) {
+    return cachedRuntime;
+  }
 
-  if (seasonMeta?.episode_count > 0 && hintedEpisodeRuntime > 0) {
-    const estimatedRuntime = seasonMeta.episode_count * hintedEpisodeRuntime;
-    show = await persistTvRuntimeCache(showId, show, {
-      _seasonRuntimeMinutes: { [seasonNumber]: estimatedRuntime },
-    });
+  const seasonMeta = show.seasons?.find(
+    season =>
+      Number(season?.season_number) === numericSeasonNumber
+  );
+
+  const episodeCount = Number(seasonMeta?.episode_count);
+  const runtimePerEpisode = getTvEpisodeRuntimeHint(show) || 45;
+
+  if (Number.isFinite(episodeCount) && episodeCount > 0) {
+    const estimatedRuntime = episodeCount * runtimePerEpisode;
+
+    show = await persistTvRuntimeCache(
+      numericShowId,
+      show,
+      {
+        _seasonRuntimeMinutes: {
+          [numericSeasonNumber]: estimatedRuntime,
+        },
+      }
+    );
+
     return estimatedRuntime;
   }
 
-  const fallbackEpisodeRuntime = hintedEpisodeRuntime || 45;
-
+  /*
+   * If the main TV record did not contain a season episode count, ask TMDB
+   * for that season once. The resulting total is retained in the local
+   * metadata cache.
+   */
   try {
-    const season = await api.getSeason(showId, seasonNumber);
-    const total = (season.episodes || []).reduce((sum, episode) => {
-      const runtime = Number(episode?.runtime);
-      return sum + (Number.isFinite(runtime) && runtime > 0 ? runtime : fallbackEpisodeRuntime);
-    }, 0);
+    const season = await api.getSeason(
+      numericShowId,
+      numericSeasonNumber
+    );
+
+    const total = (season.episodes || []).reduce(
+      (sum, episode) => {
+        const runtime = Number(episode?.runtime);
+
+        return sum + (
+          Number.isFinite(runtime) && runtime > 0
+            ? runtime
+            : runtimePerEpisode
+        );
+      },
+      0
+    );
+
     if (total > 0) {
-      await persistTvRuntimeCache(showId, show, {
-        _seasonRuntimeMinutes: { [seasonNumber]: total },
-      });
+      await persistTvRuntimeCache(
+        numericShowId,
+        show,
+        {
+          _seasonRuntimeMinutes: {
+            [numericSeasonNumber]: total,
+          },
+        }
+      );
     }
+
     return total;
   } catch {
-    return (seasonMeta?.episode_count || 0) * fallbackEpisodeRuntime;
+    return 0;
   }
 }
 
-export async function getTvTotalRuntimeMinutes(showId, showData = undefined) {
-  let show = await ensureTvRuntimeSource(showId, showData);
+/**
+ * Returns the estimated total runtime for a complete TV show.
+ */
+export async function getTvTotalRuntimeMinutes(
+  showId,
+  showData = undefined
+) {
+  const numericShowId = Number(showId);
+
+  if (!Number.isFinite(numericShowId)) {
+    return 0;
+  }
+
+  const show = await ensureTvRuntimeSource(
+    numericShowId,
+    showData
+  );
+
   if (!show) return 0;
 
   const cachedRuntime = Number(show?._runtimeMinutes);
-  if (Number.isFinite(cachedRuntime) && cachedRuntime > 0) return cachedRuntime;
 
-  const hintedEpisodeRuntime = getTvEpisodeRuntimeHint(show);
-  const episodeCount = Number(show.number_of_episodes) || 0;
-
-  if (episodeCount > 0 && hintedEpisodeRuntime > 0) {
-    const estimatedRuntime = episodeCount * hintedEpisodeRuntime;
-    await persistTvRuntimeCache(showId, show, { _runtimeMinutes: estimatedRuntime });
-    return estimatedRuntime;
+  if (Number.isFinite(cachedRuntime) && cachedRuntime > 0) {
+    return cachedRuntime;
   }
 
-  const seasons = (show.seasons || []).filter(season => season.season_number > 0 && (season.episode_count || 0) > 0);
-  let total = 0;
+  const declaredEpisodeCount = Number(show.number_of_episodes);
 
-  for (const season of seasons) {
-    total += await getSeasonRuntimeMinutes(showId, season.season_number, show);
+  const episodeCount =
+    Number.isFinite(declaredEpisodeCount) &&
+    declaredEpisodeCount > 0
+      ? declaredEpisodeCount
+      : getKnownSeasonEpisodeCount(show);
+
+  if (episodeCount <= 0) {
+    return 0;
   }
 
-  if (total <= 0 && episodeCount > 0) total = episodeCount * (hintedEpisodeRuntime || 45);
-  if (total > 0) await persistTvRuntimeCache(showId, show, { _runtimeMinutes: total });
-  return total;
+  const runtimePerEpisode = getTvEpisodeRuntimeHint(show) || 45;
+  const estimatedRuntime = episodeCount * runtimePerEpisode;
+
+  await persistTvRuntimeCache(
+    numericShowId,
+    show,
+    {
+      _runtimeMinutes: estimatedRuntime,
+    }
+  );
+
+  return estimatedRuntime;
 }
 
-/* ===== MOVE/COPY BETWEEN LISTS ===== */
-export async function transferItemsBetweenLists(sourceListId, itemIds, targetListId, keepInSource = false) {
-  const sourceItems = await db.listItems.where('listId').equals(sourceListId).toArray();
-  const itemsToTransfer = sourceItems.filter(item => itemIds.includes(item._id));
-
-  let added = 0;
-  for (const item of itemsToTransfer) {
-    const { _id, listId, position, addedAt, ...transferData } = item;
-    const targetList = await getList(targetListId);
-    const before = targetList?.items.length || 0;
-    const result = await addToList(targetListId, transferData);
-    if ((result?.items.length || 0) > before) added++;
-  }
-
-  if (!keepInSource) {
-    for (const itemId of itemIds) {
-      await db.listItems.delete(Number(itemId));
-    }
-    const remaining = await db.listItems.where('listId').equals(sourceListId).sortBy('position');
-    for (let i = 0; i < remaining.length; i++) {
-      await db.listItems.update(remaining[i]._id, { position: i + 1 });
-    }
-    await db.lists.update(sourceListId, { updatedAt: new Date().toISOString() });
-    scheduleSave();
-  }
-
-  return { transferred: added, total: itemsToTransfer.length };
-}
 
 /* ===== EXPORT / IMPORT ===== */
 export async function exportAll() {
@@ -812,6 +1014,8 @@ export async function migrateFromLocalStorage() {
 
 /* ===== INIT ===== */
 export async function initStore() {
+  await mirrorMetadataCacheToDisk();
+
   const count = await db.history.count();
 
   if (count === 0) {

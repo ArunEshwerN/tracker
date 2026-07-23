@@ -29,8 +29,26 @@ export async function render() {
   // Pre-compute tier data for sorting
   const upNextCandidates = [];
   for (const [sid] of watchingEntries) {
-    let show = await store.getCached(parseInt(sid), 'tv');
-    if (!show) { try { show = await api.getTV(parseInt(sid)); await store.setCache(parseInt(sid), 'tv', show); } catch { continue; } }
+    const numericShowId = parseInt(sid);
+let show = await store.getCached(numericShowId, 'tv');
+
+const shouldRefresh = !show || await store.isCacheStale(
+  numericShowId,
+  'tv',
+  24 * 60 * 60 * 1000
+);
+
+if (shouldRefresh) {
+  try {
+    const freshShow = await api.getTV(numericShowId);
+    await store.setCache(numericShowId, 'tv', freshShow);
+    show = freshShow;
+  } catch {
+    // Stale metadata is still better than no metadata.
+    if (!show) continue;
+  }
+}
+
     const watched = await store.getShowWatchedEpisodes(sid);
     const totalEps = show.number_of_episodes || 0;
     const watchedCount = watched.length;

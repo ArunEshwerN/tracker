@@ -170,25 +170,63 @@ export function init() {
       else if (h.mediaType === 'episode' && h.showTmdbId) tmdbIds.add(`tv_${h.showTmdbId}`);
     }
     const lists = await store.getLists();
-    for (const l of lists) {
-      for (const i of l.items) {
-        if (i.mediaType === 'movie') tmdbIds.add(`movie_${i.tmdbId}`);
-        else if (i.mediaType === 'tv' || i.mediaType === 'season') tmdbIds.add(`tv_${i.tmdbId || i.showTmdbId}`);
+
+for (const list of lists) {
+  for (const item of list.items) {
+    if (item.mediaType === 'movie' && item.tmdbId) {
+      tmdbIds.add(`movie_${item.tmdbId}`);
+      continue;
+    }
+
+    if (item.mediaType === 'person' && item.tmdbId) {
+      tmdbIds.add(`person_${item.tmdbId}`);
+      continue;
+    }
+
+    if (['tv', 'season', 'episode'].includes(item.mediaType)) {
+      const showId = item.showTmdbId || item.tmdbId;
+
+      if (showId) {
+        tmdbIds.add(`tv_${showId}`);
       }
     }
+  }
+}
+
     const toFetch = [];
-    for (const k of tmdbIds) {
-      const [type, id] = k.split('_');
-      const cached = await store.getCached(parseInt(id), type);
-      if (!cached) toFetch.push(k);
-    }
+
+for (const key of tmdbIds) {
+  const [type, idText] = key.split('_');
+  const id = parseInt(idText);
+  const cached = await store.getCached(id, type);
+
+  const incomplete =
+    !cached ||
+    (type === 'movie' && !Array.isArray(cached.genres)) ||
+    (type === 'tv' && !Array.isArray(cached.seasons)) ||
+    (type === 'person' && !cached.combined_credits);
+
+  if (incomplete) {
+    toFetch.push(key);
+  }
+}
+
     log(`📡 ${toFetch.length} items need TMDB data (${tmdbIds.size - toFetch.length} already cached)`);
     showStatus(`Fetching ${toFetch.length} items...`);
     let fetched = 0;
     for (const key of toFetch) {
       const [type, id] = key.split('_');
       try {
-        const data = type === 'movie' ? await api.getMovie(parseInt(id)) : await api.getTV(parseInt(id));
+        let data;
+
+if (type === 'movie') {
+  data = await api.getMovie(parseInt(id));
+} else if (type === 'person') {
+  data = await api.getPerson(parseInt(id));
+} else {
+  data = await api.getTV(parseInt(id));
+}
+
         await store.setCache(parseInt(id), type, data);
         fetched++;
         if (fetched % 10 === 0) { showStatus(`Caching: ${fetched}/${toFetch.length}...`); btn.textContent = `⏳ ${fetched}/${toFetch.length}`; }
@@ -455,24 +493,62 @@ async function importTraktFull(files, fetchCache = true) {
       else if (h.mediaType === 'episode' && h.showTmdbId) tmdbIds.add(`tv_${h.showTmdbId}`);
     }
     const lists = await store.getLists();
-    for (const l of lists) {
-      for (const i of l.items) {
-        if (i.mediaType === 'movie') tmdbIds.add(`movie_${i.tmdbId}`);
-        else if (i.mediaType === 'tv' || i.mediaType === 'season') tmdbIds.add(`tv_${i.tmdbId}`);
+
+for (const list of lists) {
+  for (const item of list.items) {
+    if (item.mediaType === 'movie' && item.tmdbId) {
+      tmdbIds.add(`movie_${item.tmdbId}`);
+      continue;
+    }
+
+    if (item.mediaType === 'person' && item.tmdbId) {
+      tmdbIds.add(`person_${item.tmdbId}`);
+      continue;
+    }
+
+    if (['tv', 'season', 'episode'].includes(item.mediaType)) {
+      const showId = item.showTmdbId || item.tmdbId;
+
+      if (showId) {
+        tmdbIds.add(`tv_${showId}`);
       }
     }
+  }
+}
+
     const toFetch = [];
-    for (const k of tmdbIds) {
-      const [type, id] = k.split('_');
-      const cached = await store.getCached(parseInt(id), type);
-      if (!cached) toFetch.push(k);
-    }
+
+for (const key of tmdbIds) {
+  const [type, idText] = key.split('_');
+  const id = parseInt(idText);
+  const cached = await store.getCached(id, type);
+
+  const incomplete =
+    !cached ||
+    (type === 'movie' && !Array.isArray(cached.genres)) ||
+    (type === 'tv' && !Array.isArray(cached.seasons)) ||
+    (type === 'person' && !cached.combined_credits);
+
+  if (incomplete) {
+    toFetch.push(key);
+  }
+}
+
     log(`📡 ${toFetch.length} items need TMDB data (${tmdbIds.size - toFetch.length} already cached)`);
     let fetched = 0;
     for (const key of toFetch) {
       const [type, id] = key.split('_');
       try {
-        const data = type === 'movie' ? await api.getMovie(parseInt(id)) : await api.getTV(parseInt(id));
+        let data;
+
+if (type === 'movie') {
+  data = await api.getMovie(parseInt(id));
+} else if (type === 'person') {
+  data = await api.getPerson(parseInt(id));
+} else {
+  data = await api.getTV(parseInt(id));
+}
+
         await store.setCache(parseInt(id), type, data);
         fetched++;
         if (fetched % 10 === 0) showStatus(`Caching posters: ${fetched}/${toFetch.length}...`);

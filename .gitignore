@@ -1,3 +1,11 @@
+data/
+logs/
+backups/
+whu.ico
+
+# Local dependencies and generated output
 node_modules/
 dist/
 repomix-output.xml
+.claude/
+trakt-export*/

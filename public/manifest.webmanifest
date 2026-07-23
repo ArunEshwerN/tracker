@@ -1,0 +1,17 @@
+{
+  "name": "Watch History Ultimatum",
+  "short_name": "WHU",
+  "description": "Private local movie and television tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#f6f7fb",
+  "icons": [
+    {
+      "src": "/whu-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
