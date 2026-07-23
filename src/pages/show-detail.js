@@ -104,7 +104,7 @@ export async function init(params) {
       if(epsEl.dataset.loaded)return;
       epsEl.innerHTML='<div class="loading">Loading episodes</div>';
       try{const season=await api.getSeason(id,sn);epsEl.dataset.loaded='1';await renderEpisodes(epsEl,id,sn,season.episodes||[],show);}
-      catch{epsEl.innerHTML='<div style="padding:12px;color:#ef5350">Failed to load</div>';}
+      catch{epsEl.innerHTML='<div style="padding:12px;color:var(--danger)">Failed to load</div>';}
     });
   });
 

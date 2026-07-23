@@ -71,7 +71,7 @@ export async function render() {
       <div class="stats-row" style="margin-top:12px">
         <div class="stat-card stat-card--accent"><div class="stat-card__label">Total</div><div class="stat-card__value">${totalRT.hours}h</div><div class="stat-card__sub">${totalRT.days} days · ${totalRT.weeks} weeks · ${totalRT.months} months</div></div>
         <div class="stat-card stat-card--blue"><div class="stat-card__label">Movies</div><div class="stat-card__value">${movieRT.hours}h</div><div class="stat-card__sub">${movieWatches.length} plays · ${new Set(movieWatches.map(h=>h.tmdbId)).size} unique</div></div>
-        <div class="stat-card" style="border-left:3px solid var(--purple)"><div class="stat-card__label">TV Episodes</div><div class="stat-card__value">${epRT.hours}h</div><div class="stat-card__sub">${episodeWatches.length} episodes · ${new Set(episodeWatches.map(h=>h.showTmdbId)).size} shows</div></div>
+        <div class="stat-card stat-card--purple"><div class="stat-card__label">TV Episodes</div><div class="stat-card__value">${epRT.hours}h</div><div class="stat-card__sub">${episodeWatches.length} episodes · ${new Set(episodeWatches.map(h=>h.showTmdbId)).size} shows</div></div>
       </div>
     </div>
 
