@@ -139,7 +139,7 @@ if (shouldRefresh) {
   return `<div class="page">
     <div class="stats-row">
       <div class="stat-card stat-card--accent"><div class="stat-card__label">Movies</div><div class="stat-card__value">${fmtDHM(movieMins)}</div><div class="stat-card__sub">${uniqueMovies} movies (${movieW.length} plays)</div></div>
-      <div class="stat-card" style="border-top:3px solid var(--purple)"><div class="stat-card__label">TV Shows</div><div class="stat-card__value">${fmtDHM(epMins)}</div><div class="stat-card__sub">${epW.length} episodes (${epW.length} plays of ${uniqueShows} shows)</div></div>
+      <div class="stat-card stat-card--purple"><div class="stat-card__label">TV Shows</div><div class="stat-card__value">${fmtDHM(epMins)}</div><div class="stat-card__sub">${epW.length} episodes (${epW.length} plays of ${uniqueShows} shows)</div></div>
       <div class="stat-card stat-card--blue"><div class="stat-card__label">Total Watch Time</div><div class="stat-card__value">${fmtDHM(movieMins+epMins)}</div><div class="stat-card__sub">${formatRuntimeLong(movieMins+epMins).days} days</div></div>
     </div>
 

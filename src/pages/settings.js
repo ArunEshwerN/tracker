@@ -70,7 +70,7 @@ export async function render() {
     </div>
 
     <div class="detail-section">
-      <div class="detail-section__title" style="color:#ef5350">Danger Zone</div>
+      <div class="detail-section__title" style="color:var(--danger)">Danger Zone</div>
       <div class="btn-group">
         <button class="btn btn--danger" id="nuke-history">💣 Nuke Watch History</button>
         <button class="btn btn--danger" id="clear-all">🗑 Clear All Data</button>
