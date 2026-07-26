@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Watch History Ultimatum">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#1b2130"/>
+      <stop offset="1" stop-color="#05060a"/>
+    </linearGradient>
+
+    <linearGradient id="ember" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffb25c"/>
+      <stop offset="0.45" stop-color="#ff5f47"/>
+      <stop offset="1" stop-color="#df1f4e"/>
+    </linearGradient>
+
+    <radialGradient id="bloom" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#ff7a5c" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ff7a5c" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- body -->
+  <rect x="26" y="26" width="460" height="460" rx="112" fill="url(#body)"/>
+  <rect x="26" y="26" width="460" height="460" rx="112" fill="url(#bloom)"/>
+  <rect x="26" y="26" width="460" height="460" rx="112" fill="url(#sheen)"/>
+
+  <!-- aperture: an ember ring with a hexagonal opening -->
+  <path fill="url(#ember)" fill-rule="evenodd"
+        d="M256 68a188 188 0 1 1 0 376 188 188 0 0 1 0-376z
+           M334 256 295 323.5 217 323.5 178 256 217 188.5 295 188.5z"/>
+
+  <!-- blade separations, cut back to the body colour -->
+  <g stroke="#0a0c12" stroke-width="17" stroke-linecap="round">
+    <path d="M334 256 446 256"/>
+    <path d="M295 323.5 351 420.5"/>
+    <path d="M217 323.5 161 420.5"/>
+    <path d="M178 256 66 256"/>
+    <path d="M217 188.5 161 91.5"/>
+    <path d="M295 188.5 351 91.5"/>
+  </g>
+
+  <!-- the shutter opening -->
+  <path d="M334 256 295 323.5 217 323.5 178 256 217 188.5 295 188.5z" fill="#07080d"/>
+
+  <!-- play -->
+  <path d="M228 212 302 256 228 300z" fill="#fdfbf7"/>
+</svg>

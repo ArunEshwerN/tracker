@@ -1,561 +1,1124 @@
-import * as store from '../store.js';
-import { db } from '../store.js';
-import * as api from '../api.js';
-import { showToast } from '../components/toast.js';
+import * as store from '../core/store.js';
+import { db } from '../core/store.js';
+import * as tmdb from '../services/tmdb.js';
+import * as trakt from '../services/trakt.js';
+import { refreshExportFiles, listExportFiles, downloadText } from '../services/exports.js';
+import { syncNow, restartSchedule, SYNC_SETTINGS } from '../services/sync.js';
+import { showToast } from '../ui/toast.js';
+import { showModal, hideModal, confirmModal } from '../ui/modal.js';
+import { icon } from '../ui/icons.js';
+import { getTheme, applyTheme } from '../core/theme.js';
+import { quitApp } from '../ui/shell.js';
+import { escapeHtml, formatDate, formatTime, plural, relativeDay } from '../core/utils.js';
+
+const SECTIONS = [
+  { id: 'sync', label: 'Sync', icon: 'refresh' },
+  { id: 'appearance', label: 'Appearance', icon: 'sun' },
+  { id: 'import', label: 'Import', icon: 'upload' },
+  { id: 'export', label: 'Export', icon: 'download' },
+  { id: 'library', label: 'Library', icon: 'layers' },
+  { id: 'app', label: 'Application', icon: 'power' },
+  { id: 'danger', label: 'Danger zone', icon: 'alert' },
+];
 
 export async function render() {
+  const status = await trakt.getStatus();
+  const auto = await store.getSetting(SYNC_SETTINGS.AUTO, true);
+  const interval = await store.getSetting(SYNC_SETTINGS.INTERVAL, 30);
+  const pull = await store.getSetting(SYNC_SETTINGS.PULL, true);
+  const lastRun = await store.getSetting(SYNC_SETTINGS.LAST, null);
+  const files = await listExportFiles();
+  const theme = getTheme();
+
+  const fileFor = name => files.find(file => file.name === name);
+
   return `<div class="page">
-    <h1 class="page-title">Settings</h1>
-
-    <div class="detail-section">
-      <div class="detail-section__title">Export Data</div>
-      <p style="font-size:13px;color:var(--text-sec);margin-bottom:12px">Download all your tracking data as a JSON file.</p>
-      <div class="btn-group" style="flex-wrap:wrap">
-        <button class="btn btn--primary" id="export-btn">📥 Export All Data</button>
-        <button class="btn" id="export-history-movies">🎬 Export Movies TXT</button>
-        <button class="btn" id="export-history-tv">📺 Export TV TXT</button>
+    <div class="page-head" data-reveal>
+      <div>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-sub">
+          Everything WHU knows lives in <code>data/</code> on this machine.
+          Nothing is uploaded unless you connect a service below.
+        </p>
       </div>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Text exports are one title per line in this format: <code>Title (Year) - Rating</code>.</p>
     </div>
 
-    <div class="detail-section">
-      <div class="detail-section__title">Import Data</div>
-      <div class="tabs" id="import-tabs">
-        <button class="tab active" data-tab="json">WHU JSON</button>
-        <button class="tab" data-tab="imdb">IMDb CSV</button>
-        <button class="tab" data-tab="letterboxd">Letterboxd CSV</button>
-        <button class="tab" data-tab="trakt">Trakt JSON</button>
+    <div class="settings-layout">
+      <nav class="settings-nav" id="settings-nav">
+        ${SECTIONS.map((item, index) => `
+          <a href="#/settings" data-section="${item.id}" class="${index === 0 ? 'is-active' : ''}">
+            ${icon(item.icon)} ${item.label}
+          </a>`).join('')}
+      </nav>
+
+      <div>
+        <!-- ============ SYNC ============ -->
+        <section class="section" id="s-sync" data-reveal>
+          <div class="section__head">
+            <h2 class="section__title">Automatic sync</h2>
+            <button class="btn btn--sm btn--primary" id="sync-now">${icon('refresh')} Sync now</button>
+          </div>
+
+          <div class="panel" style="margin-bottom:16px">
+            <div class="field-row" style="align-items:center;gap:24px">
+              <label class="switch">
+                <input type="checkbox" id="sync-auto" ${auto ? 'checked' : ''}>
+                <span class="switch__track"></span>
+                <span>Sync automatically in the background</span>
+              </label>
+              <div class="field" style="margin:0;max-width:170px">
+                <label class="label" for="sync-interval">Every</label>
+                <select class="select" id="sync-interval">
+                  ${[15, 30, 60, 120, 360, 720].map(minutes =>
+                    `<option value="${minutes}" ${Number(interval) === minutes ? 'selected' : ''}>
+                      ${minutes < 60 ? `${minutes} minutes` : `${minutes / 60} hours`}
+                    </option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="help" id="sync-last">
+              ${lastRun
+                ? `Last run ${relativeDay(lastRun).toLowerCase()} at ${formatTime(lastRun)}.`
+                : 'Has not run yet.'}
+            </div>
+          </div>
+
+          <!-- Trakt -->
+          <div class="sync-service">
+            <div class="sync-service__logo sync-service__logo--trakt">T</div>
+            <div class="sync-service__body">
+              <div class="sync-service__name">
+                Trakt
+                <span class="badge ${status.connected ? 'badge--watched' : 'badge--archived'}">
+                  ${status.connected ? `connected${status.username ? ` · ${escapeHtml(status.username)}` : ''}` : 'not connected'}
+                </span>
+              </div>
+              <div class="sync-service__desc">
+                Two-way. WHU pushes your plays, ratings and watchlist, and pulls anything
+                you scrobbled elsewhere.
+              </div>
+            </div>
+            <div class="btn-row">
+              ${status.connected
+                ? `<button class="btn btn--sm btn--danger" id="trakt-disconnect">Disconnect</button>`
+                : `<button class="btn btn--sm btn--primary" id="trakt-connect">${icon('link')} Connect</button>`}
+              <button class="btn btn--sm" id="trakt-keys">${icon('settings')} API keys</button>
+            </div>
+          </div>
+
+          ${status.connected ? `<div class="panel" style="margin-top:12px">
+            <label class="switch">
+              <input type="checkbox" id="sync-pull" ${pull ? 'checked' : ''}>
+              <span class="switch__track"></span>
+              <span>Also pull history and ratings <em>from</em> Trakt into WHU</span>
+            </label>
+          </div>` : ''}
+
+          <!-- Letterboxd -->
+          <div class="sync-service">
+            <div class="sync-service__logo sync-service__logo--letterboxd">L</div>
+            <div class="sync-service__body">
+              <div class="sync-service__name">
+                Letterboxd
+                <span class="badge badge--gold">file sync</span>
+              </div>
+              <div class="sync-service__desc">
+                Letterboxd has no public write API, so WHU keeps a diary CSV continuously
+                up to date at <code>data/exports/letterboxd-diary.csv</code>
+                ${fileFor('letterboxd-diary.csv')
+                  ? `— refreshed ${relativeDay(fileFor('letterboxd-diary.csv').updatedAt).toLowerCase()}.`
+                  : '.'}
+                Upload it and Letterboxd matches every film by TMDB id.
+              </div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--sm" href="/api/exports/letterboxd-diary.csv" download>${icon('download')} CSV</a>
+              <a class="btn btn--sm btn--primary" href="https://letterboxd.com/import/" target="_blank" rel="noopener">
+                ${icon('external')} Import
+              </a>
+            </div>
+          </div>
+
+          <!-- IMDb -->
+          <div class="sync-service">
+            <div class="sync-service__logo sync-service__logo--imdb">i</div>
+            <div class="sync-service__body">
+              <div class="sync-service__name">
+                IMDb
+                <span class="badge badge--gold">file sync</span>
+              </div>
+              <div class="sync-service__desc">
+                IMDb is read-only for third-party apps too, so WHU maintains
+                <code>imdb-ratings.csv</code> and <code>imdb-watchlist.csv</code>
+                ${fileFor('imdb-ratings.csv')
+                  ? `— refreshed ${relativeDay(fileFor('imdb-ratings.csv').updatedAt).toLowerCase()}.`
+                  : '.'}
+              </div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--sm" href="/api/exports/imdb-ratings.csv" download>${icon('download')} Ratings</a>
+              <a class="btn btn--sm" href="/api/exports/imdb-watchlist.csv" download>${icon('download')} Watchlist</a>
+              <a class="btn btn--sm btn--primary" href="https://www.imdb.com/list/create/" target="_blank" rel="noopener">
+                ${icon('external')} Import
+              </a>
+            </div>
+          </div>
+
+          <div class="help">
+            Files regenerate a few seconds after any change, and on every sync run.
+            They live in <code>data/exports/</code>.
+          </div>
+        </section>
+
+        <!-- ============ APPEARANCE ============ -->
+        <section class="section" id="s-appearance" data-reveal hidden>
+          <div class="section__head"><h2 class="section__title">Appearance</h2></div>
+          <div class="panel">
+            <div class="field">
+              <label class="label">Theme</label>
+              <div class="chip-row">
+                <button class="chip ${theme === 'dark' ? 'is-on' : ''}" data-theme-set="dark">
+                  ${icon('moon')} Projection room
+                </button>
+                <button class="chip ${theme === 'light' ? 'is-on' : ''}" data-theme-set="light">
+                  ${icon('sun')} Gallery
+                </button>
+              </div>
+              <div class="help">
+                Press <kbd class="kbd">T</kbd> anywhere to flip between them.
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0">
+              <label class="label" for="pref-region">Streaming region</label>
+              <select class="select" id="pref-region" style="max-width:200px">
+                ${['US', 'GB', 'IN', 'CA', 'AU', 'DE', 'FR', 'JP', 'BR', 'ES', 'IT', 'NL', 'SE', 'KR', 'MX']
+                  .map(code => `<option value="${code}">${code}</option>`).join('')}
+              </select>
+              <div class="help">Used for “Where to watch” and the Discover provider filter.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ IMPORT ============ -->
+        <section class="section" id="s-import" data-reveal hidden>
+          <div class="section__head"><h2 class="section__title">Bring your history in</h2></div>
+
+          <div class="tabs" id="import-tabs">
+            <button class="tab is-active" data-tab="json">WHU backup</button>
+            <button class="tab" data-tab="trakt">Trakt export</button>
+            <button class="tab" data-tab="imdb">IMDb CSV</button>
+            <button class="tab" data-tab="letterboxd">Letterboxd CSV</button>
+          </div>
+
+          <div data-panel="json">
+            <label class="dropzone">
+              ${icon('upload')}
+              <b>Drop a WHU export here</b>
+              <span>Replaces everything with the contents of the file.</span>
+              <input type="file" accept=".json" id="file-json">
+            </label>
+          </div>
+
+          <div data-panel="trakt" hidden>
+            <p class="help" style="margin-top:0">
+              Request an export from <b>Trakt → Settings → Data</b>, unzip it, then select
+              <b>every</b> JSON file at once. Watch history, ratings, watchlist, custom
+              lists and favourites all come across.
+            </p>
+            <label class="dropzone">
+              ${icon('upload')}
+              <b>Select all Trakt JSON files</b>
+              <input type="file" accept=".json" id="file-trakt" multiple>
+            </label>
+            <label class="switch" style="margin-top:14px">
+              <input type="checkbox" id="trakt-fetch-art" checked>
+              <span class="switch__track"></span>
+              <span>Fetch artwork and metadata from TMDB afterwards (slower, worth it)</span>
+            </label>
+          </div>
+
+          <div data-panel="imdb" hidden>
+            <p class="help" style="margin-top:0">
+              IMDb → Your Ratings → Export. Ratings become WHU ratings, and each title is
+              logged as watched on the date you rated it.
+            </p>
+            <label class="dropzone">
+              ${icon('upload')}
+              <b>Drop your IMDb ratings CSV</b>
+              <input type="file" accept=".csv" id="file-imdb">
+            </label>
+          </div>
+
+          <div data-panel="letterboxd" hidden>
+            <p class="help" style="margin-top:0">
+              Letterboxd → Settings → Import &amp; Export → Export Your Data. Use
+              <code>diary.csv</code> or <code>watched.csv</code>.
+            </p>
+            <label class="dropzone">
+              ${icon('upload')}
+              <b>Drop your Letterboxd CSV</b>
+              <input type="file" accept=".csv" id="file-lb">
+            </label>
+          </div>
+
+          <div id="import-status" class="help"></div>
+          <div id="import-log" class="log"></div>
+        </section>
+
+        <!-- ============ EXPORT ============ -->
+        <section class="section" id="s-export" data-reveal hidden>
+          <div class="section__head"><h2 class="section__title">Take your data with you</h2></div>
+          <div class="panel">
+            <div class="btn-row">
+              <button class="btn btn--primary" id="export-json">${icon('download')} Full JSON backup</button>
+              <button class="btn" id="export-movies-txt">${icon('film')} Films as text</button>
+              <button class="btn" id="export-tv-txt">${icon('tv')} Shows as text</button>
+              <button class="btn" id="regen-exports">${icon('refresh')} Rebuild sync files</button>
+            </div>
+            <div class="help">
+              Text exports are one title per line: <code>Title (Year) - Rating</code>.
+              The JSON backup restores everything, including custom artwork and notes.
+            </div>
+            <div id="export-files" style="margin-top:18px"></div>
+          </div>
+        </section>
+
+        <!-- ============ LIBRARY ============ -->
+        <section class="section" id="s-library" data-reveal hidden>
+          <div class="section__head"><h2 class="section__title">Library maintenance</h2></div>
+
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel__title">TMDB metadata</div>
+            <p class="help" style="margin-top:0">
+              Fills in posters, genres, runtimes and cast for everything in your history
+              and lists. Run it after a big import.
+            </p>
+            <button class="btn btn--primary" id="populate-cache">${icon('refresh')} Fetch missing metadata</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel__title">Artwork cache</div>
+            <p class="help" style="margin-top:0" id="art-cache-info">Measuring…</p>
+            <p class="help">
+              Every poster and backdrop is downloaded once at full resolution and served
+              from disk after that, so the app stays sharp and fast offline.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============ APP ============ -->
+        <section class="section" id="s-app" data-reveal hidden>
+          <div class="section__head"><h2 class="section__title">Application</h2></div>
+          <div class="panel">
+            <div class="panel__title">Shortcuts</div>
+            <dl class="fact-list">
+              <div class="fact"><dt>Command palette</dt><dd><kbd class="kbd">Ctrl K</kbd> or <kbd class="kbd">/</kbd></dd></div>
+              <div class="fact"><dt>Toggle theme</dt><dd><kbd class="kbd">T</kbd></dd></div>
+              <div class="fact"><dt>Home · Discover</dt><dd><kbd class="kbd">G</kbd> · <kbd class="kbd">D</kbd></dd></div>
+              <div class="fact"><dt>History · Lists</dt><dd><kbd class="kbd">H</kbd> · <kbd class="kbd">L</kbd></dd></div>
+              <div class="fact"><dt>Progress · Stats</dt><dd><kbd class="kbd">P</kbd> · <kbd class="kbd">S</kbd></dd></div>
+            </dl>
+          </div>
+
+          <div class="panel" style="margin-top:14px">
+            <div class="panel__title">Stop the app</div>
+            <p class="help" style="margin-top:0">
+              Shuts down the local server cleanly — the same thing the power button in the
+              top bar does. Your data is already saved.
+            </p>
+            <button class="btn btn--danger" id="quit-from-settings">${icon('power')} Quit WHU</button>
+          </div>
+        </section>
+
+        <!-- ============ DANGER ============ -->
+        <section class="section" id="s-danger" data-reveal hidden>
+          <div class="section__head">
+            <h2 class="section__title" style="color:var(--danger)">Danger zone</h2>
+          </div>
+          <div class="panel" style="border-color:color-mix(in srgb,var(--danger) 30%,var(--border))">
+            <div class="btn-row">
+              <button class="btn btn--danger" id="nuke-history">${icon('trash')} Erase watch history</button>
+              <button class="btn btn--danger" id="clear-all">${icon('alert')} Erase everything</button>
+            </div>
+            <div class="help">
+              Erasing history keeps your lists, ratings and notes. Erasing everything drops
+              the local database entirely — export a backup first.
+            </div>
+          </div>
+        </section>
       </div>
-
-      <div id="import-json" class="import-panel">
-        <div class="import-zone" id="import-zone-json">
-          <p>Click or drag a WHU JSON export file here</p>
-          <input type="file" accept=".json" id="file-json">
-        </div>
-      </div>
-
-      <div id="import-imdb" class="import-panel" style="display:none">
-        <p style="font-size:13px;color:var(--text-sec);margin-bottom:8px">Export your ratings from IMDb → Your Ratings → Export. Upload the CSV file.</p>
-        <div class="import-zone" id="import-zone-imdb">
-          <p>Click or drag your IMDb ratings CSV here</p>
-          <input type="file" accept=".csv" id="file-imdb">
-        </div>
-      </div>
-
-      <div id="import-letterboxd" class="import-panel" style="display:none">
-        <p style="font-size:13px;color:var(--text-sec);margin-bottom:8px">Export from Letterboxd → Settings → Import & Export → Export Your Data.</p>
-        <div class="import-zone" id="import-zone-lb">
-          <p>Click or drag your Letterboxd CSV here</p>
-          <input type="file" accept=".csv" id="file-lb">
-        </div>
-      </div>
-
-      <div id="import-trakt" class="import-panel" style="display:none">
-        <p style="font-size:13px;color:var(--text-sec);margin-bottom:8px">Select <strong>all files</strong> from your Trakt export folder (Ctrl+A). Imports: watch history, ratings, watchlist, custom lists, favorites.</p>
-        <div class="import-zone" id="import-zone-trakt">
-          <p>Click or drag all Trakt export JSON files here</p>
-          <input type="file" accept=".json" id="file-trakt" multiple>
-        </div>
-        <div style="margin-top:8px"><label style="font-size:12px;color:var(--text-muted)"><input type="checkbox" id="trakt-cache" checked> Fetch posters from TMDB after import (slow but recommended)</label></div>
-      </div>
-
-      <div id="import-status" style="margin-top:12px;font-size:13px;color:var(--text-sec);display:none"></div>
-      <div id="import-log" style="margin-top:8px;max-height:200px;overflow-y:auto;font-size:12px;font-family:var(--mono);color:var(--text-muted)"></div>
-    </div>
-
-    <div class="detail-section">
-      <div class="detail-section__title">TMDB Cache</div>
-      <p style="font-size:13px;color:var(--text-sec);margin-bottom:8px">Fetch missing poster and metadata from TMDB for all your history and list items. Run this after import if posters aren't showing.</p>
-      <button class="btn btn--primary" id="populate-cache">🔄 Populate TMDB Cache</button>
-    </div>
-
-    <div class="detail-section">
-      <div class="detail-section__title" style="color:var(--danger)">Danger Zone</div>
-      <div class="btn-group">
-        <button class="btn btn--danger" id="nuke-history">💣 Nuke Watch History</button>
-        <button class="btn btn--danger" id="clear-all">🗑 Clear All Data</button>
-      </div>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:8px">💣 Nuke = clears only watch history. 🗑 Clear All = removes everything (history, lists, ratings, cache).</p>
     </div>
   </div>`;
 }
 
-export function init() {
-  // Export
-  document.getElementById('export-btn')?.addEventListener('click', async () => {
-    const data = await store.exportAll();
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `whu-export-${new Date().toISOString().slice(0,10)}.json`; a.click();
-    URL.revokeObjectURL(url);
-    showToast('Data exported!', 'success');
-  });
-  document.getElementById('export-history-movies')?.addEventListener('click', async () => {
-    await exportHistoryText('movie');
-  });
-  document.getElementById('export-history-tv')?.addEventListener('click', async () => {
-    await exportHistoryText('tv');
+export async function init() {
+  /* ---------- section navigation ---------- */
+  document.getElementById('settings-nav')?.addEventListener('click', event => {
+    const link = event.target.closest('[data-section]');
+    if (!link) return;
+
+    event.preventDefault();
+
+    document.querySelectorAll('#settings-nav a').forEach(item =>
+      item.classList.toggle('is-active', item === link));
+
+    SECTIONS.forEach(item => {
+      const element = document.getElementById(`s-${item.id}`);
+      if (element) element.hidden = item.id !== link.dataset.section;
+    });
   });
 
-  // Import tabs
-  document.getElementById('import-tabs')?.addEventListener('click', (e) => {
-    const tab = e.target.closest('[data-tab]');
+  /* ---------- sync ---------- */
+  document.getElementById('sync-now')?.addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.innerHTML = `<span class="spinner" style="width:14px;height:14px"></span> Syncing…`;
+
+    const report = await syncNow({ manual: true });
+
+    button.disabled = false;
+    button.innerHTML = `${icon('refresh')} Sync now`;
+
+    if (report.errors?.length) {
+      showToast(report.errors[0], 'error', 5000);
+    } else {
+      showToast(
+        `Sync complete — ${report.pushed} pushed, ${report.pulled} pulled, export files rebuilt`,
+        'success',
+        4500
+      );
+    }
+
+    const last = document.getElementById('sync-last');
+    if (last) last.textContent = `Last run just now at ${formatTime(new Date().toISOString())}.`;
+  });
+
+  document.getElementById('sync-auto')?.addEventListener('change', async event => {
+    await store.setSetting(SYNC_SETTINGS.AUTO, event.target.checked);
+    await restartSchedule();
+    showToast(event.target.checked ? 'Automatic sync on' : 'Automatic sync off', 'info');
+  });
+
+  document.getElementById('sync-interval')?.addEventListener('change', async event => {
+    await store.setSetting(SYNC_SETTINGS.INTERVAL, Number(event.target.value));
+    await restartSchedule();
+    showToast('Sync interval updated', 'success');
+  });
+
+  document.getElementById('sync-pull')?.addEventListener('change', async event => {
+    await store.setSetting(SYNC_SETTINGS.PULL, event.target.checked);
+    showToast(event.target.checked ? 'Will pull from Trakt' : 'Push only', 'info');
+  });
+
+  document.getElementById('trakt-keys')?.addEventListener('click', openTraktKeys);
+  document.getElementById('trakt-connect')?.addEventListener('click', connectTrakt);
+
+  document.getElementById('trakt-disconnect')?.addEventListener('click', async () => {
+    const ok = await confirmModal({
+      title: 'Disconnect Trakt?',
+      message: 'WHU stops pushing and pulling. Nothing already synced is removed from Trakt.',
+      confirmLabel: 'Disconnect',
+      danger: true,
+    });
+
+    if (!ok) return;
+
+    await trakt.disconnect();
+    showToast('Trakt disconnected', 'info');
+    location.reload();
+  });
+
+  /* ---------- appearance ---------- */
+  document.querySelectorAll('[data-theme-set]').forEach(button => {
+    button.addEventListener('click', () => {
+      applyTheme(button.dataset.themeSet, { persist: true });
+
+      document.querySelectorAll('[data-theme-set]').forEach(item =>
+        item.classList.toggle('is-on', item === button));
+    });
+  });
+
+  const regionSelect = document.getElementById('pref-region');
+  if (regionSelect) {
+    const fallback = (navigator.language?.split('-')[1] || 'US').toUpperCase();
+    regionSelect.value = await store.getSetting('discover.region', fallback) || fallback;
+
+    regionSelect.addEventListener('change', async () => {
+      await store.setSetting('discover.region', regionSelect.value);
+      showToast(`Region set to ${regionSelect.value}`, 'success');
+    });
+  }
+
+  /* ---------- import ---------- */
+  document.getElementById('import-tabs')?.addEventListener('click', event => {
+    const tab = event.target.closest('[data-tab]');
     if (!tab) return;
-    document.querySelectorAll('#import-tabs .tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    document.querySelectorAll('.import-panel').forEach(p => p.style.display = 'none');
-    document.getElementById(`import-${tab.dataset.tab}`).style.display = 'block';
+
+    document.querySelectorAll('#import-tabs .tab').forEach(item =>
+      item.classList.toggle('is-active', item === tab));
+
+    document.querySelectorAll('[data-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+    });
   });
 
-  document.querySelectorAll('.import-zone').forEach(zone => {
-    zone.addEventListener('click', () => zone.querySelector('input[type="file"]')?.click());
-  });
+  document.getElementById('file-json')?.addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
 
-  // WHU JSON import
-  document.getElementById('file-json')?.addEventListener('change', async (e) => {
-    const file = e.target.files[0]; if (!file) return;
     try {
-      const text = await file.text();
-      const data = JSON.parse(text);
-      if (!data.version) throw new Error('Invalid WHU export');
+      const data = JSON.parse(await file.text());
+      if (!data.version) throw new Error('That does not look like a WHU export');
+
       await store.importAll(data);
-      showToast(`Imported! ${data.history?.length||0} history, ${data.lists?.length||0} lists`, 'success');
-    } catch(err) { showToast('Import failed: ' + err.message, 'error'); }
+      showToast(`Imported ${plural(data.history?.length || 0, 'watch', 'watches')}`, 'success');
+      setTimeout(() => location.reload(), 900);
+    } catch (error) {
+      showToast(`Import failed: ${error.message}`, 'error', 5000);
+    }
   });
 
-  // IMDb CSV import
-  document.getElementById('file-imdb')?.addEventListener('change', async (e) => {
-    const file = e.target.files[0]; if (!file) return;
-    await importIMDb(await file.text());
+  document.getElementById('file-imdb')?.addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (file) await importImdb(await file.text());
   });
 
-  // Letterboxd CSV import
-  document.getElementById('file-lb')?.addEventListener('change', async (e) => {
-    const file = e.target.files[0]; if (!file) return;
-    await importLetterboxd(await file.text());
+  document.getElementById('file-lb')?.addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (file) await importLetterboxd(await file.text());
   });
 
-  // Trakt multi-file import
-  document.getElementById('file-trakt')?.addEventListener('change', async (e) => {
-    const files = Array.from(e.target.files); if (!files.length) return;
-    await importTraktFull(files, document.getElementById('trakt-cache')?.checked);
+  document.getElementById('file-trakt')?.addEventListener('change', async event => {
+    const files = [...event.target.files];
+    if (files.length) {
+      await importTrakt(files, document.getElementById('trakt-fetch-art')?.checked);
+    }
   });
 
-  // Nuke history only
+  /* ---------- export ---------- */
+  document.getElementById('export-json')?.addEventListener('click', async () => {
+    const data = await store.exportAll();
+    downloadText(`whu-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2));
+    showToast('Backup downloaded', 'success');
+  });
+
+  document.getElementById('export-movies-txt')?.addEventListener('click', () => exportText('movie'));
+  document.getElementById('export-tv-txt')?.addEventListener('click', () => exportText('tv'));
+
+  document.getElementById('regen-exports')?.addEventListener('click', async () => {
+    const summary = await refreshExportFiles();
+    showToast(`Rebuilt — ${summary.letterboxdRows} diary rows, ${summary.imdbRatingRows} IMDb ratings`, 'success');
+    paintExportFiles();
+  });
+
+  paintExportFiles();
+
+  /* ---------- library ---------- */
+  document.getElementById('populate-cache')?.addEventListener('click', populateCache);
+  paintArtworkCache();
+
+  /* ---------- app ---------- */
+  document.getElementById('quit-from-settings')?.addEventListener('click', () => quitApp());
+
+  /* ---------- danger ---------- */
   document.getElementById('nuke-history')?.addEventListener('click', async () => {
     const history = await store.getHistory();
-    const count = history.length;
-    if (confirm(`This will permanently delete ${count} watch history entries. Lists, ratings, and other data will be preserved. Continue?`)) {
-      await store.nukeHistory();
-      showToast(`Nuked ${count} history entries`, 'success');
-    }
+
+    const ok = await confirmModal({
+      title: 'Erase your watch history?',
+      message: `${plural(history.length, 'entry', 'entries')} will be deleted. Lists, ratings and notes survive.`,
+      confirmLabel: 'Erase history',
+      danger: true,
+    });
+
+    if (!ok) return;
+
+    await store.nukeHistory();
+    showToast(`Erased ${plural(history.length, 'entry', 'entries')}`, 'info');
   });
 
-  // Clear all
   document.getElementById('clear-all')?.addEventListener('click', async () => {
-    if (confirm('This will permanently delete ALL your tracking data. Are you sure?')) {
-      await db.delete();
-      location.reload();
-    }
-  });
+    const ok = await confirmModal({
+      title: 'Erase absolutely everything?',
+      message: 'The whole local database goes. This cannot be undone — export a backup first.',
+      confirmLabel: 'Erase everything',
+      danger: true,
+    });
 
-  // Populate TMDB Cache
-  document.getElementById('populate-cache')?.addEventListener('click', async () => {
-    const btn = document.getElementById('populate-cache');
-    btn.disabled = true; btn.textContent = '⏳ Scanning...';
-    const tmdbIds = new Set();
-    const history = await store.getHistory();
-    for (const h of history) {
-      if (h.mediaType === 'movie') tmdbIds.add(`movie_${h.tmdbId}`);
-      else if (h.mediaType === 'episode' && h.showTmdbId) tmdbIds.add(`tv_${h.showTmdbId}`);
-    }
-    const lists = await store.getLists();
+    if (!ok) return;
 
-for (const list of lists) {
-  for (const item of list.items) {
-    if (item.mediaType === 'movie' && item.tmdbId) {
-      tmdbIds.add(`movie_${item.tmdbId}`);
-      continue;
-    }
-
-    if (item.mediaType === 'person' && item.tmdbId) {
-      tmdbIds.add(`person_${item.tmdbId}`);
-      continue;
-    }
-
-    if (['tv', 'season', 'episode'].includes(item.mediaType)) {
-      const showId = item.showTmdbId || item.tmdbId;
-
-      if (showId) {
-        tmdbIds.add(`tv_${showId}`);
-      }
-    }
-  }
-}
-
-    const toFetch = [];
-
-for (const key of tmdbIds) {
-  const [type, idText] = key.split('_');
-  const id = parseInt(idText);
-  const cached = await store.getCached(id, type);
-
-  const incomplete =
-    !cached ||
-    (type === 'movie' && !Array.isArray(cached.genres)) ||
-    (type === 'tv' && !Array.isArray(cached.seasons)) ||
-    (type === 'person' && !cached.combined_credits);
-
-  if (incomplete) {
-    toFetch.push(key);
-  }
-}
-
-    log(`📡 ${toFetch.length} items need TMDB data (${tmdbIds.size - toFetch.length} already cached)`);
-    showStatus(`Fetching ${toFetch.length} items...`);
-    let fetched = 0;
-    for (const key of toFetch) {
-      const [type, id] = key.split('_');
-      try {
-        let data;
-
-if (type === 'movie') {
-  data = await api.getMovie(parseInt(id));
-} else if (type === 'person') {
-  data = await api.getPerson(parseInt(id));
-} else {
-  data = await api.getTV(parseInt(id));
-}
-
-        await store.setCache(parseInt(id), type, data);
-        fetched++;
-        if (fetched % 10 === 0) { showStatus(`Caching: ${fetched}/${toFetch.length}...`); btn.textContent = `⏳ ${fetched}/${toFetch.length}`; }
-      } catch {}
-      await new Promise(r => setTimeout(r, 350));
-    }
-    log(`✅ Cached ${fetched}/${toFetch.length} items`);
-    showStatus(`✅ Done! Cached ${fetched} items. Refresh to see changes.`);
-    btn.disabled = false; btn.textContent = '🔄 Populate TMDB Cache';
-    showToast(`Cached ${fetched} items!`, 'success');
+    await db.delete();
+    location.reload();
   });
 }
 
-function showStatus(msg) {
-  const el = document.getElementById('import-status');
-  if (el) { el.textContent = msg; el.style.display = 'block'; }
-}
-function log(msg) {
-  const el = document.getElementById('import-log');
-  if (el) el.innerHTML += msg + '<br>';
-}
+/* ==================== Trakt ==================== */
 
-function parseCSV(text) {
-  const lines = text.trim().split('\n');
-  const headers = parseCSVLine(lines[0]);
-  return lines.slice(1).map(line => {
-    const vals = parseCSVLine(line);
-    const obj = {};
-    headers.forEach((h, i) => obj[h.trim()] = (vals[i]||'').trim());
-    return obj;
-  });
-}
+async function openTraktKeys() {
+  const status = await trakt.getStatus();
 
-function parseCSVLine(line) {
-  const result = []; let current = ''; let inQuotes = false;
-  for (const char of line) {
-    if (char === '"') { inQuotes = !inQuotes; }
-    else if (char === ',' && !inQuotes) { result.push(current); current = ''; }
-    else { current += char; }
-  }
-  result.push(current);
-  return result;
-}
+  showModal(
+    'Trakt API keys',
+    `<p class="help" style="margin-top:0">
+       Trakt requires every app to use its own credentials. Create one at
+       <a href="https://trakt.tv/oauth/applications/new" target="_blank" rel="noopener">
+         trakt.tv/oauth/applications/new</a>,
+       set the redirect URI to <code>urn:ietf:wg:oauth:2.0:oob</code>, then paste the two
+       values here. They are stored in <code>data/trakt-auth.json</code> and never leave
+       this machine.
+     </p>
+     <div class="field">
+       <label class="label" for="trakt-id">Client ID</label>
+       <input class="input" id="trakt-id" placeholder="${status.configured ? '•••••• (saved)' : ''}" autofocus>
+     </div>
+     <div class="field" style="margin:0">
+       <label class="label" for="trakt-secret">Client secret</label>
+       <input class="input" id="trakt-secret" type="password" placeholder="${status.configured ? '•••••• (saved)' : ''}">
+     </div>`,
+    `<button class="btn" data-modal-cancel>Cancel</button>
+     <button class="btn btn--primary" data-save-keys>Save keys</button>`
+  );
 
-function downloadTextFile(filename, text) {
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+  document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
 
-async function resolveExportTitle(entry, mediaType) {
-  const tmdbId = mediaType === 'movie' ? entry.tmdbId : entry.showTmdbId;
-  let cached = await store.getCached(tmdbId, mediaType);
+  document.querySelector('[data-save-keys]')?.addEventListener('click', async () => {
+    const clientId = document.getElementById('trakt-id').value.trim();
+    const clientSecret = document.getElementById('trakt-secret').value.trim();
 
-  if (!cached) {
+    const patch = {};
+    if (clientId) patch.clientId = clientId;
+    if (clientSecret) patch.clientSecret = clientSecret;
+
+    if (Object.keys(patch).length === 0) { hideModal(); return; }
+
     try {
-      cached = mediaType === 'movie' ? await api.getMovie(tmdbId) : await api.getTV(tmdbId);
-      await store.setCache(tmdbId, mediaType, cached);
-    } catch {
-      cached = null;
+      await trakt.saveConfig(patch);
+      hideModal();
+      showToast('Trakt keys saved — you can connect now', 'success');
+      location.reload();
+    } catch (error) {
+      showToast(error.message, 'error');
     }
-  }
-
-  const title = mediaType === 'movie'
-    ? (cached?.title || entry.title || 'Unknown Movie')
-    : (cached?.name || entry.showTitle || 'Unknown Show');
-  const year = mediaType === 'movie'
-    ? (cached?.release_date?.slice(0, 4) || '')
-    : (cached?.first_air_date?.slice(0, 4) || '');
-
-  return { tmdbId, title, year };
+  });
 }
 
-async function exportHistoryText(mediaType) {
-  const history = await store.getHistory();
-  const isMovieExport = mediaType === 'movie';
-  const relevantHistory = history.filter(entry => isMovieExport
-    ? entry.mediaType === 'movie'
-    : entry.mediaType === 'episode' && entry.showTmdbId);
+async function connectTrakt() {
+  const status = await trakt.getStatus();
 
-  if (relevantHistory.length === 0) {
-    showToast(`No ${isMovieExport ? 'movie' : 'TV show'} history to export`, 'info');
+  if (!status.configured) {
+    showToast('Add your Trakt client ID and secret first', 'info', 4000);
+    openTraktKeys();
     return;
   }
 
-  const uniqueEntries = new Map();
-  for (const entry of relevantHistory) {
-    const key = isMovieExport ? `movie_${entry.tmdbId}` : `tv_${entry.showTmdbId}`;
-    if (!uniqueEntries.has(key)) uniqueEntries.set(key, entry);
+  let device;
+
+  try {
+    device = await trakt.requestDeviceCode();
+  } catch (error) {
+    showToast(error.message, 'error');
+    return;
+  }
+
+  showModal(
+    'Connect to Trakt',
+    `<p class="help" style="margin-top:0">
+       Open <a href="${device.verification_url}" target="_blank" rel="noopener">
+       ${escapeHtml(device.verification_url)}</a> and enter this code.
+       This window updates itself the moment you approve.
+     </p>
+     <div class="device-code">${escapeHtml(device.user_code)}</div>
+     <div class="loading" id="device-wait">
+       <span class="spinner"></span> Waiting for approval…
+     </div>`,
+    `<button class="btn" data-modal-cancel>Cancel</button>
+     <a class="btn btn--primary" href="${device.verification_url}" target="_blank" rel="noopener">
+       ${icon('external')} Open Trakt
+     </a>`,
+    { locked: true }
+  );
+
+  const controller = new AbortController();
+  document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => {
+    controller.abort();
+    hideModal();
+  });
+
+  try {
+    await trakt.awaitDeviceApproval(device, {
+      signal: controller.signal,
+      onTick: seconds => {
+        const wait = document.getElementById('device-wait');
+        if (wait) {
+          wait.innerHTML = `<span class="spinner"></span> Waiting for approval… ${seconds}s left`;
+        }
+      },
+    });
+
+    hideModal();
+    showToast('Trakt connected — running a first sync', 'success');
+    await syncNow({ manual: true });
+    location.reload();
+  } catch (error) {
+    if (error.message !== 'Cancelled') showToast(error.message, 'error', 5000);
+    hideModal();
+  }
+}
+
+/* ==================== exports ==================== */
+
+async function paintExportFiles() {
+  const host = document.getElementById('export-files');
+  if (!host) return;
+
+  const files = await listExportFiles();
+
+  if (files.length === 0) {
+    host.innerHTML = '<p class="help">No sync files generated yet — run a sync or hit “Rebuild sync files”.</p>';
+    return;
+  }
+
+  host.innerHTML = files.map(file => `
+    <div class="row">
+      <span class="row__body">
+        <span class="row__title">${escapeHtml(file.name)}</span>
+        <span class="row__meta">
+          ${(file.bytes / 1024).toFixed(1)} KB · updated ${formatDate(file.updatedAt)} ${formatTime(file.updatedAt)}
+        </span>
+      </span>
+      <a class="btn btn--sm" href="${file.url}" download>${icon('download')}</a>
+    </div>`).join('');
+}
+
+async function exportText(mediaType) {
+  const history = await store.getHistory();
+  const isMovie = mediaType === 'movie';
+
+  const relevant = history.filter(entry => isMovie
+    ? entry.mediaType === 'movie'
+    : entry.mediaType === 'episode' && entry.showTmdbId);
+
+  if (relevant.length === 0) {
+    showToast(`No ${isMovie ? 'film' : 'show'} history to export`, 'info');
+    return;
+  }
+
+  const unique = new Map();
+  for (const entry of relevant) {
+    const key = isMovie ? `movie_${entry.tmdbId}` : `tv_${entry.showTmdbId}`;
+    if (!unique.has(key)) unique.set(key, entry);
   }
 
   const lines = [];
-  for (const entry of uniqueEntries.values()) {
-    const { tmdbId, title, year } = await resolveExportTitle(entry, mediaType);
-    const rating = await store.getRating(tmdbId, mediaType);
+
+  for (const entry of unique.values()) {
+    const id = isMovie ? entry.tmdbId : entry.showTmdbId;
+    const cached = await store.getCached(id, mediaType);
+
+    const title = isMovie
+      ? (cached?.title || entry.title || 'Unknown film')
+      : (cached?.name || entry.showTitle || 'Unknown show');
+
+    const year = (isMovie ? cached?.release_date : cached?.first_air_date)?.slice(0, 4) || '';
+    const rating = await store.getRating(id, mediaType);
+
     lines.push({
-      sortTitle: title.toLowerCase(),
+      sort: title.toLowerCase(),
       text: `${title}${year ? ` (${year})` : ''} - ${rating ?? 'Unrated'}`,
     });
   }
 
-  lines.sort((a, b) => a.sortTitle.localeCompare(b.sortTitle, undefined, { sensitivity: 'base', numeric: true }));
-  const dateLabel = new Date().toISOString().slice(0, 10);
-  const filename = `whu-${isMovieExport ? 'movies' : 'tv'}-history-${dateLabel}.txt`;
-  downloadTextFile(filename, lines.map(line => line.text).join('\n'));
-  showToast(`${isMovieExport ? 'Movie' : 'TV'} history exported!`, 'success');
+  lines.sort((a, b) => a.sort.localeCompare(b.sort, undefined, { sensitivity: 'base', numeric: true }));
+
+  downloadText(
+    `whu-${isMovie ? 'films' : 'shows'}-${new Date().toISOString().slice(0, 10)}.txt`,
+    lines.map(line => line.text).join('\n')
+  );
+
+  showToast('Text export downloaded', 'success');
 }
 
-async function importIMDb(text) {
-  const rows = parseCSV(text);
-  showStatus(`Found ${rows.length} items. Importing...`);
-  let imported = 0;
-  for (const row of rows) {
-    const imdbId = row['Const'] || row['const'];
-    if (!imdbId) continue;
-    try {
-      const result = await api.findByImdb(imdbId);
-      const movie = result.movie_results?.[0];
-      const tv = result.tv_results?.[0];
-      const item = movie || tv;
-      if (!item) { log(`Skip: ${row['Title']} (not found)`); continue; }
-      const mediaType = movie ? 'movie' : 'tv';
-      const rating = parseInt(row['Your Rating'] || row['your_rating']) || null;
-      await store.addWatch({ tmdbId: item.id, mediaType: mediaType === 'tv' ? 'episode' : 'movie', title: item.title || item.name || '', watchedAt: row['Date Rated'] || new Date().toISOString() });
-      if (rating) await store.setRating(item.id, mediaType, rating);
-      log(`✓ ${item.title || item.name}`);
-      imported++;
-      await new Promise(r => setTimeout(r, 350));
-    } catch(e) { log(`✗ ${row['Title'] || imdbId}: ${e.message}`); }
+/* ==================== library ==================== */
+
+async function paintArtworkCache() {
+  const host = document.getElementById('art-cache-info');
+  if (!host) return;
+
+  try {
+    const response = await fetch('/api/image/stats');
+    const stats = await response.json();
+
+    host.innerHTML = `<b>${stats.files.toLocaleString()}</b> images cached ·
+      <b>${(stats.bytes / 1024 / 1024).toFixed(1)} MB</b> on disk in <code>data/tmdb-images/</code>.`;
+  } catch {
+    host.textContent = 'Artwork cache size is unavailable.';
   }
-  showStatus(`Done! Imported ${imported}/${rows.length} items.`);
-  showToast(`Imported ${imported} items`, 'success');
+}
+
+async function populateCache() {
+  const button = document.getElementById('populate-cache');
+  if (!button) return;
+
+  button.disabled = true;
+  button.innerHTML = `<span class="spinner" style="width:14px;height:14px"></span> Scanning…`;
+
+  const keys = new Set();
+  const history = await store.getHistory();
+
+  for (const entry of history) {
+    if (entry.mediaType === 'movie') keys.add(`movie_${entry.tmdbId}`);
+    else if (entry.mediaType === 'episode' && entry.showTmdbId) keys.add(`tv_${entry.showTmdbId}`);
+  }
+
+  for (const list of await store.getLists()) {
+    for (const item of list.items) {
+      if (item.mediaType === 'movie' && item.tmdbId) keys.add(`movie_${item.tmdbId}`);
+      else if (item.mediaType === 'person' && item.tmdbId) keys.add(`person_${item.tmdbId}`);
+      else if (['tv', 'season', 'episode'].includes(item.mediaType)) {
+        const showId = item.showTmdbId || item.tmdbId;
+        if (showId) keys.add(`tv_${showId}`);
+      }
+    }
+  }
+
+  const pending = [];
+
+  for (const key of keys) {
+    const [type, rawId] = key.split('_');
+    const id = parseInt(rawId, 10);
+    const cached = await store.getCached(id, type);
+
+    const thin = !cached
+      || (type === 'movie' && (!Array.isArray(cached.genres) || !cached.images))
+      || (type === 'tv' && (!Array.isArray(cached.seasons) || !cached.images))
+      || (type === 'person' && !cached.combined_credits);
+
+    if (thin) pending.push(key);
+  }
+
+  log(`Found ${pending.length} of ${keys.size} titles needing a refresh.`);
+
+  let done = 0;
+
+  for (const key of pending) {
+    const [type, rawId] = key.split('_');
+    const id = parseInt(rawId, 10);
+
+    try {
+      const data = type === 'movie' ? await tmdb.getMovie(id)
+        : type === 'person' ? await tmdb.getPerson(id)
+        : await tmdb.getTV(id);
+
+      await store.setCache(id, type, data);
+      done++;
+
+      if (done % 5 === 0) {
+        button.innerHTML = `<span class="spinner" style="width:14px;height:14px"></span> ${done}/${pending.length}`;
+        status(`Fetching metadata: ${done} of ${pending.length}…`);
+      }
+    } catch { /* skip and keep going */ }
+
+    await new Promise(resolve => setTimeout(resolve, 320));
+  }
+
+  log(`Refreshed ${done} titles.`);
+  status(`Done — ${done} titles refreshed.`);
+
+  button.disabled = false;
+  button.innerHTML = `${icon('refresh')} Fetch missing metadata`;
+  showToast(`Metadata refreshed for ${plural(done, 'title')}`, 'success');
+  paintArtworkCache();
+}
+
+/* ==================== importers ==================== */
+
+function status(message) {
+  const element = document.getElementById('import-status');
+  if (element) element.textContent = message;
+}
+
+function log(message) {
+  const element = document.getElementById('import-log');
+  if (element) {
+    element.insertAdjacentHTML('beforeend', `${escapeHtml(message)}<br>`);
+    element.scrollTop = element.scrollHeight;
+  }
+}
+
+function parseCsv(text) {
+  const lines = text.replace(/\r/g, '').trim().split('\n');
+  const headers = parseCsvLine(lines[0]);
+
+  return lines.slice(1).map(line => {
+    const values = parseCsvLine(line);
+    const row = {};
+    headers.forEach((header, index) => { row[header.trim()] = (values[index] || '').trim(); });
+    return row;
+  });
+}
+
+function parseCsvLine(line) {
+  const values = [];
+  let current = '';
+  let quoted = false;
+
+  for (const char of line) {
+    if (char === '"') quoted = !quoted;
+    else if (char === ',' && !quoted) { values.push(current); current = ''; }
+    else current += char;
+  }
+
+  values.push(current);
+  return values;
+}
+
+async function importImdb(text) {
+  const rows = parseCsv(text);
+  status(`Found ${rows.length} rows. Matching against TMDB…`);
+
+  let imported = 0;
+
+  for (const row of rows) {
+    const imdbId = row.Const || row.const;
+    if (!imdbId) continue;
+
+    try {
+      const result = await tmdb.findByImdb(imdbId);
+      const movie = result.movie_results?.[0];
+      const show = result.tv_results?.[0];
+      const item = movie || show;
+
+      if (!item) { log(`skipped ${row.Title || imdbId} — no TMDB match`); continue; }
+
+      const rating = parseInt(row['Your Rating'] || row.your_rating, 10) || null;
+      const watchedAt = row['Date Rated'] ? new Date(row['Date Rated']).toISOString() : undefined;
+
+      if (movie) {
+        await store.addWatch({ tmdbId: item.id, mediaType: 'movie', title: item.title || '', watchedAt });
+        if (rating) await store.setRating(item.id, 'movie', rating);
+      } else {
+        // A rated series becomes a rating plus a tracked show, not a fake episode.
+        if (rating) await store.setRating(item.id, 'tv', rating);
+        await store.setProgress(item.id, 'archived', item.name || '');
+      }
+
+      log(`imported ${item.title || item.name}`);
+      imported++;
+    } catch (error) {
+      log(`failed ${row.Title || imdbId}: ${error.message}`);
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 320));
+  }
+
+  status(`Imported ${imported} of ${rows.length} rows.`);
+  showToast(`Imported ${plural(imported, 'title')} from IMDb`, 'success');
 }
 
 async function importLetterboxd(text) {
-  const rows = parseCSV(text);
-  showStatus(`Found ${rows.length} items. Importing...`);
+  const rows = parseCsv(text);
+  status(`Found ${rows.length} rows. Matching against TMDB…`);
+
   let imported = 0;
+
   for (const row of rows) {
-    const title = row['Name'] || row['name'];
-    const year = row['Year'] || row['year'];
+    const title = row.Name || row.name;
+    const year = row.Year || row.year;
     if (!title) continue;
+
     try {
-      const results = await api.searchMovies(`${title}`);
-      const match = results.find(r => r.title === title && r.release_date?.startsWith(year)) || results[0];
-      if (!match) { log(`Skip: ${title} (not found)`); continue; }
-      const rating = Math.round((parseFloat(row['Rating'] || '0') * 2)) || null;
-      await store.addWatch({ tmdbId: match.id, mediaType: 'movie', title: match.title, watchedAt: row['Date'] || new Date().toISOString() });
+      let match = null;
+
+      if (row.tmdbID) {
+        match = { id: Number(row.tmdbID), title };
+      } else {
+        const results = await tmdb.searchMovies(title);
+        match = results.find(item => item.title === title && item.release_date?.startsWith(year))
+          || results[0];
+      }
+
+      if (!match) { log(`skipped ${title} — no match`); continue; }
+
+      const rating = Math.round(parseFloat(row.Rating || '0') * 2) || null;
+      const watchedAt = (row['Watched Date'] || row.Date)
+        ? new Date(row['Watched Date'] || row.Date).toISOString()
+        : undefined;
+
+      await store.addWatch({ tmdbId: match.id, mediaType: 'movie', title: match.title || title, watchedAt });
       if (rating) await store.setRating(match.id, 'movie', rating);
-      log(`✓ ${match.title}`);
+
+      log(`imported ${match.title || title}`);
       imported++;
-      await new Promise(r => setTimeout(r, 350));
-    } catch(e) { log(`✗ ${title}: ${e.message}`); }
+    } catch (error) {
+      log(`failed ${title}: ${error.message}`);
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 320));
   }
-  showStatus(`Done! Imported ${imported}/${rows.length} items.`);
-  showToast(`Imported ${imported} items`, 'success');
+
+  status(`Imported ${imported} of ${rows.length} rows.`);
+  showToast(`Imported ${plural(imported, 'film')} from Letterboxd`, 'success');
 }
 
-async function importTraktFull(files, fetchCache = true) {
-  const fileMap = {};
-  for (const f of files) {
-    try { fileMap[f.name] = JSON.parse(await f.text()); } catch { log(`⚠ Skip ${f.name} (not valid JSON)`); }
-  }
-  log(`📂 Loaded ${Object.keys(fileMap).length} files`);
-  let totalImported = { history: 0, ratings: 0, lists: 0, listItems: 0 };
+async function importTrakt(files, fetchArtwork = true) {
+  const byName = {};
 
-  // 1. WATCH HISTORY
-  const historyFiles = Object.keys(fileMap).filter(n => n.startsWith('watched-history-')).sort();
-  if (historyFiles.length) {
-    showStatus('Importing watch history...');
-    for (const fname of historyFiles) {
-      const items = fileMap[fname];
-      if (!Array.isArray(items)) continue;
-      for (const item of items) {
-        if (item.type === 'movie' && item.movie?.ids?.tmdb) {
-          await store.addWatch({ tmdbId: item.movie.ids.tmdb, mediaType: 'movie', title: item.movie.title || '', watchedAt: item.watched_at });
-          totalImported.history++;
-        } else if (item.type === 'episode' && item.show?.ids?.tmdb) {
-          await store.addWatch({ tmdbId: item.episode?.ids?.tmdb || 0, mediaType: 'episode', showTmdbId: item.show.ids.tmdb, showTitle: item.show.title || '', seasonNumber: item.episode?.season, episodeNumber: item.episode?.number, title: item.episode?.title || '', watchedAt: item.watched_at });
-          totalImported.history++;
-        }
-      }
-      log(`✓ ${fname}: ${items.length} entries`);
-    }
-    log(`📺 History: ${totalImported.history} watches imported`);
-  }
-
-  // 2. RATINGS
-  const ratingFiles = { 'ratings-movies.json': 'movie', 'ratings-shows.json': 'show', 'ratings-episodes.json': 'episode', 'ratings-seasons.json': 'season' };
-  for (const [fname, type] of Object.entries(ratingFiles)) {
-    if (!fileMap[fname] || !Array.isArray(fileMap[fname])) continue;
-    showStatus(`Importing ${type} ratings...`);
-    for (const r of fileMap[fname]) {
-      if (type === 'movie' && r.movie?.ids?.tmdb) { await store.setRating(r.movie.ids.tmdb, 'movie', r.rating); totalImported.ratings++; }
-      else if (type === 'show' && r.show?.ids?.tmdb) { await store.setRating(r.show.ids.tmdb, 'tv', r.rating); totalImported.ratings++; }
-      else if (type === 'episode' && r.show?.ids?.tmdb) { await store.setRating(r.show.ids.tmdb, 'tv', r.rating, r.episode?.season, r.episode?.number); totalImported.ratings++; }
-      else if (type === 'season' && r.show?.ids?.tmdb) { await store.setRating(r.show.ids.tmdb, 'tv', r.rating, r.season?.number); totalImported.ratings++; }
-    }
-    log(`✓ ${fname}: ${fileMap[fname].length} ratings`);
-  }
-  if (totalImported.ratings) log(`⭐ Ratings: ${totalImported.ratings} imported`);
-
-  // 3. WATCHLIST
-  if (fileMap['lists-watchlist.json'] && Array.isArray(fileMap['lists-watchlist.json'])) {
-    showStatus('Importing watchlist...');
-    const lists = await store.getLists();
-    let wl = lists.find(l => l.isDefault);
-    if (!wl) wl = await store.createList('Watchlist', 'Default watchlist', true);
-    const items = fileMap['lists-watchlist.json'];
-    for (const item of items) {
-      if (item.type === 'movie' && item.movie?.ids?.tmdb) { await store.addToList(wl.id, { tmdbId: item.movie.ids.tmdb, mediaType: 'movie', title: item.movie?.title || '' }); totalImported.listItems++; }
-      else if (item.type === 'show' && item.show?.ids?.tmdb) { await store.addToList(wl.id, { tmdbId: item.show.ids.tmdb, mediaType: 'tv', title: item.show?.title || '' }); totalImported.listItems++; }
-      else if (item.type === 'season' && item.show?.ids?.tmdb) { await store.addToList(wl.id, { tmdbId: item.show.ids.tmdb, mediaType: 'season', title: `${item.show?.title || ''} Season ${item.season?.number || '?'}`, seasonNumber: item.season?.number, showTmdbId: item.show.ids.tmdb }); totalImported.listItems++; }
-    }
-    log(`✓ Watchlist: ${items.length} items → ${totalImported.listItems} added`);
-  }
-
-  // 4. CUSTOM LISTS
-  if (fileMap['lists-lists.json'] && Array.isArray(fileMap['lists-lists.json'])) {
-    showStatus('Importing custom lists...');
-    for (const listMeta of fileMap['lists-lists.json']) {
-      const listSlug = listMeta.ids?.slug || '';
-      const listTraktId = listMeta.ids?.trakt || '';
-      const dataFile = Object.keys(fileMap).find(n => n.includes(`list-${listTraktId}-`) || n.includes(listSlug));
-      const newList = await store.createList(listMeta.name, listMeta.description || '');
-      totalImported.lists++;
-      if (dataFile && Array.isArray(fileMap[dataFile])) {
-        for (const item of fileMap[dataFile]) {
-          if (item.type === 'movie' && item.movie?.ids?.tmdb) { await store.addToList(newList.id, { tmdbId: item.movie.ids.tmdb, mediaType: 'movie', title: item.movie?.title || '' }); totalImported.listItems++; }
-          else if (item.type === 'show' && item.show?.ids?.tmdb) { await store.addToList(newList.id, { tmdbId: item.show.ids.tmdb, mediaType: 'tv', title: item.show?.title || '' }); totalImported.listItems++; }
-          else if (item.type === 'season' && item.show?.ids?.tmdb) { await store.addToList(newList.id, { tmdbId: item.show.ids.tmdb, mediaType: 'season', title: `${item.show?.title || ''} S${item.season?.number || '?'}`, seasonNumber: item.season?.number, showTmdbId: item.show.ids.tmdb }); totalImported.listItems++; }
-        }
-        log(`✓ List "${listMeta.name}": ${fileMap[dataFile].length} items`);
-      } else { log(`✓ List "${listMeta.name}": created (no items file found)`); }
+  for (const file of files) {
+    try {
+      byName[file.name] = JSON.parse(await file.text());
+    } catch {
+      log(`skipped ${file.name} — not valid JSON`);
     }
   }
 
-  // 5. FAVORITES
-  if (fileMap['lists-favorites.json'] && Array.isArray(fileMap['lists-favorites.json']) && fileMap['lists-favorites.json'].length > 0) {
-    const favList = await store.createList('Favorites (Trakt)', 'Imported from Trakt favorites');
-    totalImported.lists++;
-    for (const item of fileMap['lists-favorites.json']) {
-      if (item.type === 'movie' && item.movie?.ids?.tmdb) { await store.addToList(favList.id, { tmdbId: item.movie.ids.tmdb, mediaType: 'movie', title: item.movie?.title || '' }); totalImported.listItems++; }
-      else if (item.type === 'show' && item.show?.ids?.tmdb) { await store.addToList(favList.id, { tmdbId: item.show.ids.tmdb, mediaType: 'tv', title: item.show?.title || '' }); totalImported.listItems++; }
-    }
-    log(`✓ Favorites: ${fileMap['lists-favorites.json'].length} items`);
-  }
+  log(`Loaded ${Object.keys(byName).length} files.`);
+  const totals = { history: 0, ratings: 0, lists: 0, items: 0 };
 
-  await store.sortHistory();
-  showStatus(`✅ Import complete! ${totalImported.history} watches, ${totalImported.ratings} ratings, ${totalImported.lists} lists, ${totalImported.listItems} list items`);
-  showToast(`Imported from Trakt!`, 'success');
+  /* history */
+  for (const name of Object.keys(byName).filter(key => key.startsWith('watched-history-')).sort()) {
+    const rows = byName[name];
+    if (!Array.isArray(rows)) continue;
 
-  // 6. CACHE POPULATION
-  if (fetchCache) {
-    log('🔄 Fetching posters from TMDB (background)...');
-    const tmdbIds = new Set();
-    const history = await store.getHistory();
-    for (const h of history) {
-      if (h.mediaType === 'movie') tmdbIds.add(`movie_${h.tmdbId}`);
-      else if (h.mediaType === 'episode' && h.showTmdbId) tmdbIds.add(`tv_${h.showTmdbId}`);
-    }
-    const lists = await store.getLists();
+    status(`Importing ${name}…`);
 
-for (const list of lists) {
-  for (const item of list.items) {
-    if (item.mediaType === 'movie' && item.tmdbId) {
-      tmdbIds.add(`movie_${item.tmdbId}`);
-      continue;
-    }
-
-    if (item.mediaType === 'person' && item.tmdbId) {
-      tmdbIds.add(`person_${item.tmdbId}`);
-      continue;
-    }
-
-    if (['tv', 'season', 'episode'].includes(item.mediaType)) {
-      const showId = item.showTmdbId || item.tmdbId;
-
-      if (showId) {
-        tmdbIds.add(`tv_${showId}`);
+    for (const row of rows) {
+      if (row.type === 'movie' && row.movie?.ids?.tmdb) {
+        await store.addWatch({
+          tmdbId: row.movie.ids.tmdb,
+          mediaType: 'movie',
+          title: row.movie.title || '',
+          watchedAt: row.watched_at,
+        });
+        totals.history++;
+      } else if (row.type === 'episode' && row.show?.ids?.tmdb) {
+        await store.addWatch({
+          tmdbId: row.episode?.ids?.tmdb || 0,
+          mediaType: 'episode',
+          showTmdbId: row.show.ids.tmdb,
+          showTitle: row.show.title || '',
+          seasonNumber: row.episode?.season,
+          episodeNumber: row.episode?.number,
+          title: row.episode?.title || '',
+          watchedAt: row.watched_at,
+        });
+        totals.history++;
       }
     }
+
+    log(`${name}: ${rows.length} rows`);
   }
-}
 
-    const toFetch = [];
+  /* ratings */
+  const ratingFiles = {
+    'ratings-movies.json': 'movie',
+    'ratings-shows.json': 'show',
+    'ratings-episodes.json': 'episode',
+    'ratings-seasons.json': 'season',
+  };
 
-for (const key of tmdbIds) {
-  const [type, idText] = key.split('_');
-  const id = parseInt(idText);
-  const cached = await store.getCached(id, type);
+  for (const [name, kind] of Object.entries(ratingFiles)) {
+    if (!Array.isArray(byName[name])) continue;
+    status(`Importing ${kind} ratings…`);
 
-  const incomplete =
-    !cached ||
-    (type === 'movie' && !Array.isArray(cached.genres)) ||
-    (type === 'tv' && !Array.isArray(cached.seasons)) ||
-    (type === 'person' && !cached.combined_credits);
+    for (const row of byName[name]) {
+      if (kind === 'movie' && row.movie?.ids?.tmdb) {
+        await store.setRating(row.movie.ids.tmdb, 'movie', row.rating);
+      } else if (kind === 'show' && row.show?.ids?.tmdb) {
+        await store.setRating(row.show.ids.tmdb, 'tv', row.rating);
+      } else if (kind === 'episode' && row.show?.ids?.tmdb) {
+        await store.setRating(row.show.ids.tmdb, 'tv', row.rating, row.episode?.season, row.episode?.number);
+      } else if (kind === 'season' && row.show?.ids?.tmdb) {
+        await store.setRating(row.show.ids.tmdb, 'tv', row.rating, row.season?.number);
+      } else {
+        continue;
+      }
 
-  if (incomplete) {
-    toFetch.push(key);
-  }
-}
-
-    log(`📡 ${toFetch.length} items need TMDB data (${tmdbIds.size - toFetch.length} already cached)`);
-    let fetched = 0;
-    for (const key of toFetch) {
-      const [type, id] = key.split('_');
-      try {
-        let data;
-
-if (type === 'movie') {
-  data = await api.getMovie(parseInt(id));
-} else if (type === 'person') {
-  data = await api.getPerson(parseInt(id));
-} else {
-  data = await api.getTV(parseInt(id));
-}
-
-        await store.setCache(parseInt(id), type, data);
-        fetched++;
-        if (fetched % 10 === 0) showStatus(`Caching posters: ${fetched}/${toFetch.length}...`);
-      } catch {}
-      await new Promise(r => setTimeout(r, 350));
+      totals.ratings++;
     }
-    log(`✅ Cached ${fetched}/${toFetch.length} items`);
-    showStatus(`✅ All done! ${totalImported.history} watches, ${totalImported.ratings} ratings, ${fetched} items cached`);
+
+    log(`${name}: ${byName[name].length} ratings`);
+  }
+
+  /* watchlist */
+  if (Array.isArray(byName['lists-watchlist.json'])) {
+    const lists = await store.getLists();
+    const watchlist = lists.find(list => list.isDefault)
+      || await store.createList('Watchlist', 'Default watchlist', true);
+
+    for (const row of byName['lists-watchlist.json']) {
+      if (row.type === 'movie' && row.movie?.ids?.tmdb) {
+        await store.addToList(watchlist.id, {
+          tmdbId: row.movie.ids.tmdb, mediaType: 'movie', title: row.movie.title || '',
+        });
+        totals.items++;
+      } else if (row.type === 'show' && row.show?.ids?.tmdb) {
+        await store.addToList(watchlist.id, {
+          tmdbId: row.show.ids.tmdb, mediaType: 'tv', title: row.show.title || '',
+        });
+        totals.items++;
+      }
+    }
+
+    log(`Watchlist: ${byName['lists-watchlist.json'].length} items`);
+  }
+
+  /* custom lists */
+  if (Array.isArray(byName['lists-lists.json'])) {
+    for (const meta of byName['lists-lists.json']) {
+      const slug = meta.ids?.slug || '';
+      const traktId = meta.ids?.trakt || '';
+      const dataFile = Object.keys(byName).find(name =>
+        name.includes(`list-${traktId}-`) || (slug && name.includes(slug)));
+
+      const list = await store.createList(meta.name, meta.description || '');
+      totals.lists++;
+
+      if (Array.isArray(byName[dataFile])) {
+        for (const row of byName[dataFile]) {
+          if (row.type === 'movie' && row.movie?.ids?.tmdb) {
+            await store.addToList(list.id, {
+              tmdbId: row.movie.ids.tmdb, mediaType: 'movie', title: row.movie.title || '',
+            });
+            totals.items++;
+          } else if (row.type === 'show' && row.show?.ids?.tmdb) {
+            await store.addToList(list.id, {
+              tmdbId: row.show.ids.tmdb, mediaType: 'tv', title: row.show.title || '',
+            });
+            totals.items++;
+          }
+        }
+      }
+
+      log(`List “${meta.name}” created`);
+    }
+  }
+
+  /* favourites */
+  if (Array.isArray(byName['lists-favorites.json']) && byName['lists-favorites.json'].length > 0) {
+    const favourites = await store.createList('Favourites (Trakt)', 'Imported from Trakt favourites');
+    totals.lists++;
+
+    for (const row of byName['lists-favorites.json']) {
+      if (row.type === 'movie' && row.movie?.ids?.tmdb) {
+        await store.addToList(favourites.id, {
+          tmdbId: row.movie.ids.tmdb, mediaType: 'movie', title: row.movie.title || '',
+        });
+        totals.items++;
+      } else if (row.type === 'show' && row.show?.ids?.tmdb) {
+        await store.addToList(favourites.id, {
+          tmdbId: row.show.ids.tmdb, mediaType: 'tv', title: row.show.title || '',
+        });
+        totals.items++;
+      }
+    }
+  }
+
+  status(`Imported ${totals.history} watches, ${totals.ratings} ratings, ${totals.lists} lists.`);
+  showToast('Trakt export imported', 'success');
+
+  if (fetchArtwork) {
+    log('Fetching artwork and metadata from TMDB…');
+    await populateCache();
   }
 }

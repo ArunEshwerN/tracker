@@ -1,0 +1,88 @@
+/* ==============================================================
+   MOTION — keyframes, reveal choreography, page transitions
+   ============================================================== */
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes shimmer { from { transform: translateX(-120%) } to { transform: translateX(120%) } }
+@keyframes grainDrift {
+  0%   { transform: translate(0, 0) }
+  20%  { transform: translate(-3%, 2%) }
+  40%  { transform: translate(2%, -3%) }
+  60%  { transform: translate(-2%, -2%) }
+  80%  { transform: translate(3%, 1%) }
+  100% { transform: translate(0, 0) }
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) }
+  to   { opacity: 1; transform: none }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.94) translateY(10px) }
+  to   { opacity: 1; transform: none }
+}
+@keyframes slideUp {
+  from { transform: translateY(105%) }
+  to   { transform: translateY(0) }
+}
+@keyframes barGrow { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes drawBar { from { width: 0 } }
+@keyframes kenBurns {
+  from { transform: scale(1.02) translate3d(0, 0, 0) }
+  to   { transform: scale(1.13) translate3d(-1.4%, -1.6%, 0) }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor }
+  50%      { opacity: .65; box-shadow: 0 0 0 5px transparent }
+}
+@keyframes sheen {
+  from { transform: translateX(-140%) skewX(-18deg) }
+  to   { transform: translateX(260%) skewX(-18deg) }
+}
+@keyframes ringSweep { from { stroke-dashoffset: var(--ring-circumference) } }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(.96) }
+  to   { opacity: 1; transform: none }
+}
+@keyframes toastLife { from { transform: scaleX(1) } to { transform: scaleX(0) } }
+
+/* --- scroll reveal --------------------------------------------------
+   Elements marked [data-reveal] start hidden and are released by the
+   IntersectionObserver in src/ui/motion.js. */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  will-change: opacity, transform;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .62s var(--ease-out) var(--reveal-delay, 0ms),
+    transform .62s var(--ease-out) var(--reveal-delay, 0ms);
+}
+/* Never leave content invisible if scripting is unavailable. */
+.no-js [data-reveal] { opacity: 1; transform: none; }
+
+/* --- page enter --- */
+.page { animation: riseIn .42s var(--ease-out) both; }
+
+/* --- cross-document-ish route transition --- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: fadeIn .18s reverse ease both; }
+::view-transition-new(root) { animation: riseIn .34s var(--ease-out) both; }
+
+/* --- utility classes --- */
+.anim-pop { animation: popIn .32s var(--ease-spring) both; }
+.anim-rise { animation: riseIn .5s var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  body::after { animation: none; }
+}

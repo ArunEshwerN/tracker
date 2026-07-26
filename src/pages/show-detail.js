@@ -1,232 +1,494 @@
-import * as store from '../store.js';
-import * as api from '../api.js';
-import { formatDate, formatRuntime, formatRuntimeSmart, getYear, escapeHtml } from '../utils.js';
-import { renderRating, initRating, ratingDisplay } from '../components/rating.js';
-import { showModal, hideModal } from '../components/modal.js';
-import { showToast } from '../components/toast.js';
-import { renderCastSection } from '../components/cast.js';
-import { navigate, refreshRoute } from '../router.js';
+import * as store from '../core/store.js';
+import * as tmdb from '../services/tmdb.js';
+import {
+  formatDate, formatRuntime, formatRuntimeSmart, getYear, escapeHtml,
+  relativeDay, plural, yearRangeLabel, episodeCode,
+} from '../core/utils.js';
+import { imdbUrl, traktShowUrl, tmdbUrl, justWatchUrl } from '../core/links.js';
+import { renderRating, initRating, ratingDisplay, ratingCaption } from '../ui/rating.js';
+import { showModal, hideModal } from '../ui/modal.js';
+import { showToast } from '../ui/toast.js';
+import { renderCastSection } from '../ui/cast.js';
+import { card, rail, section, emptyState, ring, meter } from '../ui/card.js';
+import { renderHero, initHero, score, genreChips, extLinks, bestLogo } from '../ui/hero.js';
+import { providerStrip } from '../ui/providers.js';
+import { icon } from '../ui/icons.js';
+import { refreshRoute } from '../core/router.js';
+import { openListPicker } from './movie-detail.js';
 
-export async function render(params) {
-  const id = parseInt(params.id);
+const STATUS_CYCLE = { none: 'watching', watching: 'archived', archived: 'dropped', dropped: 'watching' };
+
+async function loadShow(id) {
   let show = await store.getCached(id, 'tv');
-  if (!show || !show.external_ids) { try { show = await api.getTV(id); await store.setCache(id, 'tv', show); } catch { if (!show) return `<div class="page"><div class="empty-state"><div class="empty-state__title">Show not found</div></div></div>`; } }
-  const custom = await store.getCustomMedia(id, 'tv');
-  const bgImg = custom.background || (show.backdrop_path ? api.IMG.backdrop(show.backdrop_path) : '');
-  const posterImg = custom.poster || (show.poster_path ? api.IMG.poster(show.poster_path) : '');
-  const rating = await store.getRating(id, 'tv');
-  const notes = await store.getNotes(id, 'tv');
-  const watchedEps = await store.getShowWatchedEpisodes(id);
-  const totalEps = show.number_of_episodes || 0;
-  const totalRuntimeMinutes = await store.getTvTotalRuntimeMinutes(id, show);
-  const pct = totalEps > 0 ? Math.round((watchedEps.length / totalEps) * 100) : 0;
-  const progress = await store.getProgress(id);
-  const lists = await store.getLists();
-  const inLists = lists.filter(l => l.items.some(i => i.tmdbId == id && i.mediaType === 'tv'));
-  const cast = show.credits?.cast || [];
 
-  // Pre-resolve season ratings
-  const seasonRatings = {};
-  for (const s of (show.seasons||[])) {
-    if (s.season_number > 0) seasonRatings[s.season_number] = await store.getRating(id,'tv',s.season_number);
+  if (!show || !show.external_ids || !show.images) {
+    try {
+      show = await tmdb.getTV(id);
+      await store.setCache(id, 'tv', show);
+    } catch {
+      if (!show) return null;
+    }
   }
 
+  return show;
+}
+
+export async function render(params) {
+  const id = parseInt(params.id, 10);
+  const show = await loadShow(id);
+
+  if (!show) {
+    return `<div class="page">${emptyState({
+      title: 'Show not found',
+      text: 'Nothing matches this id on TMDB or in the local cache.',
+      iconName: 'tv',
+      action: '<a class="btn btn--primary" href="#/">Back home</a>',
+    })}</div>`;
+  }
+
+  const custom = await store.getCustomMedia(id, 'tv');
+  const logo = bestLogo(show.images);
+
+  const backdrop = custom.background
+    || (show.backdrop_path ? tmdb.IMG.backdropFull(show.backdrop_path) : '');
+  const poster = custom.poster
+    || (show.poster_path ? tmdb.IMG.posterDetail(show.poster_path) : '');
+
+  const [rating, notes, watchedEps, progress, lists, totalRuntime] = await Promise.all([
+    store.getRating(id, 'tv'),
+    store.getNotes(id, 'tv'),
+    store.getShowWatchedEpisodes(id),
+    store.getProgress(id),
+    store.getLists(),
+    store.getTvTotalRuntimeMinutes(id, show),
+  ]);
+
+  const totalEps = show.number_of_episodes || 0;
+  const watchedCount = watchedEps.length;
+  const pct = totalEps > 0 ? Math.min(100, Math.round((watchedCount / totalEps) * 100)) : 0;
+
+  const inLists = lists.filter(list =>
+    list.items.some(item => item.tmdbId == id && item.mediaType === 'tv'));
+  const onWatchlist = lists.find(list => list.isDefault)?.items
+    .some(item => item.tmdbId == id && item.mediaType === 'tv');
+
+  const creators = (show.created_by || []).map(person => person.name);
+  const network = (show.networks || [])[0]?.name;
+
+  const facts = [
+    yearRangeLabel(show),
+    plural(show.number_of_seasons || 0, 'season'),
+    plural(totalEps, 'episode'),
+    totalRuntime > 0 ? `${formatRuntimeSmart(totalRuntime)} all in` : '',
+    creators.length ? `Created by <b>${escapeHtml(creators.join(', '))}</b>` : '',
+    network ? escapeHtml(network) : '',
+  ];
+
+  const scores = [
+    score('Your score', rating ? `${rating}` : '', 'mine'),
+    score('TMDB', show.vote_average ? show.vote_average.toFixed(1) : '', 'tmdb'),
+    score('Watched', totalEps ? `${watchedCount}/${totalEps}` : ''),
+  ].join('');
+
+  const statusLabel = progress?.status || 'Track';
+
+  const actions = `
+    <button class="btn btn--primary btn--lg" id="track-show">
+      ${icon(progress?.status === 'watching' ? 'eye' : 'plus')}
+      <span style="text-transform:capitalize">${escapeHtml(statusLabel)}</span>
+    </button>
+    <button class="btn btn--lg ${rating ? 'is-on' : ''}" id="rate-show">
+      ${icon('starFill')} <span id="rating-label">${rating ? `${rating} · ${ratingCaption(rating)}` : 'Rate show'}</span>
+    </button>
+    <button class="btn btn--lg ${onWatchlist ? 'is-on' : ''}" id="watchlist-btn">
+      ${icon('bookmark')} ${onWatchlist ? 'On watchlist' : 'Watchlist'}
+    </button>
+    <button class="btn btn--lg" id="add-to-list">${icon('plus')} Add to list</button>`;
+
+  const progressBlock = totalEps > 0
+    ? `<div class="hero__progress">
+        ${ring(pct, 58, 5)}
+        <div style="flex:1">
+          ${meter(pct, { tone: 'art' })}
+          <div class="hero__note" style="margin-top:8px">
+            ${plural(watchedCount, 'episode')} watched · ${plural(Math.max(0, totalEps - watchedCount), 'episode')} to go
+          </div>
+        </div>
+      </div>`
+    : '';
+
+  const nextAir = show.next_episode_to_air;
+  const note = [
+    nextAir
+      ? `Next up: <b>${episodeCode(nextAir.season_number, nextAir.episode_number)}</b>
+         ${nextAir.name ? escapeHtml(nextAir.name) : ''} — ${relativeDay(nextAir.air_date)} (${formatDate(nextAir.air_date)})`
+      : '',
+    inLists.length
+      ? `In ${inLists.map(list => `<a href="#/lists/${list.id}">${escapeHtml(list.name)}</a>`).join(', ')}`
+      : '',
+  ].filter(Boolean).join(' · ');
+
+  const imdbId = show.external_ids?.imdb_id;
+
+  const links = extLinks([
+    { kind: 'imdb', label: 'IMDb', href: imdbUrl(imdbId) },
+    { kind: 'trakt', label: 'Trakt', href: traktShowUrl(show) },
+    { kind: 'tmdb', label: 'TMDB', href: tmdbUrl('tv', id) },
+    { kind: 'just', label: 'JustWatch', href: justWatchUrl(show.name) },
+  ]);
+
+  const seasonRatings = {};
+  for (const seasonMeta of show.seasons || []) {
+    if (seasonMeta.season_number > 0) {
+      seasonRatings[seasonMeta.season_number] = await store.getRating(id, 'tv', seasonMeta.season_number);
+    }
+  }
+
+  const seasons = (show.seasons || [])
+    .filter(seasonMeta => seasonMeta.season_number > 0)
+    .map(seasonMeta => {
+      const number = seasonMeta.season_number;
+      const seen = watchedEps.filter(entry => entry.seasonNumber === number).length;
+      const total = seasonMeta.episode_count || 0;
+      const seasonPct = total > 0 ? Math.min(100, Math.round((seen / total) * 100)) : 0;
+      const seasonRating = seasonRatings[number];
+
+      return `<div class="season" data-season="${number}" data-reveal>
+        <button type="button" class="season__head" data-season-toggle="${number}"
+                aria-expanded="false">
+          <span class="season__caret">${icon('chevRight')}</span>
+          ${seasonMeta.poster_path
+            ? `<img class="season__poster" src="${tmdb.IMG.poster(seasonMeta.poster_path, 'w185')}" alt="" loading="lazy">`
+            : ''}
+          <span class="season__body">
+            <span class="season__name">Season ${number}</span>
+            <span class="season__sub">
+              ${plural(total, 'episode')}${seasonMeta.air_date ? ` · ${getYear(seasonMeta.air_date)}` : ''}
+              ${seasonRating ? ` · ★ ${seasonRating}` : ''}
+            </span>
+          </span>
+          <span class="season__meter">${meter(seasonPct, { tone: 'mint' })} ${seen}/${total}</span>
+        </button>
+        <div class="season__eps" id="season-eps-${number}"></div>
+      </div>`;
+    }).join('');
+
+  const recommendations = (show.recommendations?.results || []).slice(0, 18).map(item => card({
+    href: `#/show/${item.id}`,
+    image: item.poster_path ? tmdb.IMG.posterCard(item.poster_path) : null,
+    title: item.name,
+    sub: [getYear(item.first_air_date), item.vote_average ? `★ ${item.vote_average.toFixed(1)}` : '']
+      .filter(Boolean).join(' · '),
+    blurb: item.overview,
+    hover: true,
+  })).join('');
+
   return `<div class="page">
-    ${bgImg ? `<div class="detail-hero" style="background-image:url('${bgImg}')"><button class="bg-edit-overlay" id="edit-bg">🖼 Change Background</button>` : '<div>'}
-      <div class="detail-header">
-        <div class="detail-poster">${posterImg ? `<img src="${posterImg}">` : '<div class="no-poster" style="height:300px">No Poster</div>'}<div class="poster-edit-overlay" id="edit-poster"><span>📷 Change</span></div></div>
-        <div class="detail-info">
-          <h1 class="detail-title">${escapeHtml(show.name)} <span style="font-weight:400;color:var(--text-sec)">(${getYear(show.first_air_date)}${show.status==='Ended'?'–'+getYear(show.last_air_date):'–'})</span></h1>
-          <div class="detail-meta">
-            <span>${getYear(show.first_air_date)}–${show.status==='Ended'?getYear(show.last_air_date):'Present'}</span>
-            <span>${show.number_of_seasons} Season${show.number_of_seasons!==1?'s':''}</span>
-            <span>${totalEps} Episodes</span>
-            ${totalRuntimeMinutes > 0 ? `<span>${formatRuntimeSmart(totalRuntimeMinutes)} total</span>` : ''}
-            <span>TMDB: ${show.vote_average?.toFixed(1)||'—'}</span>
-          </div>
-          <div class="detail-genres">${(show.genres||[]).map(g=>`<span class="badge badge--tv">${g.name}</span>`).join('')}</div>
-          <div class="detail-actions">
-            <button class="btn" id="rate-show">★ <span id="show-rating-display">${rating?rating+'/10':'Rate Show'}</span></button>
-            <button class="btn" id="add-to-list">+ List</button>
-            <button class="btn ${progress?.status==='watching'?'btn--primary':''}" id="track-show">${progress?progress.status:'Track'}</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
-            <div class="progress-bar" style="max-width:300px"><div class="progress-bar__fill" style="width:${pct}%"></div></div>
-            <span style="font-family:var(--mono);font-size:13px">${watchedEps.length}/${totalEps} (${pct}%)</span>
-          </div>
-          ${inLists.length?`<div style="font-size:12px;color:var(--text-muted)">In: ${inLists.map(l=>`<a href="#/lists/${l.id}">${escapeHtml(l.name)}</a>`).join(', ')}</div>`:''}
-          <div class="ext-links">
-            ${show.external_ids?.imdb_id?`<a href="https://www.imdb.com/title/${show.external_ids.imdb_id}" target="_blank" class="ext-link">IMDb</a>`:''}
-            ${show.external_ids?.imdb_id?`<a href="https://trakt.tv/search/imdb/${show.external_ids.imdb_id}" target="_blank" class="ext-link">Trakt</a>`:''}
-          </div>
-          <div class="detail-overview" style="margin-top:12px">${escapeHtml(show.overview)}</div>
+    ${renderHero({
+      backdrop,
+      poster,
+      logo: logo ? tmdb.IMG.logo(logo.file_path, 'w500') : '',
+      title: show.name,
+      titleSuffix: yearRangeLabel(show),
+      tagline: show.tagline,
+      facts,
+      scores,
+      genres: genreChips(show.genres, genre => `#/discover?type=tv&genre=${genre.id}`),
+      actions,
+      overview: show.overview,
+      progress: progressBlock,
+      note,
+    })}
+
+    <div class="section" data-reveal>${links}</div>
+
+    ${await providerStrip(show, show.name)}
+
+    <section class="section" data-reveal>
+      <div class="section__head">
+        <h2 class="section__title">Seasons<span class="section__count">${show.number_of_seasons || 0}</span></h2>
+        <div class="btn-row">
+          <button class="btn btn--sm" id="expand-all">${icon('layers')} Expand all</button>
         </div>
       </div>
+      <div id="seasons">${seasons || '<p class="muted">No seasons listed.</p>'}</div>
+    </section>
+
+    ${renderCastSection('Cast', show.credits?.cast || [])}
+
+    <div class="two-col">
+      <div class="panel" data-reveal>
+        <div class="panel__title">Your notes</div>
+        <textarea class="textarea" id="show-notes"
+                  placeholder="Thoughts, theories, where you left off…">${escapeHtml(notes)}</textarea>
+        <button class="btn btn--sm" id="save-notes" style="margin-top:10px">${icon('check')} Save note</button>
+      </div>
+
+      <div class="panel" data-reveal>
+        <div class="panel__title">Details</div>
+        <dl class="fact-list">
+          ${fact('First aired', formatDate(show.first_air_date))}
+          ${fact('Last aired', formatDate(show.last_air_date))}
+          ${fact('Status', show.status)}
+          ${fact('Type', show.type)}
+          ${fact('Episode length', show.episode_run_time?.[0] ? formatRuntime(show.episode_run_time[0]) : '')}
+          ${fact('Network', (show.networks || []).map(n => n.name).join(', '))}
+          ${fact('Country', (show.origin_country || []).join(', '))}
+          ${fact('TMDB votes', show.vote_count ? show.vote_count.toLocaleString() : '')}
+        </dl>
+      </div>
     </div>
-    ${renderCastSection('Cast', cast)}
-    <div class="detail-section"><div class="detail-section__title">Notes</div>
-      <textarea class="form-textarea" id="show-notes">${escapeHtml(notes)}</textarea>
-      <button class="btn btn--sm" id="save-notes" style="margin-top:8px">Save</button></div>
-    <div class="detail-section"><div class="detail-section__title">Seasons</div>
-      <div id="seasons-container">${(show.seasons||[]).filter(s=>s.season_number>0).map(s=>{
-        const sW=watchedEps.filter(e=>e.seasonNumber===s.season_number).length;
-        const sT=s.episode_count||0;const sPct=sT>0?Math.round((sW/sT)*100):0;
-        const sR=seasonRatings[s.season_number];
-        const sPoster=s.poster_path?api.IMG.poster(s.poster_path,'w92'):'';
-        return `<div class="season-block">
-          <div class="season-header" data-season="${s.season_number}">
-            <span class="season-header__arrow" id="arrow-${s.season_number}">▶</span>
-            ${sPoster?`<img src="${sPoster}" class="season-header__poster">`:'' }
-            <a href="#/show/${id}/season/${s.season_number}" class="season-header__name" style="color:var(--text)">Season ${s.season_number}</a>
-            <div class="season-header__progress"><div class="progress-bar"><div class="progress-bar__fill" style="width:${sPct}%"></div></div><span>${sW}/${sT}</span></div>
-            <span class="season-header__rating" id="srating-${s.season_number}">${sR?`★ ${sR}`:''}</span>
-            <button class="btn btn--sm" data-rate-season="${s.season_number}" onclick="event.stopPropagation()">Rate</button>
-          </div>
-          <div class="season-episodes" id="eps-${s.season_number}"></div>
-        </div>`;
-      }).join('')}</div>
-    </div>
+
+    ${recommendations ? section({ title: 'If you like this', body: rail(recommendations) }) : ''}
   </div>`;
 }
 
+function fact(label, value) {
+  if (!value || value === '—') return '';
+  return `<div class="fact"><dt>${label}</dt><dd>${escapeHtml(String(value))}</dd></div>`;
+}
+
 export async function init(params) {
-  const id = parseInt(params.id);
+  const id = parseInt(params.id, 10);
   const show = await store.getCached(id, 'tv');
   const custom = await store.getCustomMedia(id, 'tv');
 
-  document.querySelectorAll('.season-header[data-season]').forEach(header => {
-    header.addEventListener('click', async () => {
-      const sn=parseInt(header.dataset.season);
-      const epsEl=document.getElementById(`eps-${sn}`);
-      const arrow=document.getElementById(`arrow-${sn}`);
-      if(epsEl.classList.contains('open')){epsEl.classList.remove('open');arrow.classList.remove('open');return;}
-      epsEl.classList.add('open');arrow.classList.add('open');
-      if(epsEl.dataset.loaded)return;
-      epsEl.innerHTML='<div class="loading">Loading episodes</div>';
-      try{const season=await api.getSeason(id,sn);epsEl.dataset.loaded='1';await renderEpisodes(epsEl,id,sn,season.episodes||[],show);}
-      catch{epsEl.innerHTML='<div style="padding:12px;color:var(--danger)">Failed to load</div>';}
+  initHero(
+    { kind: 'tv', tmdbId: id, showId: id, mediaKey: id, storeType: 'tv', title: show?.name || '' },
+    {
+      accentSource: custom.poster
+        || (show?.poster_path ? tmdb.IMG.poster(show.poster_path, 'w185') : null),
+      onArtworkChange: () => refreshRoute({ preserveScroll: true }),
+    }
+  );
+
+  document.querySelectorAll('[data-season-toggle]').forEach(button => {
+    button.addEventListener('click', () => toggleSeason(id, Number(button.dataset.seasonToggle), show));
+  });
+
+  document.getElementById('expand-all')?.addEventListener('click', async () => {
+    const closed = [...document.querySelectorAll('.season:not(.is-open) [data-season-toggle]')];
+    for (const button of closed) {
+      await toggleSeason(id, Number(button.dataset.seasonToggle), show);
+    }
+  });
+
+  document.getElementById('rate-show')?.addEventListener('click', async () => {
+    const current = await store.getRating(id, 'tv');
+
+    showModal(
+      `Rate ${escapeHtml(show?.name || 'this show')}`,
+      renderRating(current, { id: 'show-rating' }),
+      `<button class="btn" data-modal-cancel>Cancel</button>
+       <button class="btn btn--primary" data-rating-save>Save</button>`
+    );
+
+    let selected = current;
+    initRating('show-rating', value => { selected = value; });
+
+    document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
+    document.querySelector('[data-rating-save]')?.addEventListener('click', async () => {
+      await store.setRating(id, 'tv', selected);
+      hideModal();
+      showToast(selected ? `Rated ${selected}/10` : 'Rating cleared', 'success');
+      await refreshRoute({ preserveScroll: true });
     });
   });
 
-  document.querySelectorAll('[data-rate-season]').forEach(btn=>{
-    btn.addEventListener('click', async ()=>{
-      const sn=parseInt(btn.dataset.rateSeason);const cur=await store.getRating(id,'tv',sn);
-      showModal(`Rate Season ${sn}`,renderRating(cur,{id:'sr'}),`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
-      let sel=cur;initRating('sr',v=>sel=v);
-      document.getElementById('mc')?.addEventListener('click',hideModal);
-      document.getElementById('ms')?.addEventListener('click', async ()=>{
-        if(sel) await store.setRating(id,'tv',sel,sn);
-        hideModal();showToast(`Season ${sn}: ${sel}/10`,'success');
-        const sRel = document.getElementById(`srating-${sn}`);
-        if (sRel) sRel.textContent = sel ? `★ ${sel}` : '';
-      });
-    });
+  document.getElementById('track-show')?.addEventListener('click', async () => {
+    const current = await store.getProgress(id);
+    const next = STATUS_CYCLE[current?.status || 'none'];
+
+    await store.setProgress(id, next, show?.name || '');
+    showToast(`Marked as ${next}`, 'success');
+    await refreshRoute({ preserveScroll: true });
   });
 
-  document.getElementById('rate-show')?.addEventListener('click', async ()=>{
-    const cur=await store.getRating(id,'tv');
-    showModal('Rate Show',renderRating(cur,{id:'shr'}),`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
-    let sel=cur;initRating('shr',v=>sel=v);
-    document.getElementById('mc')?.addEventListener('click',hideModal);
-    document.getElementById('ms')?.addEventListener('click', async ()=>{
-      if(sel) await store.setRating(id,'tv',sel);
-      hideModal();showToast(`Rated ${sel}/10`,'success');
-      const el = document.getElementById('show-rating-display');
-      if (el) el.textContent = sel ? sel+'/10' : 'Rate Show';
-    });
+  document.getElementById('watchlist-btn')?.addEventListener('click', async () => {
+    const lists = await store.getLists();
+    const watchlist = lists.find(list => list.isDefault);
+    if (!watchlist) return;
+
+    const already = watchlist.items.some(item => item.tmdbId == id && item.mediaType === 'tv');
+
+    if (already) {
+      await store.removeFromList(watchlist.id, id, 'tv');
+      showToast('Removed from watchlist', 'info');
+    } else {
+      await store.addToList(watchlist.id, { tmdbId: id, mediaType: 'tv', title: show?.name || '' });
+      showToast('Added to watchlist', 'success');
+    }
+
+    await refreshRoute({ preserveScroll: true });
   });
 
-  document.getElementById('add-to-list')?.addEventListener('click', async ()=>{
-    const ls=await store.getLists();
-    showModal('Add to List',ls.map(l=>`<div class="media-row" style="cursor:pointer" data-la="${l.id}"><div class="media-row__info"><div class="media-row__title">${escapeHtml(l.name)}</div></div></div>`).join(''));
-    document.querySelectorAll('[data-la]').forEach(el=>{el.addEventListener('click', async ()=>{await store.addToList(el.dataset.la,{tmdbId:id,mediaType:'tv',title:show?.name||''});hideModal();showToast('Added!','success');});});
-  });
+  document.getElementById('add-to-list')?.addEventListener('click', () =>
+    openListPicker({ tmdbId: id, mediaType: 'tv', title: show?.name || '' }));
 
-  document.getElementById('track-show')?.addEventListener('click', async ()=>{
-    const p=await store.getProgress(id);const next=!p?'watching':p.status==='watching'?'archived':p.status==='archived'?'dropped':'watching';
-    await store.setProgress(id,next,show?.name||'');showToast(`Show: ${next}`,'success');navigate(`/show/${id}`);
-  });
-
-  document.getElementById('save-notes')?.addEventListener('click', async ()=>{await store.setNotes(id,'tv',document.getElementById('show-notes').value);showToast('Saved','success');});
-
-  document.getElementById('edit-poster')?.addEventListener('click',()=>{
-    showModal('Custom Poster URL',`<div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="cust-url" placeholder="https://..."></div>${custom.poster?'<button class="btn btn--sm btn--danger" id="reset-p" style="margin-top:8px">Reset to Default</button>':''}`,`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
-    document.getElementById('mc')?.addEventListener('click',hideModal);
-    document.getElementById('reset-p')?.addEventListener('click', async ()=>{await store.clearCustomMedia(id,'tv','poster');hideModal();navigate(`/show/${id}`);});
-    document.getElementById('ms')?.addEventListener('click', async ()=>{const u=document.getElementById('cust-url')?.value.trim();if(u){await store.setCustomMedia(id,'tv',{poster:u});hideModal();navigate(`/show/${id}`);}});
-  });
-  document.getElementById('edit-bg')?.addEventListener('click',()=>{
-    showModal('Custom Background URL',`<div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="cust-url" placeholder="https://..."></div>${custom.background?'<button class="btn btn--sm btn--danger" id="reset-b" style="margin-top:8px">Reset to Default</button>':''}`,`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
-    document.getElementById('mc')?.addEventListener('click',hideModal);
-    document.getElementById('reset-b')?.addEventListener('click', async ()=>{await store.clearCustomMedia(id,'tv','background');hideModal();navigate(`/show/${id}`);});
-    document.getElementById('ms')?.addEventListener('click', async ()=>{const u=document.getElementById('cust-url')?.value.trim();if(u){await store.setCustomMedia(id,'tv',{background:u});hideModal();navigate(`/show/${id}`);}});
+  document.getElementById('save-notes')?.addEventListener('click', async () => {
+    await store.setNotes(id, 'tv', document.getElementById('show-notes').value);
+    showToast('Note saved', 'success');
   });
 }
 
-async function renderEpisodes(container,showId,sn,episodes,show) {
-  const epCards = [];
-  for (const ep of episodes) {
-    const watched = await store.getEpisodeWatched(showId,sn,ep.episode_number);
-    const epR = await store.getRating(showId,'tv',sn,ep.episode_number);
-    const still=ep.still_path?api.IMG.still(ep.still_path):'';
-    epCards.push(`<div class="episode-row">
-      <input type="checkbox" class="episode-row__check" ${watched?'checked':''} data-ep="${ep.episode_number}">
-      <span class="episode-row__num">E${String(ep.episode_number).padStart(2,'0')}</span>
-      ${still?`<img src="${still}" style="width:80px;height:45px;object-fit:cover;border-radius:3px;flex-shrink:0" loading="lazy">`:'' }
-      <a href="#/episode/${showId}/${sn}/${ep.episode_number}" class="episode-row__title" style="color:var(--text)">${escapeHtml(ep.name||'')}</a>
-      <span class="episode-row__rating" id="eprating-${sn}-${ep.episode_number}">${ratingDisplay(epR)}</span>
-      <span class="episode-row__date">${ep.runtime?formatRuntime(ep.runtime):''}</span>
-      <div class="episode-row__actions">
-        <button class="btn btn--sm btn--ghost" data-rate-ep="${ep.episode_number}" title="Rate">★</button>
-        <button class="btn btn--sm btn--ghost" data-log-ep="${ep.episode_number}" title="Log at date">📅</button>
-      </div>
+async function toggleSeason(showId, seasonNumber, show) {
+  const block = document.querySelector(`.season[data-season="${seasonNumber}"]`);
+  const container = document.getElementById(`season-eps-${seasonNumber}`);
+  const toggle = block?.querySelector('[data-season-toggle]');
+  if (!block || !container) return;
+
+  const open = block.classList.toggle('is-open');
+  toggle?.setAttribute('aria-expanded', String(open));
+
+  if (!open || container.dataset.loaded) return;
+
+  container.innerHTML = '<div class="loading"><span class="spinner"></span> Loading episodes…</div>';
+
+  try {
+    const season = await tmdb.getSeason(showId, seasonNumber);
+    container.dataset.loaded = '1';
+    await renderEpisodes(container, showId, seasonNumber, season.episodes || [], show);
+  } catch {
+    container.innerHTML = '<div class="loading" style="color:var(--danger)">Could not load this season.</div>';
+  }
+}
+
+/** Shared episode list renderer — the season page uses it too. */
+export async function renderEpisodes(container, showId, seasonNumber, episodes, show) {
+  const rows = [];
+
+  for (const episode of episodes) {
+    const [watched, episodeRating] = await Promise.all([
+      store.getEpisodeWatched(showId, seasonNumber, episode.episode_number),
+      store.getRating(showId, 'tv', seasonNumber, episode.episode_number),
+    ]);
+
+    const still = episode.still_path ? tmdb.IMG.stillCard(episode.still_path) : '';
+
+    rows.push(`<div class="ep ${watched ? 'is-watched' : ''}" data-ep-row="${episode.episode_number}">
+      <input type="checkbox" class="check" ${watched ? 'checked' : ''}
+             data-ep="${episode.episode_number}"
+             data-ep-title="${escapeHtml(episode.name || '')}"
+             aria-label="Mark ${episodeCode(seasonNumber, episode.episode_number)} as watched">
+      <span class="ep__num">${episodeCode(seasonNumber, episode.episode_number)}</span>
+      ${still ? `<img class="ep__still" src="${still}" alt="" loading="lazy" decoding="async">` : ''}
+      <a class="ep__title" href="#/episode/${showId}/${seasonNumber}/${episode.episode_number}">
+        ${escapeHtml(episode.name || `Episode ${episode.episode_number}`)}
+        <span class="ep__sub">${escapeHtml((episode.overview || '').slice(0, 96))}${(episode.overview || '').length > 96 ? '…' : ''}</span>
+      </a>
+      <span class="ep__star" id="ep-rating-${seasonNumber}-${episode.episode_number}">${ratingDisplay(episodeRating)}</span>
+      <span class="ep__when">
+        ${episode.runtime ? formatRuntime(episode.runtime) : ''}${episode.air_date ? `<br>${formatDate(episode.air_date)}` : ''}
+      </span>
+      <span class="ep__actions">
+        <button class="btn btn--sm btn--ghost btn--icon" data-rate-ep="${episode.episode_number}"
+                title="Rate">${icon('star')}</button>
+        <button class="btn btn--sm btn--ghost btn--icon" data-log-ep="${episode.episode_number}"
+                data-ep-title="${escapeHtml(episode.name || '')}" title="Log at a date">${icon('calendar')}</button>
+      </span>
     </div>`);
   }
-  container.innerHTML = epCards.join('');
 
-  container.querySelectorAll('.episode-row__check[data-ep]').forEach(cb=>{
-    cb.addEventListener('change', async ()=>{
-      const en=parseInt(cb.dataset.ep);
-      if(cb.checked){
-        const ep=episodes.find(e=>e.episode_number===en);
-        await store.addWatch({tmdbId:ep.id,mediaType:'episode',showTmdbId:showId,showTitle:show?.name||'',seasonNumber:sn,episodeNumber:en,title:ep?.name||'',posterPath:show?.poster_path||'',stillPath:ep.still_path||''});
-        showToast(`S${String(sn).padStart(2,'0')}E${String(en).padStart(2,'0')} watched`,'success');
-        await refreshRoute({ preserveScroll: true });
+  container.innerHTML = rows.join('');
+
+  const logEpisode = async (episodeNumber, title, watchedAt) => {
+    const episode = episodes.find(item => item.episode_number === episodeNumber);
+
+    await store.addWatch({
+      tmdbId: episode?.id || 0,
+      mediaType: 'episode',
+      showTmdbId: showId,
+      showTitle: show?.name || '',
+      seasonNumber,
+      episodeNumber,
+      title: title || episode?.name || '',
+      posterPath: show?.poster_path || '',
+      stillPath: episode?.still_path || '',
+      watchedAt,
+    });
+  };
+
+  container.querySelectorAll('.check[data-ep]').forEach(checkbox => {
+    checkbox.addEventListener('change', async () => {
+      const episodeNumber = Number(checkbox.dataset.ep);
+      checkbox.closest('.ep')?.classList.toggle('is-watched', checkbox.checked);
+
+      if (checkbox.checked) {
+        await logEpisode(episodeNumber, checkbox.dataset.epTitle);
+        showToast(`${episodeCode(seasonNumber, episodeNumber)} watched`, 'success', 1800);
       } else {
-        const hist = await store.getHistory();
-        const h=hist.find(e=>e.showTmdbId==showId&&e.seasonNumber===sn&&e.episodeNumber===en);
-        if(h) await store.removeWatch(h.id);
-        await refreshRoute({ preserveScroll: true });
+        const history = await store.getHistory();
+        const match = history.find(entry =>
+          entry.showTmdbId == showId
+          && entry.seasonNumber === seasonNumber
+          && entry.episodeNumber === episodeNumber);
+
+        if (match) await store.removeWatch(match.id);
+        showToast(`${episodeCode(seasonNumber, episodeNumber)} unwatched`, 'info', 1800);
       }
     });
   });
 
-  container.querySelectorAll('[data-log-ep]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const en=parseInt(btn.dataset.logEp);const ep=episodes.find(e=>e.episode_number===en);const now=new Date().toISOString().slice(0,16);
-      showModal(`Log S${String(sn).padStart(2,'0')}E${String(en).padStart(2,'0')}`,
-        `<div class="form-group"><label class="form-label">When?</label><input type="datetime-local" class="form-input" id="log-date" value="${now}"></div>`,
-        `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Log</button>`);
-      document.getElementById('mc')?.addEventListener('click',hideModal);
-      document.getElementById('ms')?.addEventListener('click', async ()=>{
-        const dt=document.getElementById('log-date')?.value;
-        await store.addWatch({tmdbId:ep.id,mediaType:'episode',showTmdbId:showId,showTitle:show?.name||'',seasonNumber:sn,episodeNumber:en,title:ep?.name||'',posterPath:show?.poster_path||'',stillPath:ep.still_path||'',watchedAt:dt?new Date(dt).toISOString():undefined});
-        hideModal();showToast('Logged!','success');await refreshRoute({ preserveScroll: true });
+  container.querySelectorAll('[data-log-ep]').forEach(button => {
+    button.addEventListener('click', () => {
+      const episodeNumber = Number(button.dataset.logEp);
+      const now = new Date();
+      const localNow = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+        .toISOString().slice(0, 16);
+
+      showModal(
+        `Log ${episodeCode(seasonNumber, episodeNumber)}`,
+        `<div class="btn-row" style="margin-bottom:18px">
+           <button class="btn btn--primary" data-log-now>${icon('play')} Watched just now</button>
+         </div>
+         <div class="field" style="margin:0">
+           <label class="label" for="log-date">Or pick the moment</label>
+           <input type="datetime-local" class="input" id="log-date" value="${localNow}">
+         </div>`,
+        `<button class="btn" data-modal-cancel>Cancel</button>
+         <button class="btn btn--primary" data-log-at>Log it</button>`
+      );
+
+      const finish = async watchedAt => {
+        await logEpisode(episodeNumber, button.dataset.epTitle, watchedAt);
+        hideModal();
+        showToast('Logged', 'success');
+        await refreshRoute({ preserveScroll: true });
+      };
+
+      document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
+      document.querySelector('[data-log-now]')?.addEventListener('click', () => finish(undefined));
+      document.querySelector('[data-log-at]')?.addEventListener('click', () => {
+        const value = document.getElementById('log-date')?.value;
+        finish(value ? new Date(value).toISOString() : undefined);
       });
     });
   });
 
-  container.querySelectorAll('[data-rate-ep]').forEach(btn=>{
-    btn.addEventListener('click', async ()=>{
-      const en=parseInt(btn.dataset.rateEp);const cur=await store.getRating(showId,'tv',sn,en);
-      showModal(`Rate S${sn}E${en}`,renderRating(cur,{id:'er'}),`<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
-      let sel=cur;initRating('er',v=>sel=v);
-      document.getElementById('mc')?.addEventListener('click',hideModal);
-      document.getElementById('ms')?.addEventListener('click', async ()=>{
-        if(sel) await store.setRating(showId,'tv',sel,sn,en);
-        hideModal();showToast(`Rated ${sel}/10`,'success');
-        const el = document.getElementById(`eprating-${sn}-${en}`);
-        if (el) el.innerHTML = ratingDisplay(sel);
+  container.querySelectorAll('[data-rate-ep]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const episodeNumber = Number(button.dataset.rateEp);
+      const current = await store.getRating(showId, 'tv', seasonNumber, episodeNumber);
+
+      showModal(
+        `Rate ${episodeCode(seasonNumber, episodeNumber)}`,
+        renderRating(current, { id: 'ep-rating' }),
+        `<button class="btn" data-modal-cancel>Cancel</button>
+         <button class="btn btn--primary" data-rating-save>Save</button>`
+      );
+
+      let selected = current;
+      initRating('ep-rating', value => { selected = value; });
+
+      document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
+      document.querySelector('[data-rating-save]')?.addEventListener('click', async () => {
+        await store.setRating(showId, 'tv', selected, seasonNumber, episodeNumber);
+        hideModal();
+
+        const label = document.getElementById(`ep-rating-${seasonNumber}-${episodeNumber}`);
+        if (label) label.innerHTML = ratingDisplay(selected);
+
+        showToast(selected ? `Rated ${selected}/10` : 'Rating cleared', 'success');
       });
     });
   });
