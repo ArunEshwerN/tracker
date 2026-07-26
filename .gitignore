@@ -1,11 +1,16 @@
+# Your library — never leaves this machine
 data/
 logs/
 backups/
+
+# Generated launcher icon
 whu.ico
 
-# Local dependencies and generated output
+# Dependencies and build output
 node_modules/
 dist/
-repomix-output.xml
+
+# Local tooling
 .claude/
+repomix-output.xml
 trakt-export*/

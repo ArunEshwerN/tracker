@@ -1,228 +1,334 @@
-import * as store from '../store.js';
-import * as api from '../api.js';
-import { formatDate, formatRuntime, escapeHtml, isWithinDays } from '../utils.js';
-import { showToast } from '../components/toast.js';
+import * as store from '../core/store.js';
+import * as tmdb from '../services/tmdb.js';
+import {
+  formatDate, formatRuntime, formatTime, escapeHtml, relativeDay, plural,
+} from '../core/utils.js';
+import { card, emptyState } from '../ui/card.js';
+import { showToast } from '../ui/toast.js';
+import { confirmModal } from '../ui/modal.js';
+import { icon } from '../ui/icons.js';
+import { enhance } from '../ui/motion.js';
 
-const DAYS_PER_PAGE = 14;
+const DAYS_PER_PAGE = 12;
 const ITEMS_PER_PAGE = 60;
-let currentPage = 1, filterType = 'all', searchQ = '', sortBy = 'date', sortDir = 'desc', showDividers = true;
+
+const state = {
+  page: 1,
+  type: 'all',
+  query: '',
+  sort: 'date',
+  direction: 'desc',
+  grouped: true,
+};
 
 export async function render() {
+  const history = await store.getHistory();
+
   return `<div class="page">
-    <h1 class="page-title">History</h1>
-    <div class="filters-bar">
-      <input type="text" class="form-input" id="h-search" placeholder="Search…" style="width:200px">
-      <select class="form-select" id="h-type"><option value="all">All</option><option value="movie">Movies</option><option value="episode">Episodes</option></select>
-      <select class="form-select" id="h-sort"><option value="date">Last Watched</option><option value="rating">Rating</option></select>
-      <select class="form-select" id="h-dir"><option value="desc">Newest First</option><option value="asc">Oldest First</option></select>
-      <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-sec);margin-left:auto;cursor:pointer">
-        <input type="checkbox" id="h-dividers" checked style="accent-color:var(--accent)"> Day Dividers
+    <div class="page-head" data-reveal>
+      <div>
+        <h1 class="page-title">Watch <em>history</em></h1>
+        <p class="page-sub">Every play, in order. ${plural(history.length, 'entry', 'entries')} logged.</p>
+      </div>
+    </div>
+
+    <div class="toolbar" data-reveal>
+      <input type="search" class="input toolbar__grow" id="h-search"
+             placeholder="Search titles…" aria-label="Search history">
+      <select class="select" id="h-type" aria-label="Media type">
+        <option value="all">Everything</option>
+        <option value="movie">Films only</option>
+        <option value="episode">Episodes only</option>
+      </select>
+      <select class="select" id="h-sort" aria-label="Sort by">
+        <option value="date">By date</option>
+        <option value="rating">By rating</option>
+      </select>
+      <select class="select" id="h-dir" aria-label="Direction">
+        <option value="desc">Newest first</option>
+        <option value="asc">Oldest first</option>
+      </select>
+      <label class="switch toolbar__spacer">
+        <input type="checkbox" id="h-grouped" checked>
+        <span class="switch__track"></span>
+        <span>Group by day</span>
       </label>
     </div>
+
     <div id="h-list"></div>
-    <div id="h-pagination" class="pagination"></div>
+    <div id="h-pager" class="pager"></div>
   </div>`;
 }
 
 export function init() {
-  currentPage = 1; filterType = 'all'; searchQ = ''; sortBy = 'date'; sortDir = 'desc'; showDividers = true;
-  syncSortDirectionLabels();
-  renderList();
-  document.getElementById('h-search')?.addEventListener('input', e => { searchQ = e.target.value.trim().toLowerCase(); currentPage = 1; renderList(); });
-  document.getElementById('h-type')?.addEventListener('change', e => { filterType = e.target.value; currentPage = 1; renderList(); });
-  document.getElementById('h-sort')?.addEventListener('change', e => { sortBy = e.target.value; currentPage = 1; syncSortDirectionLabels(); renderList(); });
-  document.getElementById('h-dir')?.addEventListener('change', e => { sortDir = e.target.value; currentPage = 1; renderList(); });
-  document.getElementById('h-dividers')?.addEventListener('change', e => { showDividers = e.target.checked; renderList(); });
+  Object.assign(state, {
+    page: 1, type: 'all', query: '', sort: 'date', direction: 'desc', grouped: true,
+  });
+
+  syncDirectionLabels();
+  paint();
+
+  document.getElementById('h-search')?.addEventListener('input', event => {
+    state.query = event.target.value.trim().toLowerCase();
+    state.page = 1;
+    paint();
+  });
+
+  document.getElementById('h-type')?.addEventListener('change', event => {
+    state.type = event.target.value;
+    state.page = 1;
+    paint();
+  });
+
+  document.getElementById('h-sort')?.addEventListener('change', event => {
+    state.sort = event.target.value;
+    state.page = 1;
+    syncDirectionLabels();
+    paint();
+  });
+
+  document.getElementById('h-dir')?.addEventListener('change', event => {
+    state.direction = event.target.value;
+    state.page = 1;
+    paint();
+  });
+
+  document.getElementById('h-grouped')?.addEventListener('change', event => {
+    state.grouped = event.target.checked;
+    state.page = 1;
+    paint();
+  });
 }
 
-async function getFiltered() {
+function syncDirectionLabels() {
+  const select = document.getElementById('h-dir');
+  if (!select) return;
+
+  const [descending, ascending] = select.options;
+  descending.textContent = state.sort === 'rating' ? 'Highest rated' : 'Newest first';
+  ascending.textContent = state.sort === 'rating' ? 'Lowest rated' : 'Oldest first';
+}
+
+async function filtered() {
   let items = await store.getHistory();
-  if (filterType !== 'all') items = items.filter(h => h.mediaType === filterType);
-  if (searchQ) items = items.filter(h => (h.title || h.showTitle || '').toLowerCase().includes(searchQ));
-  if (sortBy === 'rating') {
-    for (let i = 0; i < items.length; i++) {
-      const h = items[i];
-      const isEp = h.mediaType === 'episode';
-      const r = await store.getRating(isEp ? h.showTmdbId : h.tmdbId, isEp ? 'tv' : 'movie', isEp ? h.seasonNumber : null, isEp ? h.episodeNumber : null);
-      items[i] = { ...h, _rating: r || 0 };
-    }
-    items.sort((a, b) => {
-      if (sortDir === 'desc') return b._rating - a._rating || new Date(b.watchedAt) - new Date(a.watchedAt);
-      return a._rating - b._rating || new Date(a.watchedAt) - new Date(b.watchedAt);
-    });
-  } else {
-    items.sort((a, b) => sortDir === 'desc' ? new Date(b.watchedAt) - new Date(a.watchedAt) : new Date(a.watchedAt) - new Date(b.watchedAt));
+
+  if (state.type !== 'all') items = items.filter(entry => entry.mediaType === state.type);
+
+  if (state.query) {
+    items = items.filter(entry =>
+      `${entry.title || ''} ${entry.showTitle || ''}`.toLowerCase().includes(state.query));
   }
+
+  if (state.sort === 'rating') {
+    const scored = [];
+
+    for (const entry of items) {
+      const isEpisode = entry.mediaType === 'episode';
+
+      const rating = await store.getRating(
+        isEpisode ? entry.showTmdbId : entry.tmdbId,
+        isEpisode ? 'tv' : 'movie',
+        isEpisode ? entry.seasonNumber : null,
+        isEpisode ? entry.episodeNumber : null
+      );
+
+      scored.push({ ...entry, _rating: rating || 0 });
+    }
+
+    scored.sort((a, b) => state.direction === 'desc'
+      ? b._rating - a._rating || new Date(b.watchedAt) - new Date(a.watchedAt)
+      : a._rating - b._rating || new Date(a.watchedAt) - new Date(b.watchedAt));
+
+    return scored;
+  }
+
+  items.sort((a, b) => state.direction === 'desc'
+    ? new Date(b.watchedAt) - new Date(a.watchedAt)
+    : new Date(a.watchedAt) - new Date(b.watchedAt));
+
   return items;
 }
 
-function syncSortDirectionLabels() {
-  const dirSelect = document.getElementById('h-dir');
-  if (!dirSelect) return;
-  const descOption = dirSelect.querySelector('option[value="desc"]');
-  const ascOption = dirSelect.querySelector('option[value="asc"]');
-  if (!descOption || !ascOption) return;
-
-  if (sortBy === 'rating') {
-    descOption.textContent = 'Highest Rated';
-    ascOption.textContent = 'Lowest Rated';
-  } else {
-    descOption.textContent = 'Newest First';
-    ascOption.textContent = 'Oldest First';
-  }
-}
-
-function groupByDay(items) {
-  const days = {};
-  for (const h of items) {
-    const key = h.watchedAt?.slice(0, 10) || '1970-01-01';
-    if (!days[key]) days[key] = [];
-    days[key].push(h);
-  }
-  return Object.entries(days).sort((a, b) => sortDir === 'desc' ? b[0].localeCompare(a[0]) : a[0].localeCompare(b[0]));
-}
-
-function fmtDayLabel(dateStr) {
-  const d = new Date(dateStr + 'T12:00:00');
-  return d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-}
-
-function fmtTime(iso) {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
-    d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-}
-
-function getHistoryEntryRuntimeMinutes(entry, cached) {
-  if (entry.mediaType === 'episode') {
-    const hintedRuntime = Array.isArray(cached?.episode_run_time)
-      ? cached.episode_run_time.map(value => Number(value)).find(value => Number.isFinite(value) && value > 0)
-      : Number(cached?.last_episode_to_air?.runtime) || Number(cached?.next_episode_to_air?.runtime) || 0;
-    return hintedRuntime || 45;
-  }
-  return Number(cached?.runtime) || 120;
-}
-
-async function renderHistoryCard(entry) {
+async function buildCard(entry) {
   const isEpisode = entry.mediaType === 'episode';
-  const route = isEpisode ? `/episode/${entry.showTmdbId}/${entry.seasonNumber}/${entry.episodeNumber}` : `/movie/${entry.tmdbId}`;
-  const cacheKey = isEpisode ? entry.showTmdbId : entry.tmdbId;
-  const cacheType = isEpisode ? 'tv' : 'movie';
-  const cached = await store.getCached(cacheKey, cacheType);
+  const cached = await store.getCached(
+    isEpisode ? entry.showTmdbId : entry.tmdbId,
+    isEpisode ? 'tv' : 'movie'
+  );
+
   const display = await store.getHistoryEntryDisplay(entry, cached);
-  const rating = await store.getRating(isEpisode ? entry.showTmdbId : entry.tmdbId, isEpisode ? 'tv' : 'movie', isEpisode ? entry.seasonNumber : null, isEpisode ? entry.episodeNumber : null);
 
-  const title = isEpisode ? escapeHtml(display.detailLabel) : escapeHtml(display.itemTitle);
-  const subtitle = isEpisode ? escapeHtml(display.itemTitle) : (display.detailLabel ? escapeHtml(display.detailLabel) : '');
+  const rating = await store.getRating(
+    isEpisode ? entry.showTmdbId : entry.tmdbId,
+    isEpisode ? 'tv' : 'movie',
+    isEpisode ? entry.seasonNumber : null,
+    isEpisode ? entry.episodeNumber : null
+  );
 
-  let posterHtml = '';
-  let isLandscape = false;
+  let image = null;
+  let shape = 'portrait';
+
   if (isEpisode) {
-    isLandscape = true;
-    if (entry.stillPath) {
-      posterHtml = `<img src="${api.IMG.still(entry.stillPath)}">`;
-    } else if (cached?.backdrop_path) {
-      posterHtml = `<img src="${api.IMG.backdrop(cached.backdrop_path)}">`;
-    } else if (entry.posterPath) {
-      posterHtml = `<img src="${api.IMG.poster(entry.posterPath, 'w342')}">`;
-      isLandscape = false;
-    } else {
-      posterHtml = `<div class="no-poster" style="aspect-ratio:16/9;font-size:10px">${escapeHtml(entry.showTitle || '?')}</div>`;
-    }
+    if (entry.stillPath) { image = tmdb.IMG.stillCard(entry.stillPath); shape = 'landscape'; }
+    else if (cached?.poster_path) image = tmdb.IMG.posterCard(cached.poster_path);
+    else if (entry.posterPath) image = tmdb.IMG.posterCard(entry.posterPath);
   } else {
     const poster = cached?.poster_path || entry.posterPath;
-    if (poster) posterHtml = `<img src="${api.IMG.poster(poster, 'w342')}">`;
-    else posterHtml = `<div class="no-poster" style="aspect-ratio:2/3;font-size:10px">${escapeHtml(entry.title || '?')}</div>`;
+    if (poster) image = tmdb.IMG.posterCard(poster);
   }
 
+  const runtime = isEpisode
+    ? (Array.isArray(cached?.episode_run_time) && cached.episode_run_time[0]) || 45
+    : Number(cached?.runtime) || 120;
+
   return {
-    runtimeMinutes: getHistoryEntryRuntimeMinutes(entry, cached),
-    html: `<div class="history-card ${isLandscape ? 'history-card--landscape' : ''}" data-href="#${route}" data-watch-id="${entry.id}">
-      <div class="history-card__img ${isLandscape ? 'history-card__img--landscape' : 'history-card__img--portrait'}">
-        ${posterHtml}
-        ${rating ? `<span class="history-card__rating">★${rating}</span>` : ''}
-        <button class="history-card__remove" data-rm="${entry.id}" title="Remove">✕</button>
-      </div>
-      <div class="history-card__details">
-        <div class="history-card__title">${title}</div>
-        ${subtitle ? `<div class="history-card__badge">${subtitle}</div>` : ''}
-        <div class="history-card__time">${fmtTime(entry.watchedAt)}</div>
-      </div>
-    </div>`,
+    runtime,
+    html: card({
+      href: isEpisode
+        ? `#/episode/${entry.showTmdbId}/${entry.seasonNumber}/${entry.episodeNumber}`
+        : `#/movie/${entry.tmdbId}`,
+      image,
+      title: isEpisode ? display.detailLabel : display.itemTitle,
+      sub: isEpisode
+        ? `${escapeHtml(display.itemTitle)}<br><time>${formatTime(entry.watchedAt)}</time>`
+        : `<time>${formatDate(entry.watchedAt)} · ${formatTime(entry.watchedAt)}</time>`,
+      rating,
+      shape,
+      hover: true,
+      id: entry.id,
+      quick: [{ icon: 'trash', label: 'Remove this watch', action: 'remove', danger: true }],
+    }),
   };
 }
 
-async function renderList() {
-  const filtered = await getFiltered();
+async function paint() {
   const container = document.getElementById('h-list');
-  const pagEl = document.getElementById('h-pagination');
-  const useDayGroups = showDividers && sortBy === 'date';
+  const pager = document.getElementById('h-pager');
+  if (!container || !pager) return;
 
-  if (filtered.length === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-state__icon">📋</div><div class="empty-state__title">No history found</div></div>';
-    pagEl.innerHTML = '';
+  container.innerHTML = '<div class="loading"><span class="spinner"></span> Gathering your history…</div>';
+
+  const items = await filtered();
+  const useDays = state.grouped && state.sort === 'date';
+
+  if (items.length === 0) {
+    container.innerHTML = emptyState({
+      title: 'Nothing matches',
+      text: 'Try a different search, or widen the filters.',
+      iconName: 'search',
+    });
+    pager.innerHTML = '';
     return;
   }
 
   let totalPages = 1;
-  if (useDayGroups) {
-    const days = groupByDay(filtered);
-    totalPages = Math.ceil(days.length / DAYS_PER_PAGE) || 1;
-    if (currentPage > totalPages) currentPage = totalPages;
-    const pageDays = days.slice((currentPage - 1) * DAYS_PER_PAGE, currentPage * DAYS_PER_PAGE);
-    const dayBlocks = [];
 
-    for (const [dayKey, items] of pageDays) {
-      let dayMins = 0;
+  if (useDays) {
+    const days = groupByDay(items);
+    totalPages = Math.ceil(days.length / DAYS_PER_PAGE) || 1;
+    state.page = Math.min(state.page, totalPages);
+
+    const slice = days.slice((state.page - 1) * DAYS_PER_PAGE, state.page * DAYS_PER_PAGE);
+    const blocks = [];
+
+    for (const [dayKey, rows] of slice) {
+      let minutes = 0;
       const cards = [];
 
-      for (const entry of items) {
-        const card = await renderHistoryCard(entry);
-        dayMins += card.runtimeMinutes;
-        cards.push(card.html);
+      for (const entry of rows) {
+        const built = await buildCard(entry);
+        minutes += built.runtime;
+        cards.push(built.html);
       }
 
-      dayBlocks.push(`<div class="history-day">
-        <div class="history-day__divider">
-          <span class="history-day__date">${fmtDayLabel(dayKey)}</span>
-          <span class="history-day__runtime">${formatRuntime(dayMins)}</span>
+      blocks.push(`<section class="day" data-reveal>
+        <div class="day__head">
+          <h2 class="day__date">
+            ${dayLabel(dayKey)}<span class="day__rel">${relativeDay(`${dayKey}T12:00:00`)}</span>
+          </h2>
+          <div class="day__sum">
+            <span>${formatRuntime(minutes)}</span>
+            <span>${plural(rows.length, 'play')}</span>
+          </div>
         </div>
-        <div class="history-day__items">${cards.join('')}</div>
-      </div>`);
+        <div class="day__items">${cards.join('')}</div>
+      </section>`);
     }
 
     container.className = '';
-    container.innerHTML = dayBlocks.join('');
+    container.innerHTML = blocks.join('');
   } else {
-    totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
-    if (currentPage > totalPages) currentPage = totalPages;
-    const pageItems = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+    totalPages = Math.ceil(items.length / ITEMS_PER_PAGE) || 1;
+    state.page = Math.min(state.page, totalPages);
+
+    const slice = items.slice((state.page - 1) * ITEMS_PER_PAGE, state.page * ITEMS_PER_PAGE);
     const cards = [];
 
-    for (const entry of pageItems) {
-      const card = await renderHistoryCard(entry);
-      cards.push(card.html);
-    }
+    for (const entry of slice) cards.push((await buildCard(entry)).html);
 
-    container.className = 'history-grid';
+    container.className = 'grid';
     container.innerHTML = cards.join('');
   }
 
-  container.querySelectorAll('.history-card[data-href]').forEach(card => {
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', (e) => { if (!e.target.closest('[data-rm]')) location.hash = card.dataset.href.replace('#',''); });
-  });
-  container.querySelectorAll('[data-rm]').forEach(btn => {
-    btn.addEventListener('click', async (e) => { e.stopPropagation(); await store.removeWatch(btn.dataset.rm); showToast('Removed','success'); renderList(); });
-  });
+  bindRemoval(container);
+  enhance(container);
 
-  if (totalPages <= 1) { pagEl.innerHTML = ''; return; }
-  let pag = `<button class="pagination__btn" ${currentPage===1?'disabled':''} data-p="${currentPage-1}">‹ Prev</button>`;
-  pag += `<span style="font-size:13px;color:var(--text-sec);padding:0 8px">Page ${currentPage} of ${totalPages}</span>`;
-  pag += `<button class="pagination__btn" ${currentPage===totalPages?'disabled':''} data-p="${currentPage+1}">Next ›</button>`;
-  pagEl.innerHTML = pag;
-  pagEl.querySelectorAll('[data-p]').forEach(btn => {
-    btn.addEventListener('click', () => { currentPage = parseInt(btn.dataset.p); renderList(); window.scrollTo(0, 0); });
+  if (totalPages <= 1) { pager.innerHTML = ''; return; }
+
+  pager.innerHTML = `
+    <button class="btn btn--sm" ${state.page === 1 ? 'disabled' : ''} data-page="${state.page - 1}">
+      ${icon('chevLeft')} Newer
+    </button>
+    <span class="pager__info">Page ${state.page} of ${totalPages}</span>
+    <button class="btn btn--sm" ${state.page === totalPages ? 'disabled' : ''} data-page="${state.page + 1}">
+      Older ${icon('chevRight')}
+    </button>`;
+
+  pager.querySelectorAll('[data-page]').forEach(button => {
+    button.addEventListener('click', () => {
+      state.page = Number(button.dataset.page);
+      paint();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+function bindRemoval(container) {
+  container.querySelectorAll('[data-card-action="remove"]').forEach(button => {
+    button.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const ok = await confirmModal({
+        title: 'Remove this watch?',
+        message: 'It disappears from your history, stats and wraps.',
+        confirmLabel: 'Remove',
+        danger: true,
+      });
+
+      if (!ok) return;
+
+      await store.removeWatch(button.dataset.cardId);
+      showToast('Watch removed', 'info');
+      paint();
+    });
+  });
+}
+
+function groupByDay(items) {
+  const days = {};
+
+  for (const entry of items) {
+    const key = entry.watchedAt?.slice(0, 10) || '1970-01-01';
+    (days[key] = days[key] || []).push(entry);
+  }
+
+  return Object.entries(days).sort((a, b) =>
+    state.direction === 'desc' ? b[0].localeCompare(a[0]) : a[0].localeCompare(b[0]));
+}
+
+function dayLabel(dayKey) {
+  return new Date(`${dayKey}T12:00:00`).toLocaleDateString('en-US', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 }

@@ -1,4 +1,3 @@
 @echo off
-cd /d "%~dp0"
-
-start "" "%SystemRoot%\System32\wscript.exe" "%~dp0launch-whu.vbs"
+rem Convenience shim - the real launcher lives in scripts\
+call "%~dp0scripts\start.bat" %*

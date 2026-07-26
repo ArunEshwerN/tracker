@@ -1,64 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A cinematic, private, local-first film and television tracker">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080c">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <title>Watch History Ultimatum</title>
 
-  <meta
-    name="description"
-    content="Private local movie and television watch tracker"
-  >
-
-  <meta
-    name="theme-color"
-    content="#f5f2ec"
-  >
-
-  <!-- Apply the saved theme before the application renders. -->
+  <!-- Settle the theme before first paint so nothing flashes. -->
   <script>
     (() => {
       try {
-        const savedTheme = localStorage.getItem('whu_theme');
+        const saved = localStorage.getItem('whu_theme');
+        const system = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        const theme = saved === 'light' || saved === 'dark' ? saved : system;
 
-        document.documentElement.dataset.theme =
-          savedTheme === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', theme === 'dark' ? '#07080c' : '#f4f2ef');
       } catch {
-        document.documentElement.dataset.theme = 'light';
+        document.documentElement.dataset.theme = 'dark';
       }
     })();
   </script>
 
-  <title>Watch History Ultimatum</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
-    rel="stylesheet"
-  >
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap">
 
-  <link
-    rel="icon"
-    href="/whu-icon.svg"
-    type="image/svg+xml"
-  >
-
-  <link
-    rel="manifest"
-    href="/manifest.webmanifest"
-  >
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
 </head>
 
 <body>
   <div id="app"></div>
 
-  <script
-    type="module"
-    src="/src/main.js"
-  ></script>
+  <noscript>
+    <p style="padding:40px;font-family:system-ui">
+      Watch History Ultimatum needs JavaScript to run.
+    </p>
+  </noscript>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

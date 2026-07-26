@@ -1,10 +1,10 @@
 import { defineConfig } from 'vite';
-import dataSavePlugin from './vite-plugin-data-save.js';
+import whuServer from './server/index.js';
 
 export default defineConfig({
   root: '.',
   publicDir: 'public',
-  plugins: [dataSavePlugin()],
+  plugins: [whuServer()],
   server: {
     host: '127.0.0.1',
     port: 4173,
@@ -13,5 +13,6 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    target: 'es2022',
   },
 });

@@ -1,9 +1,9 @@
 /* Shared engine for the Monthly / Yearly review pages.
    Data shaping + render partials — both pages consume this. */
 
-import * as store from '../store.js';
-import * as api from '../api.js';
-import { escapeHtml, formatRuntimeLong } from '../utils.js';
+import * as store from '../core/store.js';
+import * as api from '../services/tmdb.js';
+import { escapeHtml, formatRuntimeLong } from '../core/utils.js';
 
 export const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',

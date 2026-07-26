@@ -1,233 +1,514 @@
-import * as store from '../store.js';
-import * as api from '../api.js';
-import { formatDate, formatRuntime, formatRuntimeLong, getYear, escapeHtml, isWithinDays } from '../utils.js';
-import { ratingDisplay } from '../components/rating.js';
-import { buildListItemDetail, getListItemMetaLabel } from '../list-items.js';
+import * as store from '../core/store.js';
+import * as tmdb from '../services/tmdb.js';
+import {
+  formatDate, formatRuntime, formatRuntimeSmart, getYear, escapeHtml,
+  isWithinDays, relativeDay, plural, greeting, episodeCode,
+} from '../core/utils.js';
+import { buildListItemDetail, getListItemMetaLabel } from '../core/list-items.js';
+import { card, rail, section, emptyState, stat, meter } from '../ui/card.js';
+import { icon } from '../ui/icons.js';
+import { applyArtAccent } from '../core/palette.js';
+import { showToast } from '../ui/toast.js';
+import { refreshRoute } from '../core/router.js';
 
-const GENRE_COLORS = {'Action':'#e53935','Adventure':'#ff7043','Animation':'#42a5f5','Comedy':'#66bb6a','Crime':'#78909c','Documentary':'#8d6e63','Drama':'#ab47bc','Family':'#26c6da','Fantasy':'#7e57c2','History':'#d4e157','Horror':'#ef5350','Music':'#ec407a','Mystery':'#5c6bc0','Romance':'#f06292','Science Fiction':'#29b6f6','Thriller':'#ffa726','War':'#8d6e63','Western':'#a1887f'};
-function gc(n){return GENRE_COLORS[n]||'#78909c';}
-function fmtDHM(m){const d=Math.floor(m/1440),h=Math.floor((m%1440)/60),mn=m%60;return `${d}d ${h}h ${mn}m`;}
-function fmtTime(iso){if(!iso)return '';const d=new Date(iso);return d.toLocaleDateString('en-US',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});}
+const GENRE_COLOURS = {
+  Action: '#ef4444', Adventure: '#f97316', Animation: '#38bdf8', Comedy: '#22c55e',
+  Crime: '#64748b', Documentary: '#a16207', Drama: '#a855f7', Family: '#06b6d4',
+  Fantasy: '#8b5cf6', History: '#84cc16', Horror: '#dc2626', Music: '#ec4899',
+  Mystery: '#6366f1', Romance: '#f472b6', 'Science Fiction': '#0ea5e9',
+  Thriller: '#f59e0b', War: '#78716c', Western: '#b45309', Kids: '#14b8a6',
+  Reality: '#fb7185', 'Sci-Fi & Fantasy': '#8b5cf6', 'Action & Adventure': '#ef4444',
+  'War & Politics': '#78716c', Talk: '#94a3b8', News: '#94a3b8', Soap: '#f472b6',
+};
 
-export async function render() {
-  const history = await store.getHistory();
-  const progress = await store.getAllProgress();
-  const lists = await store.getLists();
-  const watchlist = lists.find(l => l.isDefault);
+const colourFor = name => GENRE_COLOURS[name] || '#7c8794';
 
-  const movieW = history.filter(h => h.mediaType === 'movie');
-  const epW = history.filter(h => h.mediaType === 'episode');
-  const uniqueMovies = new Set(movieW.map(h => h.tmdbId)).size;
-  const uniqueShows = new Set(epW.map(h => h.showTmdbId).filter(Boolean)).size;
-  let movieMins = 0, epMins = 0;
-  for (const h of movieW) { const c = await store.getCached(h.tmdbId, 'movie'); movieMins += c?.runtime || 120; }
-  for (const h of epW) { epMins += 45; }
-
-  // Up Next — two-tier sort matching Progress page
-  const watchingEntries = Object.entries(progress).filter(([,p]) => p.status === 'watching');
-  
-  // Pre-compute tier data for sorting
-  const upNextCandidates = [];
-  for (const [sid] of watchingEntries) {
-    const numericShowId = parseInt(sid);
-let show = await store.getCached(numericShowId, 'tv');
-
-const shouldRefresh = !show || await store.isCacheStale(
-  numericShowId,
-  'tv',
-  24 * 60 * 60 * 1000
-);
-
-if (shouldRefresh) {
-  try {
-    const freshShow = await api.getTV(numericShowId);
-    await store.setCache(numericShowId, 'tv', freshShow);
-    show = freshShow;
-  } catch {
-    // Stale metadata is still better than no metadata.
-    if (!show) continue;
-  }
+function runtimeOf(entry, cached) {
+  if (entry.mediaType === 'movie') return Number(cached?.runtime) || 120;
+  const hint = Array.isArray(cached?.episode_run_time)
+    ? cached.episode_run_time.find(value => Number(value) > 0)
+    : null;
+  return Number(hint) || 45;
 }
 
-    const watched = await store.getShowWatchedEpisodes(sid);
-    const totalEps = show.number_of_episodes || 0;
-    const watchedCount = watched.length;
-    const isCompleted = totalEps > 0 && watchedCount > 0 && (watchedCount % totalEps === 0);
-    const lastWatch = history.find(h => h.showTmdbId == sid);
-    const lastTime = lastWatch ? new Date(lastWatch.watchedAt).getTime() : 0;
-    
-    // Determine next episode based on MOST RECENTLY WATCHED by TIME (not highest ep number)
-    // This correctly handles rewatches — if rewatching from S01, last-by-time is the rewatch position
-    let nextEp = null;
-    if (watched.length === 0) { nextEp = { sn: 1, en: 1 }; }
-    else {
-      // Find the most recently watched episode by time from history (already sorted newest-first)
-      const lastByTime = history.find(h => h.showTmdbId == sid && h.mediaType === 'episode');
-      const lastSn = lastByTime?.seasonNumber;
-      const lastEn = lastByTime?.episodeNumber;
-      if (lastSn != null && lastEn != null) {
-        const curS = show.seasons?.find(s => s.season_number === lastSn);
-        if (curS && lastEn < curS.episode_count) {
-          nextEp = { sn: lastSn, en: lastEn + 1 };
-        } else {
-          // End of season — try next season
-          const nxt = show.seasons?.find(s => s.season_number === lastSn + 1 && s.episode_count > 0);
-          if (nxt) nextEp = { sn: nxt.season_number, en: 1 };
-          // else: end of show — no next ep (unless completed, handled below)
-        }
+/* ---------- up next ---------- */
+
+async function buildUpNext(progressMap, history) {
+  const candidates = [];
+
+  for (const [showId, entry] of Object.entries(progressMap)) {
+    if (entry.status !== 'watching') continue;
+
+    const id = parseInt(showId, 10);
+    let show = await store.getCached(id, 'tv');
+
+    if (!show || await store.isCacheStale(id, 'tv', 24 * 60 * 60 * 1000)) {
+      try {
+        show = await tmdb.getTV(id);
+        await store.setCache(id, 'tv', show);
+      } catch {
+        if (!show) continue;
       }
     }
-    // For shows at end with no next ep: wrap around to S1E1 for rewatch
-    if (!nextEp && watched.length > 0) nextEp = { sn: 1, en: 1 };
-    if (!nextEp) continue;
-    
-    upNextCandidates.push({ show, ...nextEp, isCompleted, lastTime });
+
+    const watched = await store.getShowWatchedEpisodes(id);
+    const totalEpisodes = show.number_of_episodes || 0;
+    const complete = totalEpisodes > 0 && watched.length > 0 && watched.length % totalEpisodes === 0;
+
+    const lastByTime = history.find(row => row.showTmdbId == id && row.mediaType === 'episode');
+    const lastTime = lastByTime ? new Date(lastByTime.watchedAt).getTime() : 0;
+
+    let next = null;
+
+    if (watched.length === 0) {
+      next = { sn: 1, en: 1 };
+    } else if (lastByTime?.seasonNumber != null && lastByTime?.episodeNumber != null) {
+      const currentSeason = show.seasons?.find(item => item.season_number === lastByTime.seasonNumber);
+
+      if (currentSeason && lastByTime.episodeNumber < currentSeason.episode_count) {
+        next = { sn: lastByTime.seasonNumber, en: lastByTime.episodeNumber + 1 };
+      } else {
+        const following = show.seasons?.find(item =>
+          item.season_number === lastByTime.seasonNumber + 1 && item.episode_count > 0);
+        if (following) next = { sn: following.season_number, en: 1 };
+      }
+    }
+
+    // Finished the run? Offer a rewatch from the top.
+    if (!next && watched.length > 0) next = { sn: 1, en: 1 };
+    if (!next) continue;
+
+    candidates.push({
+      show,
+      ...next,
+      complete,
+      lastTime,
+      watchedCount: watched.length,
+      totalEpisodes,
+    });
   }
-  
-  // Sort: in-progress first, then completed; within each tier by last played
-  upNextCandidates.sort((a, b) => {
-    if (a.isCompleted !== b.isCompleted) return a.isCompleted ? 1 : -1;
-    return b.lastTime - a.lastTime;
-  });
-  
-  const upNext = upNextCandidates.slice(0, 5);
-  // Fetch episode names for Up Next
-  for (const u of upNext) {
-    try { const season = await api.getSeason(u.show.id, u.sn); const ep = season.episodes?.find(e => e.episode_number === u.en); u.epName = ep?.name || ''; } catch { u.epName = ''; }
-  }
 
-  // Upcoming
-  const upcoming = [];
-  for (const [sid] of watchingEntries) {
-    const show = await store.getCached(parseInt(sid), 'tv');
-    if (!show?.next_episode_to_air) continue;
-    if (new Date(show.next_episode_to_air.air_date) > new Date()) upcoming.push({ show, ep: show.next_episode_to_air });
-  }
-  upcoming.sort((a,b) => new Date(a.ep.air_date) - new Date(b.ep.air_date));
+  candidates.sort((a, b) =>
+    (a.complete === b.complete ? 0 : a.complete ? 1 : -1) || b.lastTime - a.lastTime);
 
-  // Last 30 days
-  const last30w = history.filter(h => isWithinDays(h.watchedAt, 30));
-  const l30m = last30w.filter(h => h.mediaType === 'movie').length;
-  const l30e = last30w.filter(h => h.mediaType === 'episode').length;
-  let l30mins = 0; last30w.forEach(h => { l30mins += h.mediaType === 'movie' ? 120 : 45; });
-  const dailyData = [];
-  for (let i = 29; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate()-i); const ds = d.toISOString().slice(0,10); const dw = history.filter(h => h.watchedAt?.slice(0,10)===ds); let mins=0; dw.forEach(h=>{mins+=h.mediaType==='movie'?120:45;}); const dayMovies=dw.filter(h=>h.mediaType==='movie').length; const dayEps=dw.filter(h=>h.mediaType==='episode').length; const dayShows=new Set(dw.filter(h=>h.mediaType==='episode').map(h=>h.showTmdbId).filter(Boolean)).size; dailyData.push({date:ds,movies:dayMovies,episodes:dayEps,shows:dayShows,mins,label:d.toLocaleDateString('en-US',{day:'numeric'})}); }
-  const maxMins = Math.max(...dailyData.map(d=>d.mins), 1);
+  const top = candidates.slice(0, 6);
 
-  // Genre breakdown
-  const genreCounts = {};
-  for (const h of last30w) { const cK=h.mediaType==='episode'?h.showTmdbId:h.tmdbId; const cT=h.mediaType==='episode'?'tv':'movie'; const cached=await store.getCached(cK,cT); if(cached?.genres) cached.genres.forEach(g=>{if(!genreCounts[g.name])genreCounts[g.name]={name:g.name,movies:0,episodes:0,shows:new Set()};if(h.mediaType==='movie')genreCounts[g.name].movies++;else{genreCounts[g.name].episodes++;genreCounts[g.name].shows.add(h.showTmdbId);}}); }
-  const genres = Object.values(genreCounts).map(g=>({...g,shows:g.shows?.size||0,total:g.movies+g.episodes})).sort((a,b)=>b.total-a.total).slice(0,10);
-  const maxGenre = genres[0]?.total || 1;
+  await Promise.all(top.map(async item => {
+    try {
+      const season = await tmdb.getSeason(item.show.id, item.sn);
+      const episode = season.episodes?.find(row => row.episode_number === item.en);
 
-  const wlItems = watchlist?.items?.slice(0, 10) || [];
-  const recent = history.slice(0, 10);
+      item.episodeName = episode?.name || '';
+      item.still = episode?.still_path ? tmdb.IMG.still(episode.still_path, 'original') : '';
+      item.overview = episode?.overview || '';
+      item.episodeId = episode?.id || 0;
+      item.stillPath = episode?.still_path || '';
+    } catch {
+      item.episodeName = '';
+    }
+  }));
+
+  return top;
+}
+
+export async function render() {
+  const [history, progressMap, lists] = await Promise.all([
+    store.getHistory(),
+    store.getAllProgress(),
+    store.getLists(),
+  ]);
 
   if (history.length === 0) {
-    return `<div class="page"><div class="empty-state" style="padding:80px 20px"><div class="empty-state__icon">🎬</div><div class="empty-state__title">Welcome to Watch History Ultimatum</div><div class="empty-state__text">Search for a movie or TV show above to start tracking, or import your data from Trakt.</div><a href="#/settings" class="btn btn--primary" style="margin-top:12px">Import from Trakt →</a></div></div>`;
+    return `<div class="page"><div class="main" style="padding-top:60px">${emptyState({
+      title: 'Your projection room is empty',
+      iconName: 'film',
+      text: 'Search for a film or show with <kbd class="kbd">Ctrl K</kbd>, browse Discover, ' +
+        'or bring your history over from Trakt, IMDb or Letterboxd.',
+      action: `<div class="btn-row" style="justify-content:center;margin-top:8px">
+        <a class="btn btn--primary btn--lg" href="#/discover">${icon('compass')} Explore Discover</a>
+        <a class="btn btn--lg" href="#/settings">${icon('upload')} Import my history</a>
+      </div>`,
+    })}</div></div>`;
   }
 
-  // Helper: poster card with details below + rating badge
-  function posterCard(href, imgHtml, title, sub, rating, landscape = false) {
-    return `<a href="${href}" class="poster-scroll__card ${landscape?'poster-scroll__card--landscape':''}">
-      ${imgHtml}
-      ${rating ? `<span class="poster-scroll__rating">★${rating}</span>` : ''}
-      <div class="poster-scroll__overlay"><div class="poster-scroll__title">${title}</div><div class="poster-scroll__sub">${sub}</div></div>
-    </a>`;
+  const watchlist = lists.find(list => list.isDefault);
+  const movieWatches = history.filter(entry => entry.mediaType === 'movie');
+  const episodeWatches = history.filter(entry => entry.mediaType === 'episode');
+
+  let movieMinutes = 0;
+  for (const entry of movieWatches) {
+    const cached = await store.getCached(entry.tmdbId, 'movie');
+    movieMinutes += runtimeOf(entry, cached);
   }
+
+  let episodeMinutes = 0;
+  for (const entry of episodeWatches) {
+    const cached = await store.getCached(entry.showTmdbId, 'tv');
+    episodeMinutes += runtimeOf(entry, cached);
+  }
+
+  const upNext = await buildUpNext(progressMap, history);
+
+  /* ---------- marquee ---------- */
+  const marqueeItems = upNext
+    .filter(item => item.still || item.show.backdrop_path)
+    .slice(0, 5);
+
+  const marquee = marqueeItems.length > 0 ? `
+    <div class="marquee" data-marquee>
+      ${marqueeItems.map((item, index) => `
+        <div class="marquee__slide ${index === 0 ? 'is-live' : ''}"
+             style="background-image:url('${item.still || tmdb.IMG.backdropFull(item.show.backdrop_path)}')"></div>`).join('')}
+      <div class="marquee__scrim"></div>
+      <div class="marquee__inner">
+        ${marqueeItems.map((item, index) => `
+          <div data-marquee-pane ${index === 0 ? '' : 'hidden'}>
+            <div class="kicker marquee__kicker">${item.complete ? 'Ready for a rewatch' : 'Continue watching'}</div>
+            <h1 class="marquee__title">${escapeHtml(item.show.name)}</h1>
+            <p class="marquee__sub">
+              <b>${episodeCode(item.sn, item.en)}</b>
+              ${item.episodeName ? ` · ${escapeHtml(item.episodeName)}` : ''}
+              ${item.totalEpisodes ? ` · ${item.watchedCount}/${item.totalEpisodes} watched` : ''}
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary btn--lg" href="#/episode/${item.show.id}/${item.sn}/${item.en}">
+                ${icon('play')} Open episode
+              </a>
+              <button class="btn btn--lg" data-quick-log="${item.show.id}|${item.sn}|${item.en}">
+                ${icon('check')} Mark watched
+              </button>
+              <a class="btn btn--lg btn--ghost" href="#/show/${item.show.id}">Series page</a>
+            </div>
+          </div>`).join('')}
+        <div class="marquee__dots">
+          ${marqueeItems.map((_, index) =>
+            `<button type="button" class="marquee__dot ${index === 0 ? 'is-live' : ''}"
+                     aria-label="Slide ${index + 1}"></button>`).join('')}
+        </div>
+      </div>
+    </div>` : '';
+
+  /* ---------- headline numbers ---------- */
+  const last7 = history.filter(entry => isWithinDays(entry.watchedAt, 7));
+  const last30 = history.filter(entry => isWithinDays(entry.watchedAt, 30));
+
+  let last30Minutes = 0;
+  for (const entry of last30) {
+    const cached = entry.mediaType === 'movie'
+      ? await store.getCached(entry.tmdbId, 'movie')
+      : await store.getCached(entry.showTmdbId, 'tv');
+    last30Minutes += runtimeOf(entry, cached);
+  }
+
+  const stats = `
+    <div class="stat-grid">
+      ${stat({
+        label: 'Total screen time',
+        value: formatRuntimeSmart(movieMinutes + episodeMinutes),
+        sub: `${plural(history.length, 'play')} logged all time`,
+        tone: 'accent',
+      })}
+      ${stat({
+        label: 'Films',
+        value: formatRuntimeSmart(movieMinutes),
+        sub: `${new Set(movieWatches.map(entry => entry.tmdbId)).size} unique · ${plural(movieWatches.length, 'play')}`,
+        tone: 'sky',
+      })}
+      ${stat({
+        label: 'Television',
+        value: formatRuntimeSmart(episodeMinutes),
+        sub: `${plural(episodeWatches.length, 'episode')} across ${new Set(episodeWatches.map(e => e.showTmdbId).filter(Boolean)).size} shows`,
+        tone: 'iris',
+      })}
+      ${stat({
+        label: 'Last 7 days',
+        count: last7.length,
+        value: last7.length,
+        sub: `${formatRuntime(last30Minutes)} in the last 30 days`,
+        tone: 'mint',
+      })}
+    </div>`;
+
+  /* ---------- up next cards ---------- */
+  const upNextCards = upNext.map(item => `
+    <article class="up-next" data-reveal>
+      <a class="up-next__still" href="#/episode/${item.show.id}/${item.sn}/${item.en}">
+        ${item.still || item.show.backdrop_path
+          ? `<img src="${item.still || tmdb.IMG.backdropCard(item.show.backdrop_path)}" alt="" loading="lazy">`
+          : `<div class="noart">${escapeHtml(item.show.name)}</div>`}
+      </a>
+      <div class="up-next__body">
+        <a class="up-next__show" href="#/show/${item.show.id}">${escapeHtml(item.show.name)}</a>
+        <span class="up-next__code">${episodeCode(item.sn, item.en)}</span>
+        <a class="up-next__ep" href="#/episode/${item.show.id}/${item.sn}/${item.en}">
+          ${escapeHtml(item.episodeName || `Episode ${item.en}`)}
+        </a>
+        ${item.totalEpisodes ? meter(Math.round((item.watchedCount / item.totalEpisodes) * 100), { tone: 'mint', slim: true }) : ''}
+        <div class="up-next__foot">
+          <button class="btn btn--sm btn--primary" data-quick-log="${item.show.id}|${item.sn}|${item.en}">
+            ${icon('check')} Watched
+          </button>
+          <span class="muted" style="font-size:12px">
+            ${item.totalEpisodes ? `${item.watchedCount}/${item.totalEpisodes} episodes` : ''}
+          </span>
+        </div>
+      </div>
+    </article>`).join('');
+
+  /* ---------- upcoming ---------- */
+  const upcoming = [];
+  for (const [showId, entry] of Object.entries(progressMap)) {
+    if (entry.status !== 'watching') continue;
+
+    const show = await store.getCached(parseInt(showId, 10), 'tv');
+    const next = show?.next_episode_to_air;
+
+    if (next && new Date(next.air_date) > new Date()) upcoming.push({ show, episode: next });
+  }
+  upcoming.sort((a, b) => new Date(a.episode.air_date) - new Date(b.episode.air_date));
+
+  const upcomingCards = upcoming.slice(0, 14).map(item => card({
+    href: `#/show/${item.show.id}`,
+    image: item.show.backdrop_path ? tmdb.IMG.backdropCard(item.show.backdrop_path) : null,
+    title: item.show.name,
+    sub: `${episodeCode(item.episode.season_number, item.episode.episode_number)} · ${relativeDay(item.episode.air_date)}`,
+    badge: formatDate(item.episode.air_date),
+    shape: 'landscape',
+  })).join('');
+
+  /* ---------- watchlist ---------- */
+  const watchlistCards = [];
+  for (const item of (watchlist?.items || []).slice(0, 16)) {
+    const detail = await buildListItemDetail(item);
+
+    watchlistCards.push(card({
+      href: `#${detail.route}`,
+      image: detail.poster,
+      title: detail.title,
+      sub: getListItemMetaLabel(detail),
+      rating: detail.rating,
+      shape: detail.isLandscape ? 'landscape' : 'portrait',
+      hover: true,
+    }));
+  }
+
+  /* ---------- recently watched ---------- */
+  const recentCards = [];
+  for (const entry of history.slice(0, 16)) {
+    const isEpisode = entry.mediaType === 'episode';
+    const cached = await store.getCached(isEpisode ? entry.showTmdbId : entry.tmdbId, isEpisode ? 'tv' : 'movie');
+    const display = await store.getHistoryEntryDisplay(entry, cached);
+
+    const rating = await store.getRating(
+      isEpisode ? entry.showTmdbId : entry.tmdbId,
+      isEpisode ? 'tv' : 'movie',
+      isEpisode ? entry.seasonNumber : null,
+      isEpisode ? entry.episodeNumber : null
+    );
+
+    const image = isEpisode
+      ? (entry.stillPath ? tmdb.IMG.stillCard(entry.stillPath)
+        : cached?.poster_path ? tmdb.IMG.posterCard(cached.poster_path) : null)
+      : (cached?.poster_path ? tmdb.IMG.posterCard(cached.poster_path)
+        : entry.posterPath ? tmdb.IMG.posterCard(entry.posterPath) : null);
+
+    recentCards.push(card({
+      href: isEpisode
+        ? `#/episode/${entry.showTmdbId}/${entry.seasonNumber}/${entry.episodeNumber}`
+        : `#/movie/${entry.tmdbId}`,
+      image,
+      title: display.itemTitle,
+      sub: `${display.detailLabel ? `${escapeHtml(display.detailLabel)} · ` : ''}${relativeDay(entry.watchedAt)}`,
+      rating,
+      shape: isEpisode && entry.stillPath ? 'landscape' : 'portrait',
+      hover: true,
+    }));
+  }
+
+  /* ---------- 30-day rhythm + genres ---------- */
+  const daily = [];
+  for (let offset = 29; offset >= 0; offset--) {
+    const day = new Date();
+    day.setDate(day.getDate() - offset);
+
+    const key = day.toISOString().slice(0, 10);
+    const rows = history.filter(entry => entry.watchedAt?.slice(0, 10) === key);
+
+    let minutes = 0;
+    for (const entry of rows) {
+      const cached = entry.mediaType === 'movie'
+        ? await store.getCached(entry.tmdbId, 'movie')
+        : await store.getCached(entry.showTmdbId, 'tv');
+      minutes += runtimeOf(entry, cached);
+    }
+
+    daily.push({
+      key,
+      minutes,
+      movies: rows.filter(entry => entry.mediaType === 'movie').length,
+      episodes: rows.filter(entry => entry.mediaType === 'episode').length,
+      label: day.toLocaleDateString('en-US', { day: 'numeric' }),
+    });
+  }
+
+  const peak = Math.max(...daily.map(day => day.minutes), 1);
+
+  const genreTally = {};
+  for (const entry of last30) {
+    const cached = entry.mediaType === 'episode'
+      ? await store.getCached(entry.showTmdbId, 'tv')
+      : await store.getCached(entry.tmdbId, 'movie');
+
+    for (const genre of cached?.genres || []) {
+      genreTally[genre.name] = (genreTally[genre.name] || 0) + 1;
+    }
+  }
+
+  const genres = Object.entries(genreTally)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8);
+
+  const genreMax = genres[0]?.count || 1;
+
+  /* ---------- trending ---------- */
+  let trendingCards = '';
+  try {
+    const trending = await tmdb.getTrending('all', 'week');
+
+    trendingCards = trending
+      .filter(item => item.media_type !== 'person' && item.poster_path)
+      .slice(0, 16)
+      .map(item => card({
+        href: item.media_type === 'movie' ? `#/movie/${item.id}` : `#/show/${item.id}`,
+        image: tmdb.IMG.posterCard(item.poster_path),
+        title: item.title || item.name,
+        sub: `${getYear(item.release_date || item.first_air_date)} · ★ ${item.vote_average?.toFixed(1) || '—'}`,
+        blurb: item.overview,
+        hover: true,
+      })).join('');
+  } catch { /* offline is fine, the shelf just disappears */ }
 
   return `<div class="page">
-    <div class="stats-row">
-      <div class="stat-card stat-card--accent"><div class="stat-card__label">Movies</div><div class="stat-card__value">${fmtDHM(movieMins)}</div><div class="stat-card__sub">${uniqueMovies} movies (${movieW.length} plays)</div></div>
-      <div class="stat-card stat-card--purple"><div class="stat-card__label">TV Shows</div><div class="stat-card__value">${fmtDHM(epMins)}</div><div class="stat-card__sub">${epW.length} episodes (${epW.length} plays of ${uniqueShows} shows)</div></div>
-      <div class="stat-card stat-card--blue"><div class="stat-card__label">Total Watch Time</div><div class="stat-card__value">${fmtDHM(movieMins+epMins)}</div><div class="stat-card__sub">${formatRuntimeLong(movieMins+epMins).days} days</div></div>
+    ${marquee}
+
+    <div class="greeting" data-reveal>
+      <div class="greeting__hi">${greeting()}.</div>
+      <div class="greeting__line">
+        ${last7.length > 0
+          ? `You logged <b>${plural(last7.length, 'watch', 'watches')}</b> this week —
+             ${plural(last7.filter(e => e.mediaType === 'movie').length, 'film')} and
+             ${plural(last7.filter(e => e.mediaType === 'episode').length, 'episode')}.`
+          : 'Nothing logged this week yet. Something is waiting below.'}
+      </div>
     </div>
 
-    ${upNext.length > 0 ? `<div class="section">
-      <div class="section__header"><div class="section__title">Up Next</div><a href="#/progress" class="btn btn--sm btn--ghost">View all →</a></div>
-        <div class="poster-scroll">${await (async()=>{ const cards=[]; for(const u of upNext){
-          const bg = u.show.backdrop_path ? api.IMG.backdrop(u.show.backdrop_path) : null;
-          const img = bg ? `<img src="${bg}" alt="${escapeHtml(u.show.name)}">` : (u.show.poster_path ? `<img src="${api.IMG.poster(u.show.poster_path)}">` : '<div class="no-poster" style="aspect-ratio:16/9">?</div>');
-          const r = await store.getRating(u.show.id, 'tv');
-          const yr = getYear(u.show.first_air_date);
-          const endYr = u.show.status === 'Ended' ? getYear(u.show.last_air_date) : '';
-          const showLabel = `${escapeHtml(u.show.name)} (${yr}${endYr?'\u2013'+endYr:'\u2013'})`;
-          cards.push(posterCard(`#/episode/${u.show.id}/${u.sn}/${u.en}`, img, showLabel, `${u.sn}x${String(u.en).padStart(2,'0')} ${escapeHtml(u.epName||'')}`, r, !!bg));
-        } return cards.join('');})()}</div>
-    </div>` : ''}
+    ${stats}
 
-    ${upcoming.length > 0 ? `<div class="section">
-      <div class="section__header"><div class="section__title">Upcoming Schedule</div></div>
-      <div class="show-more-wrap ${upcoming.length>4?'collapsed':''}" id="upcoming-wrap">
-        <div class="poster-scroll">${upcoming.map(u => {
-          const bg = u.show.backdrop_path ? api.IMG.backdrop(u.show.backdrop_path) : null;
-          const img = bg ? `<img src="${bg}">` : '<div class="no-poster" style="aspect-ratio:16/9">?</div>';
-          const yr = getYear(u.show.first_air_date);
-          const endYr = u.show.status === 'Ended' ? getYear(u.show.last_air_date) : '';
-          const showLabel = `${escapeHtml(u.show.name)} (${yr}${endYr?'\u2013'+endYr:'\u2013'})`;
-          const epLabel = u.ep.name ? `${u.ep.season_number}x${String(u.ep.episode_number).padStart(2,'0')} ${escapeHtml(u.ep.name)}` : `S${String(u.ep.season_number).padStart(2,'0')}E${String(u.ep.episode_number).padStart(2,'0')}`;
-          return posterCard(`#/show/${u.show.id}`, img, showLabel, `${epLabel} · ${formatDate(u.ep.air_date)}`, null, true);
-        }).join('')}</div>
-      </div>${upcoming.length>4?'<button class="show-more-btn" data-toggle="upcoming-wrap">Show more</button>':''}
-    </div>` : ''}
+    ${upNextCards ? section({
+      title: 'Continue watching',
+      count: upNext.length,
+      link: '#/progress',
+      linkLabel: 'All progress',
+      body: `<div class="grid grid--upnext">${upNextCards}</div>`,
+    }) : ''}
 
-    ${wlItems.length > 0 ? `<div class="section">
-      <div class="section__header"><div class="section__title">Watchlist</div><a href="#/lists/${watchlist.id}" class="btn btn--sm btn--ghost">View all (${watchlist.items.length}) →</a></div>
-      <div class="poster-scroll">${await (async()=>{ const cards=[]; for(const item of wlItems){
-        const detail = await buildListItemDetail(item);
-        const img = detail.poster ? `<img src="${detail.poster}">` : `<div class="no-poster" style="aspect-ratio:${detail.isLandscape ? '16/9' : '2/3'}">${escapeHtml(detail.title)}</div>`;
-        cards.push(posterCard(`#${detail.route}`, img, escapeHtml(detail.title), escapeHtml(getListItemMetaLabel(detail)), detail.rating, detail.isLandscape));
-      } return cards.join('');})()}</div>
-    </div>` : ''}
+    ${upcomingCards ? section({
+      title: 'Coming soon',
+      count: upcoming.length,
+      body: rail(upcomingCards),
+    }) : ''}
 
-    <div class="section">
-      <div class="section__header"><div class="section__title">Last 30 Days</div></div>
-      <div class="dash-summary"><strong>${formatRuntime(l30mins)}</strong> watched — <strong>${l30e}</strong> episodes — <strong>${l30m}</strong> movies</div>
-      <div class="bar-chart">${dailyData.map(d=>{const h=d.mins>0?Math.max(4,(d.mins/maxMins)*100):0;return `<div class="bar-chart__col" style="height:${h}%" data-tip="${d.date} · ${formatRuntime(d.mins)} · ${d.movies} movies · ${d.episodes} episodes · ${d.shows} shows"></div>`;}).join('')}</div>
-      <div class="bar-chart__labels">${dailyData.filter((_,i)=>i%5===0||i===29).map(d=>`<span>${d.label}</span>`).join('')}</div>
-      ${genres.length>0?`<div style="margin-top:20px"><div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text-sec)">Genre Breakdown</div><div class="genre-bars">${genres.map(g=>{const pct=(g.total/maxGenre*100).toFixed(0);const pA=last30w.length>0?(g.total/last30w.length*100).toFixed(1):'0';return `<div class="genre-row"><div class="genre-row__label">${g.name}</div><div class="genre-row__bar"><div class="genre-row__fill" style="width:${pct}%;background:${gc(g.name)}"><span class="genre-row__info">${g.episodes}ep · ${g.movies}m · ${g.shows}sh</span></div></div><div class="genre-row__pct">${pA}%</div></div>`;}).join('')}</div></div>`:''}
-    </div>
+    ${watchlistCards.length ? section({
+      title: 'From your watchlist',
+      count: watchlist.items.length,
+      link: `#/lists/${watchlist.id}`,
+      body: rail(watchlistCards.join('')),
+    }) : ''}
 
-    <div class="section">
-      <div class="section__header"><div class="section__title">Recently Watched</div><a href="#/history" class="btn btn--sm btn--ghost">View all →</a></div>
-      <div class="poster-scroll">${await (async()=>{ const cards=[]; for(const h of recent){
-        const isEp = h.mediaType==='episode';
-        const cK = isEp ? h.showTmdbId : h.tmdbId; const cT = isEp ? 'tv' : 'movie';
-        const cached = await store.getCached(cK, cT);
-        const display = await store.getHistoryEntryDisplay(h, cached);
-        const rating = await store.getRating(isEp?h.showTmdbId:h.tmdbId, isEp?'tv':'movie', isEp?h.seasonNumber:null, isEp?h.episodeNumber:null);
-        let title, sub;
-        if (isEp) {
-          title = escapeHtml(display.itemTitle);
-          sub = escapeHtml(display.detailLabel);
-        } else {
-          title = escapeHtml(display.itemTitle);
-          sub = formatDate(display.whenText);
-        }
-        const route = isEp ? `/episode/${h.showTmdbId}/${h.seasonNumber}/${h.episodeNumber}` : `/movie/${h.tmdbId}`;
-        let img;
-        if (isEp) {
-          const bg = cached?.backdrop_path ? api.IMG.backdrop(cached.backdrop_path) : null;
-          if (bg) img = `<img src="${bg}">`;
-          else if (cached?.poster_path) img = `<img src="${api.IMG.poster(cached.poster_path)}">`;
-          else if (h.posterPath) img = `<img src="${api.IMG.poster(h.posterPath)}">`;
-          else img = '<div class="no-poster" style="aspect-ratio:16/9">?</div>';
-        } else {
-          if (cached?.poster_path) img = `<img src="${api.IMG.poster(cached.poster_path,'w342')}">`;
-          else if (h.posterPath) img = `<img src="${api.IMG.poster(h.posterPath,'w342')}">`;
-          else img = '<div class="no-poster" style="aspect-ratio:2/3">?</div>';
-        }
-        cards.push(posterCard(`#${route}`, img, title, `${sub}<br><span style="font-size:10px;color:var(--text-muted)">${fmtTime(h.watchedAt)}</span>`, rating, isEp && !!(cached?.backdrop_path)));
-      } return cards.join('');})()}</div>
-    </div>
+    ${section({
+      title: 'Recently watched',
+      link: '#/history',
+      body: rail(recentCards.join('')),
+    })}
+
+    <section class="section" data-reveal>
+      <div class="section__head">
+        <h2 class="section__title">The last 30 days</h2>
+        <span class="muted" style="font-size:13px">
+          ${formatRuntime(last30Minutes)} ·
+          ${plural(last30.filter(e => e.mediaType === 'movie').length, 'film')} ·
+          ${plural(last30.filter(e => e.mediaType === 'episode').length, 'episode')}
+        </span>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel__title">Daily rhythm</div>
+          <div class="bars">
+            ${daily.map((day, index) => `
+              <div class="bars__c ${day.minutes === 0 ? 'bars__c--empty' : ''}"
+                   style="height:${day.minutes > 0 ? Math.max(5, (day.minutes / peak) * 100) : 3}%;animation-delay:${index * 14}ms"
+                   data-tip="${day.key}&#10;${formatRuntime(day.minutes)}&#10;${day.movies} films · ${day.episodes} episodes"></div>`).join('')}
+          </div>
+          <div class="bars__x">
+            ${daily.map((day, index) => `<span>${index % 5 === 0 || index === 29 ? day.label : ''}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__title">What you reached for</div>
+          ${genres.length ? `<div class="genre-bars">
+            ${genres.map(genre => `
+              <div class="genre">
+                <span class="genre__l clamp-1">${escapeHtml(genre.name)}</span>
+                <span class="genre__t">
+                  <span class="genre__f" style="width:${(genre.count / genreMax) * 100}%;background:${colourFor(genre.name)}">
+                    ${genre.count}
+                  </span>
+                </span>
+                <span class="genre__p">${Math.round((genre.count / last30.length) * 100)}%</span>
+              </div>`).join('')}
+          </div>` : '<p class="muted">No genre data for the last 30 days yet.</p>'}
+        </div>
+      </div>
+    </section>
+
+    ${trendingCards ? section({
+      title: 'Trending this week',
+      link: '#/discover',
+      linkLabel: 'Discover more',
+      body: rail(trendingCards),
+    }) : ''}
   </div>`;
 }
 
-export function init() {
-  document.querySelectorAll('.show-more-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const wrap = document.getElementById(btn.dataset.toggle);
-      if (wrap) { wrap.classList.toggle('collapsed'); btn.textContent = wrap.classList.contains('collapsed') ? 'Show more' : 'Show less'; }
+export async function init() {
+  // Tint the whole dashboard with the first marquee slide's palette.
+  const slide = document.querySelector('.marquee__slide.is-live');
+  const source = slide?.style.backgroundImage?.match(/url\(['"]?(.+?)['"]?\)/)?.[1];
+  if (source) applyArtAccent(source);
+
+  document.querySelectorAll('[data-quick-log]').forEach(button => {
+    button.addEventListener('click', async event => {
+      event.preventDefault();
+
+      const [showId, seasonNumber, episodeNumber] = button.dataset.quickLog.split('|').map(Number);
+      const show = await store.getCached(showId, 'tv');
+
+      await store.addWatch({
+        tmdbId: 0,
+        mediaType: 'episode',
+        showTmdbId: showId,
+        showTitle: show?.name || '',
+        seasonNumber,
+        episodeNumber,
+        title: '',
+        posterPath: show?.poster_path || '',
+      });
+
+      showToast(`${episodeCode(seasonNumber, episodeNumber)} logged`, 'success');
+      await refreshRoute({ preserveScroll: true });
     });
   });
 }

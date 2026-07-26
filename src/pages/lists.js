@@ -1,112 +1,159 @@
 import Sortable from 'sortablejs';
-import * as store from '../store.js';
-import * as api from '../api.js';
-import { formatDate, escapeHtml } from '../utils.js';
-import { showModal, hideModal } from '../components/modal.js';
-import { showToast } from '../components/toast.js';
+import * as store from '../core/store.js';
+import * as tmdb from '../services/tmdb.js';
+import { formatDate, escapeHtml, plural } from '../core/utils.js';
+import { showModal, hideModal } from '../ui/modal.js';
+import { showToast } from '../ui/toast.js';
+import { emptyState } from '../ui/card.js';
+import { icon } from '../ui/icons.js';
+import { downloadText } from '../services/exports.js';
 
-let suppressCardNavigationUntil = 0;
+let suppressNavigationUntil = 0;
+
+async function deckArt(list) {
+  const art = [];
+
+  for (const item of list.items.slice(0, 5)) {
+    if (item.mediaType === 'person') {
+      const cached = await store.getCached(item.tmdbId, 'person');
+      art.push(cached?.profile_path ? tmdb.IMG.profile(cached.profile_path, 'w185') : null);
+      continue;
+    }
+
+    if (item.mediaType === 'season') {
+      const cached = await store.getCached(item.showTmdbId || item.tmdbId, 'tv');
+      const seasonMeta = cached?.seasons?.find(season => season.season_number === item.seasonNumber);
+
+      art.push(seasonMeta?.poster_path
+        ? tmdb.IMG.poster(seasonMeta.poster_path, 'w342')
+        : cached?.poster_path ? tmdb.IMG.poster(cached.poster_path, 'w342') : null);
+      continue;
+    }
+
+    const cacheType = item.mediaType === 'episode' ? 'tv' : item.mediaType;
+    const cacheId = item.mediaType === 'episode' ? (item.showTmdbId || item.tmdbId) : item.tmdbId;
+    const cached = await store.getCached(cacheId, cacheType);
+
+    art.push(cached?.poster_path ? tmdb.IMG.poster(cached.poster_path, 'w342') : null);
+  }
+
+  return art.filter(Boolean);
+}
 
 export async function render() {
   const lists = await store.getLists();
+  const decks = [];
 
-  // Pre-resolve deck posters
-  const deckData = [];
-  for (const l of lists) {
-    const deckItems = [];
-    for (const item of l.items.slice(0, 4)) {
-      if (item.mediaType === 'season') {
-        const cached = await store.getCached(item.showTmdbId || item.tmdbId, 'tv');
-        const sMeta = cached?.seasons?.find(s => s.season_number === item.seasonNumber);
-        deckItems.push(sMeta?.poster_path ? api.IMG.poster(sMeta.poster_path, 'w185') : (cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null));
-      } else if (item.mediaType === 'episode') {
-        const cached = await store.getCached(item.showTmdbId || item.tmdbId, 'tv');
-        deckItems.push(cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null);
-      } else if (item.mediaType === 'person') {
-        const cached = await store.getCached(item.tmdbId, 'person');
-        deckItems.push(cached?.profile_path ? api.IMG.profile(cached.profile_path, 'w185') : null);
-      } else {
-        const cached = await store.getCached(item.tmdbId, item.mediaType);
-        deckItems.push(cached?.poster_path ? api.IMG.poster(cached.poster_path, 'w185') : null);
-      }
-    }
-    deckData.push(deckItems.filter(Boolean));
-  }
+  for (const list of lists) decks.push(await deckArt(list));
+
+  const totalItems = lists.reduce((sum, list) => sum + list.items.length, 0);
 
   return `<div class="page">
-    <div class="section__header">
-      <h1 class="page-title">Lists <small>${lists.length} lists</small></h1>
-      <div class="btn-group">
-        <button class="btn btn--primary" id="create-list-btn">+ New List</button>
-        <button class="btn btn--sm" id="export-btn">📥 Export Data</button>
+    <div class="page-head" data-reveal>
+      <div>
+        <h1 class="page-title">Your <em>lists</em></h1>
+        <p class="page-sub">
+          ${plural(lists.length, 'list')} · ${plural(totalItems, 'item')}.
+          Drag a card to reorder — the order is yours.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--primary" id="create-list">${icon('plus')} New list</button>
+        <button class="btn" id="export-data">${icon('download')} Export data</button>
       </div>
     </div>
-    <div class="list-grid" id="lists-grid">
-      ${lists.map((l, idx) => {
-        const deckItems = deckData[idx];
-        return `<div class="list-card" data-id="${l.id}">
-          ${deckItems.length > 0 ? `<div class="list-deck" style="margin-bottom:12px">
-            ${deckItems.map(p => `<div class="list-deck__card"><img src="${p}" loading="lazy"></div>`).join('')}
-          </div>` : ''}
-          <div class="list-card__name">${escapeHtml(l.name)} ${l.isDefault ? '<span class="badge badge--watched">default</span>' : ''}</div>
-          <div class="list-card__desc">${escapeHtml(l.description) || 'No description'}</div>
-          <div class="list-card__meta">
-            <span>${l.items.length} items</span>
-            <span>Updated ${formatDate(l.updatedAt)}</span>
-          </div>
-        </div>`;
-      }).join('')}
-      ${lists.length === 0 ? '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state__icon">📝</div><div class="empty-state__title">No lists yet</div></div>' : ''}
-    </div>
+
+    ${lists.length === 0
+      ? emptyState({
+        title: 'No lists yet',
+        text: 'Lists are how you keep a marathon, a director run or a "someday" pile together.',
+        iconName: 'lists',
+      })
+      : `<div class="grid grid--wide" id="lists-grid">
+        ${lists.map((list, index) => `
+          <article class="list-card" data-id="${list.id}" data-reveal>
+            ${decks[index].length > 0
+              ? `<div class="deck">${decks[index].map(art =>
+                `<div class="deck__c"><img src="${art}" alt="" loading="lazy"></div>`).join('')}</div>`
+              : `<div class="deck"><div class="deck__c" style="flex:1 0 100%">
+                   <div class="noart">Empty list</div>
+                 </div></div>`}
+            <div class="list-card__name">
+              ${escapeHtml(list.name)}
+              ${list.isDefault ? '<span class="badge badge--watched">watchlist</span>' : ''}
+            </div>
+            <div class="list-card__desc clamp-2">${escapeHtml(list.description) || 'No description'}</div>
+            <div class="list-card__meta">
+              <span>${plural(list.items.length, 'item')}</span>
+              <span>Updated ${formatDate(list.updatedAt)}</span>
+            </div>
+          </article>`).join('')}
+      </div>`}
   </div>`;
 }
 
 export function init() {
-  document.getElementById('create-list-btn')?.addEventListener('click', () => {
-    showModal('Create List',
-      `<div class="form-group"><label class="form-label">Name</label><input class="form-input" id="new-list-name" placeholder="My List" autofocus></div>
-       <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="new-list-desc" placeholder="Optional description"></textarea></div>`,
-      `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Create</button>`);
-    document.getElementById('mc')?.addEventListener('click', hideModal);
-    document.getElementById('ms')?.addEventListener('click', async () => {
+  document.getElementById('create-list')?.addEventListener('click', () => {
+    showModal(
+      'Create a list',
+      `<div class="field">
+         <label class="label" for="new-list-name">Name</label>
+         <input class="input" id="new-list-name" placeholder="Sunday noir marathon" autofocus>
+       </div>
+       <div class="field" style="margin:0">
+         <label class="label" for="new-list-desc">Description</label>
+         <textarea class="textarea" id="new-list-desc" placeholder="Optional — what ties these together?"></textarea>
+       </div>`,
+      `<button class="btn" data-modal-cancel>Cancel</button>
+       <button class="btn btn--primary" data-create>Create list</button>`
+    );
+
+    document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
+    document.querySelector('[data-create]')?.addEventListener('click', async () => {
       const name = document.getElementById('new-list-name')?.value.trim();
-      if (!name) return showToast('Name required', 'error');
+      if (!name) { showToast('Give the list a name', 'error'); return; }
+
       await store.createList(name, document.getElementById('new-list-desc')?.value.trim());
-      hideModal(); showToast('List created', 'success'); location.hash = '/lists';
+      hideModal();
+      showToast('List created', 'success');
+      location.hash = '/lists';
+      location.reload();
     });
   });
 
-  document.getElementById('export-btn')?.addEventListener('click', async () => {
+  document.getElementById('export-data')?.addEventListener('click', async () => {
     const data = await store.exportAll();
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `whu-export-${new Date().toISOString().slice(0,10)}.json`; a.click();
-    URL.revokeObjectURL(url);
-    showToast('Data exported!', 'success');
+    downloadText(`whu-export-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2));
+    showToast('Export downloaded', 'success');
   });
 
   const grid = document.getElementById('lists-grid');
+
   if (grid && grid.querySelectorAll('.list-card[data-id]').length > 1) {
     Sortable.create(grid, {
-      animation: 150,
+      animation: 180,
       draggable: '.list-card[data-id]',
       ghostClass: 'sortable-ghost',
-      onEnd: async (evt) => {
-        if (evt.oldIndex === evt.newIndex) return;
-        suppressCardNavigationUntil = Date.now() + 300;
-        const orderedIds = [...grid.querySelectorAll('.list-card[data-id]')].map(card => card.dataset.id);
-        await store.reorderLists(orderedIds);
-      }
+      onEnd: async event => {
+        if (event.oldIndex === event.newIndex) return;
+
+        suppressNavigationUntil = Date.now() + 320;
+        const order = [...grid.querySelectorAll('.list-card[data-id]')].map(card => card.dataset.id);
+
+        await store.reorderLists(order);
+        showToast('List order saved', 'success', 1600);
+      },
     });
   }
 
   document.querySelectorAll('.list-card[data-id]').forEach(card => {
-    card.addEventListener('click', (event) => {
-      if (Date.now() < suppressCardNavigationUntil) {
+    card.addEventListener('click', event => {
+      if (Date.now() < suppressNavigationUntil) {
         event.preventDefault();
         event.stopPropagation();
         return;
       }
+
       location.hash = `/lists/${card.dataset.id}`;
     });
   });

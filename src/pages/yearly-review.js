@@ -1,11 +1,11 @@
 /* Yearly Review — your year in film, poster-first. */
 
-import * as store from '../store.js';
-import { navigate } from '../router.js';
+import * as store from '../core/store.js';
+import { navigate } from '../core/router.js';
 import {
   escapeHtml,
   formatRuntimeLong,
-} from '../utils.js';
+} from '../core/utils.js';
 import {
   MONTH_NAMES,
   MONTH_SHORT,

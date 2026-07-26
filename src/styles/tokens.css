@@ -1,0 +1,184 @@
+/* ==============================================================
+   WHU — DESIGN TOKENS
+   One vocabulary, two moods. Every component consumes tokens only,
+   so a theme is a token swap and nothing else.
+
+   dark  → "projection room": ink blue-black, lamp-warm accent
+   light → "gallery": bright paper, deep ink, same accent family
+   ============================================================== */
+
+:root {
+  /* --- type --- */
+  --font: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Oswald', 'Manrope', system-ui, sans-serif;
+  --font-editorial: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+
+  /* --- shape --- */
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r: 13px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* --- rhythm --- */
+  --header-h: 66px;
+  --max-w: 1520px;
+  --pad: clamp(16px, 3vw, 34px);
+  --gap: 14px;
+
+  /* --- motion --- */
+  --ease: cubic-bezier(.32, .72, .28, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.22, 1.4, .36, 1);
+  --t-fast: .16s;
+  --t: .28s;
+  --t-slow: .5s;
+
+  /* --- fixed hues (identical in both themes) --- */
+  --star: #ffc23d;
+  --imdb: #f5c518;
+  --trakt: #ed1c24;
+  --letterboxd: #00e054;
+  --tmdb: #01b4e4;
+}
+
+/* ==================== DARK — projection room ==================== */
+:root,
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #07080c;
+  --bg-2: #0b0d13;
+  --surface: #101319;
+  --surface-2: #151922;
+  --elevated: #1b2029;
+  --hover: #222836;
+  --active: #2c3342;
+  --border: #1e232e;
+  --border-2: #2c3543;
+  --border-3: #414c5e;
+
+  --text: #f2f5fa;
+  --text-2: #a7b3c4;
+  --text-3: #6c7a8d;
+
+  --accent: #ff4d5e;
+  --accent-2: #ff7a67;
+  --accent-soft: rgba(255, 77, 94, .15);
+  --accent-line: rgba(255, 77, 94, .38);
+  --on-accent: #ffffff;
+
+  --gold: #ffb545;
+  --mint: #2fd8a0;
+  --iris: #8f8cff;
+  --sky: #45c2f0;
+  --coral: #ff7a5c;
+  --danger: #ff6472;
+
+  --scrim: rgba(3, 4, 7, .72);
+  --chip: rgba(4, 6, 10, .72);
+  --glass: rgba(14, 17, 23, .68);
+  --glass-line: rgba(255, 255, 255, .07);
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .5), 0 4px 14px rgba(0, 0, 0, .3);
+  --sh-2: 0 12px 34px rgba(0, 0, 0, .48);
+  --sh-3: 0 30px 80px rgba(0, 0, 0, .62);
+  --sh-accent: 0 10px 34px rgba(255, 77, 94, .3);
+  --sh-poster: 0 18px 44px rgba(0, 0, 0, .58), 0 2px 6px rgba(0, 0, 0, .5);
+
+  --grain-opacity: .035;
+  --noise-blend: soft-light;
+
+  --hero-fade: linear-gradient(
+    to bottom,
+    rgba(7, 8, 12, .18) 0%,
+    rgba(7, 8, 12, .55) 42%,
+    rgba(7, 8, 12, .9) 78%,
+    var(--bg) 100%
+  );
+  --hero-side: linear-gradient(
+    100deg,
+    rgba(7, 8, 12, .94) 0%,
+    rgba(7, 8, 12, .62) 42%,
+    rgba(7, 8, 12, .1) 78%
+  );
+
+  --canvas:
+    radial-gradient(1200px 620px at 82% -10%, rgba(69, 194, 240, .07), transparent 68%),
+    radial-gradient(1000px 560px at 4% -12%, rgba(255, 77, 94, .09), transparent 66%),
+    radial-gradient(900px 700px at 50% 110%, rgba(143, 140, 255, .05), transparent 70%);
+}
+
+/* ==================== LIGHT — gallery ==================== */
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f4f2ef;
+  --bg-2: #ebe8e3;
+  --surface: #ffffff;
+  --surface-2: #faf8f5;
+  --elevated: #f1eee9;
+  --hover: #e8e3dc;
+  --active: #dcd5cb;
+  --border: #e2ddd5;
+  --border-2: #cfc7bb;
+  --border-3: #b0a598;
+
+  --text: #14161c;
+  --text-2: #4b5462;
+  --text-3: #7f8a99;
+
+  --accent: #e0293f;
+  --accent-2: #f2543f;
+  --accent-soft: rgba(224, 41, 63, .1);
+  --accent-line: rgba(224, 41, 63, .3);
+  --on-accent: #ffffff;
+
+  --gold: #b7791f;
+  --mint: #0f8f66;
+  --iris: #5b52d6;
+  --sky: #1279ab;
+  --coral: #cf5230;
+  --danger: #cf2f3f;
+
+  --scrim: rgba(20, 18, 15, .55);
+  --chip: rgba(18, 16, 14, .74);
+  --glass: rgba(255, 255, 255, .74);
+  --glass-line: rgba(20, 22, 28, .07);
+
+  --sh-1: 0 1px 2px rgba(60, 50, 35, .07), 0 3px 12px rgba(60, 50, 35, .07);
+  --sh-2: 0 12px 30px rgba(60, 50, 35, .12);
+  --sh-3: 0 28px 70px rgba(60, 50, 35, .18);
+  --sh-accent: 0 10px 30px rgba(224, 41, 63, .24);
+  --sh-poster: 0 16px 38px rgba(60, 50, 35, .2), 0 2px 5px rgba(60, 50, 35, .14);
+
+  --grain-opacity: .028;
+  --noise-blend: multiply;
+
+  --hero-fade: linear-gradient(
+    to bottom,
+    rgba(244, 242, 239, .1) 0%,
+    rgba(244, 242, 239, .52) 44%,
+    rgba(244, 242, 239, .9) 80%,
+    var(--bg) 100%
+  );
+  --hero-side: linear-gradient(
+    100deg,
+    rgba(244, 242, 239, .95) 0%,
+    rgba(244, 242, 239, .66) 44%,
+    rgba(244, 242, 239, .12) 80%
+  );
+
+  --canvas:
+    radial-gradient(1200px 620px at 82% -10%, rgba(18, 121, 171, .06), transparent 68%),
+    radial-gradient(1000px 560px at 4% -12%, rgba(224, 41, 63, .07), transparent 66%);
+}
+
+/* Artwork-derived accent. Detail pages overwrite --art on the fly; until
+   then everything falls back to the theme accent so nothing flashes. */
+:root {
+  --art: var(--accent);
+  --art-soft: var(--accent-soft);
+}

@@ -1,12 +1,12 @@
 /* Monthly Review — a poster-driven wrap of one month of watching. */
 
-import * as store from '../store.js';
-import { navigate } from '../router.js';
+import * as store from '../core/store.js';
+import { navigate } from '../core/router.js';
 import {
   escapeHtml,
   formatRuntimeLong,
   formatRuntimeSmart,
-} from '../utils.js';
+} from '../core/utils.js';
 import {
   MONTH_NAMES,
   DOW_SHORT,

@@ -1,750 +1,829 @@
-﻿import Sortable from 'sortablejs';
-import * as store from '../store.js';
-import * as api from '../api.js';
-import { formatRuntimeSmart, escapeHtml, debounce } from '../utils.js';
-import { showModal, hideModal } from '../components/modal.js';
-import { showToast } from '../components/toast.js';
-import { navigate } from '../router.js';
-import { buildListItemDetail, getFilterYear } from '../list-items.js';
+import Sortable from 'sortablejs';
+import * as store from '../core/store.js';
+import * as tmdb from '../services/tmdb.js';
+import { formatRuntimeSmart, escapeHtml, debounce, plural } from '../core/utils.js';
+import { showModal, hideModal, confirmModal } from '../ui/modal.js';
+import { showToast } from '../ui/toast.js';
+import { card, emptyState, stat } from '../ui/card.js';
+import { icon } from '../ui/icons.js';
+import { enhance } from '../ui/motion.js';
+import { navigate } from '../core/router.js';
+import { buildListItemDetail, getFilterYear, getListItemMetaLabel } from '../core/list-items.js';
 
-const MEDIA_TYPE_FILTERS = ['movie', 'tv', 'season', 'episode', 'person'];
-const MEDIA_TYPE_LABELS = {
-  movie: 'Movies',
-  tv: 'TV Shows',
-  season: 'TV Seasons',
-  episode: 'TV Episodes',
-  person: 'People',
+const TYPES = ['movie', 'tv', 'season', 'episode', 'person'];
+const TYPE_LABELS = {
+  movie: 'Films', tv: 'Shows', season: 'Seasons', episode: 'Episodes', person: 'People',
 };
-const SORT_OPTIONS = [
-  { value: 'custom', label: 'Custom Order' },
-  { value: 'rating', label: 'Rating High-Low' },
-  { value: 'alpha', label: 'Title A-Z' },
+const SORTS = [
+  { value: 'custom', label: 'Custom order' },
+  { value: 'rating', label: 'Rating, high to low' },
+  { value: 'alpha', label: 'Title A–Z' },
+  { value: 'year', label: 'Newest first' },
 ];
 
 let listId = null;
-let searchQ = '';
+let query = '';
 let sortMode = 'custom';
 let activeGenres = new Set();
-let activeTypes = new Set(MEDIA_TYPE_FILTERS);
+let activeTypes = new Set(TYPES);
 let yearRange = { min: null, max: null };
-let availableYearBounds = { min: null, max: null };
-let preserveStateOnNextInit = false;
-let listSortable = null;
-let isSelecting = false;
-let selectedIds = new Set();
+let yearBounds = { min: null, max: null };
+let keepStateOnInit = false;
+let sortable = null;
+let selecting = false;
+let selected = new Set();
 
 export async function render(params) {
-  const currentListId = params.id;
-  const list = await store.getList(currentListId);
-  if (!list) return `<div class="page"><div class="empty-state"><div class="empty-state__title">List not found</div><a href="#/lists" class="btn">← Back</a></div></div>`;
+  const list = await store.getList(params.id);
 
-  const summary = await getListSummary(list);
+  if (!list) {
+    return `<div class="page">${emptyState({
+      title: 'List not found',
+      iconName: 'lists',
+      action: '<a class="btn btn--primary" href="#/lists">Back to lists</a>',
+    })}</div>`;
+  }
+
+  const summary = await summarise(list);
 
   return `<div class="page">
-    <div class="section__header" style="margin-bottom:4px">
-      <h1 class="page-title"><a href="#/lists" style="color:var(--text-muted)">Lists</a> / ${escapeHtml(list.name)}</h1>
-      <div class="btn-group"><button class="btn btn--sm" id="toggle-select">☐ Select</button><button class="btn btn--sm btn--primary" id="add-list-item">+ Add Items</button><button class="btn btn--sm" id="edit-list">Edit</button>${!list.isDefault ? `<button class="btn btn--sm btn--danger" id="delete-list">Delete</button>` : ''}</div>
+    <div class="page-head" data-reveal>
+      <div>
+        <div class="hero__crumbs"><a href="#/lists">Lists</a><i>›</i></div>
+        <h1 class="page-title">${escapeHtml(list.name)}</h1>
+        ${list.description ? `<p class="page-sub">${escapeHtml(list.description)}</p>` : ''}
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--sm" id="toggle-select">${icon('checkCircle')} Select</button>
+        <button class="btn btn--sm btn--primary" id="add-items">${icon('plus')} Add items</button>
+        <button class="btn btn--sm" id="edit-list">${icon('edit')} Edit</button>
+        ${list.isDefault ? '' : `<button class="btn btn--sm btn--danger" id="delete-list">${icon('trash')} Delete</button>`}
+      </div>
     </div>
-    <div class="stats-row" style="margin-bottom:16px">
-      <div class="stat-card"><div class="stat-card__label">Items</div><div class="stat-card__value">${list.items.length}</div></div>
-      <div class="stat-card"><div class="stat-card__label">Runtime</div><div class="stat-card__value">${formatRuntimeSmart(summary.totalRuntime)}</div></div>
-      <div class="stat-card stat-card--green"><div class="stat-card__label">Completed</div><div class="stat-card__value">${summary.pctComplete}%</div>
-        <div class="progress-bar progress-bar--green" style="margin-top:6px"><div class="progress-bar__fill" style="width:${summary.pctComplete}%"></div></div></div>
+
+    <div class="stat-grid" data-reveal>
+      ${stat({ label: 'Items', value: list.items.length, count: list.items.length, tone: 'accent' })}
+      ${stat({ label: 'Runtime', value: formatRuntimeSmart(summary.runtime), sub: 'if you watched it all', tone: 'iris' })}
+      ${stat({
+        label: 'Completed',
+        value: `${summary.percent}%`,
+        sub: `${summary.watched} of ${summary.trackable} watched`,
+        tone: 'mint',
+      })}
     </div>
-    <div class="filters-bar">
-      <input type="text" class="form-input" id="list-search" placeholder="Search in list...">
-      <select class="form-select" id="list-sort" style="width:180px">
-        ${SORT_OPTIONS.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}
+
+    <div class="toolbar" data-reveal>
+      <input type="search" class="input toolbar__grow" id="list-search"
+             placeholder="Search inside this list…" aria-label="Search list">
+      <select class="select" id="list-sort" aria-label="Sort">
+        ${SORTS.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}
       </select>
+      <button class="btn btn--sm toolbar__spacer" id="toggle-filters">${icon('filter')} Filters</button>
     </div>
-    <div class="list-filter-group">
-      <div class="list-filter-group__label">Year Range</div>
-      <div id="list-year-filter"></div>
+
+    <div class="panel" id="filter-panel" data-reveal hidden style="margin-bottom:22px">
+      <div class="three-col">
+        <div>
+          <div class="label">Year range</div>
+          <div id="year-filter"></div>
+        </div>
+        <div>
+          <div class="label">Type</div>
+          <div class="chip-row" id="type-filters"></div>
+        </div>
+        <div>
+          <div class="label">Genre</div>
+          <div class="pill-picker" id="genre-filters"></div>
+        </div>
+      </div>
     </div>
-    <div class="list-filter-group">
-      <div class="list-filter-group__label">Type</div>
-      <div class="list-filter-chips" id="list-type-filters"></div>
-    </div>
-    <div class="list-filter-group">
-      <div class="list-filter-group__label">Genres</div>
-      <div class="list-filter-chips" id="list-genre-filters"></div>
-    </div>
-    <div class="list-poster-grid" id="list-items"></div>
+
+    <div class="grid" id="list-items"></div>
   </div>`;
 }
 
 export async function init(params) {
-  const isSameList = params.id === listId;
+  const sameList = params.id === listId;
   listId = params.id;
 
-  if (!preserveStateOnNextInit || !isSameList) resetListState();
-  preserveStateOnNextInit = false;
+  if (!keepStateOnInit || !sameList) resetState();
+  keepStateOnInit = false;
 
-  await renderFilterControls();
-  syncBasicInputs();
-  await renderItems();
+  await paintFilters();
+  syncInputs();
+  await paintItems();
 
-  document.getElementById('list-search')?.addEventListener('input', async event => {
-    searchQ = event.target.value.trim().toLowerCase();
-    await renderItems();
-  });
+  document.getElementById('list-search')?.addEventListener('input', debounce(async event => {
+    query = event.target.value.trim().toLowerCase();
+    await paintItems();
+  }, 180));
+
   document.getElementById('list-sort')?.addEventListener('change', async event => {
     sortMode = event.target.value;
-    await renderItems();
+    await paintItems();
   });
-  document.getElementById('add-list-item')?.addEventListener('click', openAddItemsModal);
+
+  document.getElementById('toggle-filters')?.addEventListener('click', event => {
+    const panel = document.getElementById('filter-panel');
+    if (!panel) return;
+
+    panel.hidden = !panel.hidden;
+    event.currentTarget.classList.toggle('is-on', !panel.hidden);
+  });
+
+  document.getElementById('add-items')?.addEventListener('click', openAddItems);
   document.getElementById('toggle-select')?.addEventListener('click', toggleSelectMode);
+
   document.getElementById('delete-list')?.addEventListener('click', async () => {
-    if (confirm('Delete this list?')) {
-      exitSelectMode();
-      teardownSortable();
-      await store.deleteList(listId);
-      showToast('Deleted', 'success');
-      navigate('/lists');
-    }
+    const ok = await confirmModal({
+      title: 'Delete this list?',
+      message: 'The list goes away. The titles inside stay in your history and other lists.',
+      confirmLabel: 'Delete list',
+      danger: true,
+    });
+
+    if (!ok) return;
+
+    exitSelectMode();
+    teardownSortable();
+    await store.deleteList(listId);
+    showToast('List deleted', 'info');
+    navigate('/lists');
   });
+
   document.getElementById('edit-list')?.addEventListener('click', async () => {
     const list = await store.getList(listId);
+
     showModal(
-      'Edit List',
-      `<div class="form-group"><label class="form-label">Name</label><input class="form-input" id="edit-name" value="${escapeHtml(list.name)}"></div><div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="edit-desc">${escapeHtml(list.description)}</textarea></div>`,
-      `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`
+      'Edit list',
+      `<div class="field">
+         <label class="label" for="edit-name">Name</label>
+         <input class="input" id="edit-name" value="${escapeHtml(list.name)}">
+       </div>
+       <div class="field" style="margin:0">
+         <label class="label" for="edit-desc">Description</label>
+         <textarea class="textarea" id="edit-desc">${escapeHtml(list.description)}</textarea>
+       </div>`,
+      `<button class="btn" data-modal-cancel>Cancel</button>
+       <button class="btn btn--primary" data-save>Save</button>`
     );
-    document.getElementById('mc')?.addEventListener('click', hideModal);
-    document.getElementById('ms')?.addEventListener('click', async () => {
+
+    document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
+    document.querySelector('[data-save]')?.addEventListener('click', async () => {
       await store.updateList(listId, {
         name: document.getElementById('edit-name').value.trim(),
         description: document.getElementById('edit-desc').value.trim(),
       });
+
       hideModal();
-      showToast('Updated', 'success');
-      navigate(`/lists/${listId}`);
+      showToast('List updated', 'success');
+      await refreshPage();
     });
   });
 }
 
-function resetListState() {
-  searchQ = '';
+/* ==================== state ==================== */
+
+function resetState() {
+  query = '';
   sortMode = 'custom';
   activeGenres = new Set();
-  activeTypes = new Set(MEDIA_TYPE_FILTERS);
+  activeTypes = new Set(TYPES);
   yearRange = { min: null, max: null };
   exitSelectMode();
 }
 
-function syncBasicInputs() {
-  const searchInput = document.getElementById('list-search');
-  const sortInput = document.getElementById('list-sort');
-  if (searchInput) searchInput.value = searchQ;
-  if (sortInput) sortInput.value = sortMode;
+function syncInputs() {
+  const search = document.getElementById('list-search');
+  const sort = document.getElementById('list-sort');
+  if (search) search.value = query;
+  if (sort) sort.value = sortMode;
 }
 
-async function renderFilterControls() {
-  const list = await store.getList(listId);
-  if (!list) return;
-
-  const itemDetails = await getListItemDetails(list.items);
-  const meta = getFilterMeta(itemDetails);
-  normalizeFilterState(meta);
-
-  const yearContainer = document.getElementById('list-year-filter');
-  const typeContainer = document.getElementById('list-type-filters');
-  const genreContainer = document.getElementById('list-genre-filters');
-  if (!yearContainer || !typeContainer || !genreContainer) return;
-
-  yearContainer.innerHTML = renderYearRange(meta);
-  typeContainer.innerHTML = MEDIA_TYPE_FILTERS.map(type => {
-    const hasItems = meta.availableTypes.includes(type);
-    const active = hasItems && activeTypes.has(type);
-    return `<button type="button" class="filter-chip ${active ? 'active' : ''}" data-type-filter="${type}" ${hasItems ? '' : 'disabled'}>${MEDIA_TYPE_LABELS[type]}</button>`;
-  }).join('');
-  genreContainer.innerHTML = meta.genres.length > 0
-    ? [
-        `<button type="button" class="filter-chip ${activeGenres.size === 0 ? 'active' : ''}" data-genre-reset>All Genres</button>`,
-        ...meta.genres.map(genre => `<button type="button" class="filter-chip ${activeGenres.has(genre) ? 'active' : ''}" data-genre-filter="${escapeHtml(genre)}">${escapeHtml(genre)}</button>`),
-      ].join('')
-    : '<span class="list-filter-empty">No genre data available</span>';
-
-  bindYearRangeControls(meta);
-
-  typeContainer.querySelectorAll('[data-type-filter]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const type = btn.dataset.typeFilter;
-      if (!meta.availableTypes.includes(type)) return;
-
-      const selectedAvailableTypes = meta.availableTypes.filter(value => activeTypes.has(value));
-      if (activeTypes.has(type)) {
-        if (selectedAvailableTypes.length === 1) return;
-        activeTypes.delete(type);
-      } else {
-        activeTypes.add(type);
-      }
-
-      await renderFilterControls();
-      await renderItems();
-    });
-  });
-
-  genreContainer.querySelector('[data-genre-reset]')?.addEventListener('click', async () => {
-    activeGenres.clear();
-    await renderFilterControls();
-    await renderItems();
-  });
-  genreContainer.querySelectorAll('[data-genre-filter]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const genre = btn.dataset.genreFilter;
-      if (activeGenres.has(genre)) activeGenres.delete(genre);
-      else activeGenres.add(genre);
-      await renderFilterControls();
-      await renderItems();
-    });
-  });
+async function details(items) {
+  const out = [];
+  for (const item of items) out.push(await buildListItemDetail(item));
+  return out;
 }
 
-function normalizeFilterState(meta) {
-  availableYearBounds = { min: meta.minYear, max: meta.maxYear };
+function filterMeta(items) {
+  const years = [...new Set(items.map(item => item.filterYearNumber).filter(Number.isFinite))]
+    .sort((a, b) => a - b);
+
+  return {
+    types: [...new Set(items.map(item => item.mediaType))],
+    genres: [...new Set(items.flatMap(item => item.filterGenres))].sort((a, b) => a.localeCompare(b)),
+    minYear: years[0] ?? null,
+    maxYear: years[years.length - 1] ?? null,
+  };
+}
+
+function normalise(meta) {
+  yearBounds = { min: meta.minYear, max: meta.maxYear };
   activeGenres = new Set([...activeGenres].filter(genre => meta.genres.includes(genre)));
 
-  const selectedAvailableTypes = meta.availableTypes.filter(type => activeTypes.has(type));
-  if (meta.availableTypes.length > 0) {
-    activeTypes = new Set(selectedAvailableTypes.length > 0 ? selectedAvailableTypes : meta.availableTypes);
-  } else {
-    activeTypes = new Set();
-  }
+  const chosen = meta.types.filter(type => activeTypes.has(type));
+  activeTypes = new Set(meta.types.length ? (chosen.length ? chosen : meta.types) : []);
 
-  if (meta.minYear === null || meta.maxYear === null) {
+  if (meta.minYear === null) {
     yearRange = { min: null, max: null };
-  } else if (yearRange.min === null || yearRange.max === null) {
+  } else if (yearRange.min === null) {
     yearRange = { min: meta.minYear, max: meta.maxYear };
   } else {
     const min = Math.max(meta.minYear, Math.min(yearRange.min, meta.maxYear));
     const max = Math.max(meta.minYear, Math.min(yearRange.max, meta.maxYear));
     yearRange = { min: Math.min(min, max), max: Math.max(min, max) };
   }
-
-  if (!SORT_OPTIONS.some(option => option.value === sortMode)) sortMode = 'custom';
 }
 
-function renderYearRange(meta) {
-  if (meta.minYear === null || meta.maxYear === null) {
-    return '<div class="list-year-range list-year-range--empty">No year data available</div>';
-  }
+/* ==================== filters ==================== */
 
-  const fill = getYearRangeFill(meta.minYear, meta.maxYear, yearRange.min, yearRange.max);
-  const isDefaultRange = yearRange.min === meta.minYear && yearRange.max === meta.maxYear;
-  return `<div class="list-year-range">
-    <div class="list-year-range__header">
-      <span class="list-year-range__value" id="list-year-range-label">${yearRange.min} - ${yearRange.max}</span>
-      <button type="button" class="list-year-range__reset" id="list-year-reset" ${isDefaultRange ? 'disabled' : ''} style="${isDefaultRange ? 'visibility:hidden' : ''}">Reset</button>
-    </div>
-    <div class="list-year-range__sliders">
-      <div class="list-year-range__track"></div>
-      <div class="list-year-range__fill" id="list-year-range-fill" style="left:${fill.left}%;width:${fill.width}%"></div>
-      <input type="range" id="list-year-min" min="${meta.minYear}" max="${meta.maxYear}" value="${yearRange.min}" class="list-year-range__input">
-      <input type="range" id="list-year-max" min="${meta.minYear}" max="${meta.maxYear}" value="${yearRange.max}" class="list-year-range__input">
-    </div>
-    <div class="list-year-range__ends"><span>${meta.minYear}</span><span>${meta.maxYear}</span></div>
-  </div>`;
-}
-
-function bindYearRangeControls(meta) {
-  const minInput = document.getElementById('list-year-min');
-  const maxInput = document.getElementById('list-year-max');
-  const resetBtn = document.getElementById('list-year-reset');
-
-  if (minInput && maxInput) {
-    const applyYearRange = async source => {
-      let nextMin = parseInt(minInput.value, 10);
-      let nextMax = parseInt(maxInput.value, 10);
-
-      if (source === 'min' && nextMin > nextMax) nextMax = nextMin;
-      if (source === 'max' && nextMax < nextMin) nextMin = nextMax;
-
-      minInput.value = String(nextMin);
-      maxInput.value = String(nextMax);
-      yearRange = { min: nextMin, max: nextMax };
-      updateYearRangeUi(meta.minYear, meta.maxYear, nextMin, nextMax);
-      await renderItems();
-    };
-
-    minInput.addEventListener('input', async () => applyYearRange('min'));
-    maxInput.addEventListener('input', async () => applyYearRange('max'));
-  }
-
-  resetBtn?.addEventListener('click', async () => {
-    yearRange = { min: meta.minYear, max: meta.maxYear };
-    updateYearRangeUi(meta.minYear, meta.maxYear, yearRange.min, yearRange.max);
-    await renderFilterControls();
-    await renderItems();
-  });
-}
-
-function updateYearRangeUi(minYear, maxYear, selectedMin, selectedMax) {
-  const label = document.getElementById('list-year-range-label');
-  const fillEl = document.getElementById('list-year-range-fill');
-  const resetBtn = document.getElementById('list-year-reset');
-  if (label) label.textContent = `${selectedMin} - ${selectedMax}`;
-  if (fillEl) {
-    const fill = getYearRangeFill(minYear, maxYear, selectedMin, selectedMax);
-    fillEl.style.left = `${fill.left}%`;
-    fillEl.style.width = `${fill.width}%`;
-  }
-  if (resetBtn) {
-    const isDefaultRange = selectedMin === minYear && selectedMax === maxYear;
-    resetBtn.disabled = isDefaultRange;
-    resetBtn.style.visibility = isDefaultRange ? 'hidden' : 'visible';
-  }
-}
-
-function getYearRangeFill(minYear, maxYear, selectedMin, selectedMax) {
-  const span = Math.max(maxYear - minYear, 1);
-  const left = ((selectedMin - minYear) / span) * 100;
-  const right = ((selectedMax - minYear) / span) * 100;
-  return {
-    left: Math.max(0, Math.min(left, 100)),
-    width: Math.max(0, Math.min(right - left, 100)),
-  };
-}
-
-async function renderItems() {
+async function paintFilters() {
   const list = await store.getList(listId);
   if (!list) return;
 
-  const container = document.getElementById('list-items');
-  if (!container) return;
+  const items = await details(list.items);
+  const meta = filterMeta(items);
+  normalise(meta);
 
-  const itemDetails = await getListItemDetails(list.items);
-  const meta = getFilterMeta(itemDetails);
-  const hasTypeFilter = meta.availableTypes.some(type => !activeTypes.has(type));
-  const hasGenreFilter = activeGenres.size > 0;
-  const hasYearFilter = meta.minYear !== null && (yearRange.min !== meta.minYear || yearRange.max !== meta.maxYear);
-  const hasFiltering = Boolean(searchQ || hasTypeFilter || hasGenreFilter || hasYearFilter);
-  const visibleItems = sortItemDetails(itemDetails.filter(matchesFilters));
-  const canReorder = sortMode === 'custom' && !hasFiltering;
+  const yearHost = document.getElementById('year-filter');
+  const typeHost = document.getElementById('type-filters');
+  const genreHost = document.getElementById('genre-filters');
+  if (!yearHost || !typeHost || !genreHost) return;
+
+  yearHost.innerHTML = meta.minYear === null
+    ? '<p class="muted" style="font-size:12.5px">No year data</p>'
+    : `<div class="dual-range">
+        <span class="dual-range__track"></span>
+        <span class="dual-range__fill" id="year-fill"></span>
+        <input type="range" id="year-min" min="${meta.minYear}" max="${meta.maxYear}" value="${yearRange.min}">
+        <input type="range" id="year-max" min="${meta.minYear}" max="${meta.maxYear}" value="${yearRange.max}">
+      </div>
+      <div class="dual-range__ends">
+        <span>${meta.minYear}</span>
+        <span id="year-label">${yearRange.min} – ${yearRange.max}</span>
+        <span>${meta.maxYear}</span>
+      </div>`;
+
+  typeHost.innerHTML = TYPES.map(type => {
+    const available = meta.types.includes(type);
+    return `<button type="button" class="chip ${available && activeTypes.has(type) ? 'is-on' : ''}"
+                    data-type="${type}" ${available ? '' : 'disabled'}>${TYPE_LABELS[type]}</button>`;
+  }).join('');
+
+  genreHost.innerHTML = meta.genres.length
+    ? `<button type="button" class="pill ${activeGenres.size === 0 ? 'is-in' : ''}" data-genre-all>All</button>
+       ${meta.genres.map(genre =>
+        `<button type="button" class="pill ${activeGenres.has(genre) ? 'is-in' : ''}"
+                 data-genre="${escapeHtml(genre)}">${escapeHtml(genre)}</button>`).join('')}`
+    : '<p class="muted" style="font-size:12.5px">No genre data</p>';
+
+  paintYearFill(meta);
+
+  const minInput = document.getElementById('year-min');
+  const maxInput = document.getElementById('year-max');
+
+  const applyYear = async source => {
+    let min = parseInt(minInput.value, 10);
+    let max = parseInt(maxInput.value, 10);
+
+    if (source === 'min' && min > max) max = min;
+    if (source === 'max' && max < min) min = max;
+
+    minInput.value = String(min);
+    maxInput.value = String(max);
+    yearRange = { min, max };
+
+    document.getElementById('year-label').textContent = `${min} – ${max}`;
+    paintYearFill(meta);
+    await paintItems();
+  };
+
+  minInput?.addEventListener('input', () => applyYear('min'));
+  maxInput?.addEventListener('input', () => applyYear('max'));
+
+  // These two hosts survive re-renders, so delegate exactly once.
+  if (!typeHost.dataset.bound) {
+    typeHost.dataset.bound = '1';
+
+    typeHost.addEventListener('click', async event => {
+      const button = event.target.closest('[data-type]');
+      if (!button || button.disabled) return;
+
+      const type = button.dataset.type;
+      const available = [...activeTypes];
+
+      if (activeTypes.has(type)) {
+        if (available.length === 1) return;
+        activeTypes.delete(type);
+      } else {
+        activeTypes.add(type);
+      }
+
+      await paintFilters();
+      await paintItems();
+    });
+  }
+
+  if (!genreHost.dataset.bound) {
+    genreHost.dataset.bound = '1';
+
+    genreHost.addEventListener('click', async event => {
+      if (event.target.closest('[data-genre-all]')) {
+        activeGenres.clear();
+      } else {
+        const button = event.target.closest('[data-genre]');
+        if (!button) return;
+
+        const genre = button.dataset.genre;
+        activeGenres.has(genre) ? activeGenres.delete(genre) : activeGenres.add(genre);
+      }
+
+      await paintFilters();
+      await paintItems();
+    });
+  }
+}
+
+function paintYearFill(meta) {
+  const fill = document.getElementById('year-fill');
+  if (!fill || meta.minYear === null) return;
+
+  const span = Math.max(meta.maxYear - meta.minYear, 1);
+  const left = ((yearRange.min - meta.minYear) / span) * 100;
+  const right = ((yearRange.max - meta.minYear) / span) * 100;
+
+  fill.style.left = `${left}%`;
+  fill.style.width = `${Math.max(0, right - left)}%`;
+}
+
+function matches(item) {
+  if (query && !item.searchText.includes(query)) return false;
+  if (!activeTypes.has(item.mediaType)) return false;
+  if (activeGenres.size > 0 && !item.filterGenres.some(genre => activeGenres.has(genre))) return false;
+
+  if (yearRange.min !== null) {
+    const narrowed = yearBounds.min !== null
+      && (yearRange.min !== yearBounds.min || yearRange.max !== yearBounds.max);
+
+    if (item.filterYearNumber === null) return !narrowed;
+    if (item.filterYearNumber < yearRange.min || item.filterYearNumber > yearRange.max) return false;
+  }
+
+  return true;
+}
+
+function sortItems(items) {
+  const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true });
+  const sorted = [...items];
+
+  if (sortMode === 'rating') {
+    sorted.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || byTitle(a, b));
+  } else if (sortMode === 'alpha') {
+    sorted.sort((a, b) => byTitle(a, b) || a.position - b.position);
+  } else if (sortMode === 'year') {
+    sorted.sort((a, b) => (b.filterYearNumber ?? -1) - (a.filterYearNumber ?? -1) || byTitle(a, b));
+  } else {
+    sorted.sort((a, b) => a.position - b.position);
+  }
+
+  return sorted;
+}
+
+/* ==================== items ==================== */
+
+async function paintItems() {
+  const list = await store.getList(listId);
+  const container = document.getElementById('list-items');
+  if (!list || !container) return;
+
+  const items = await details(list.items);
+  const meta = filterMeta(items);
+
+  const filtering = Boolean(
+    query
+    || meta.types.some(type => !activeTypes.has(type))
+    || activeGenres.size > 0
+    || (meta.minYear !== null && (yearRange.min !== meta.minYear || yearRange.max !== meta.maxYear))
+  );
+
+  const visible = sortItems(items.filter(matches));
+  const canReorder = sortMode === 'custom' && !filtering && !selecting;
 
   teardownSortable();
 
-  if (visibleItems.length === 0) {
+  if (visible.length === 0) {
+    container.className = '';
     container.innerHTML = list.items.length === 0
-      ? `<div class="empty-state" style="width:100%"><div class="empty-state__icon">📋</div><div class="empty-state__title">Empty list</div><div class="empty-state__text">Use Add Items to search movies, shows, and people and drop them straight into this list.</div></div>`
-      : `<div class="empty-state" style="width:100%"><div class="empty-state__icon">🔎</div><div class="empty-state__title">No matching items</div><div class="empty-state__text">Try a different search term or adjust the type, genre, year, or sort filters.</div></div>`;
+      ? emptyState({
+        title: 'Nothing here yet',
+        text: 'Use “Add items” to search TMDB and drop films, shows or people straight in.',
+        iconName: 'lists',
+      })
+      : emptyState({ title: 'No matches', text: 'Loosen the filters or clear the search.', iconName: 'search' });
     return;
   }
 
-  container.innerHTML = visibleItems.map(item => `<div class="list-poster-item ${item.isLandscape ? 'list-poster-item--landscape' : ''}" data-item-id="${item._id}">
-      <input type="number" class="list-poster-item__pos" value="${item.position}" min="1" max="${list.items.length}" data-pos-input title="${canReorder ? 'Change position' : 'Position editing is available only in Custom Order with no active filters'}" ${canReorder ? '' : 'disabled'}>
-      ${item.rating ? `<span class="list-poster-item__rating">★${item.rating}</span>` : ''}
-      <a href="#${item.route}">${item.poster ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" style="${item.isLandscape ? 'aspect-ratio:16/9' : ''}">` : `<div class="no-poster">${escapeHtml(item.title)}</div>`}</a>
-      <div class="list-poster-item__actions">
-        <button class="btn btn--sm btn--ghost ${item.noteText ? 'has-tooltip' : ''}" data-note-id="${item._id}" title="Note" ${item.noteText ? `data-tooltip="${item.noteText}"` : ''}>📝</button>
-        <button class="btn btn--sm btn--danger" data-remove-id="${item._id}" title="Remove">✕</button>
-      </div>
-      <div class="list-poster-item__info">
-        <div class="list-poster-item__title"><a href="#${item.route}" style="color:var(--text)">${escapeHtml(item.title)}</a></div>
-        <div class="list-poster-item__sub">${item.displayYear ? `${item.displayYear} · ` : ''}<span class="badge badge--${item.mediaType}">${item.mediaType}</span>${item.metaSuffix ? ` · ${escapeHtml(item.metaSuffix)}` : ''}${item.plays > 0 ? ` · ×${item.plays}` : ''}</div>
-      </div>
-    </div>`).join('');
+  container.className = `grid ${selecting ? 'is-selecting' : ''}`;
+  container.innerHTML = visible.map(item => card({
+    href: `#${item.route}`,
+    image: item.poster,
+    title: item.title,
+    sub: escapeHtml(getListItemMetaLabel(item)),
+    rating: item.rating,
+    rank: canReorder ? item.position : null,
+    shape: item.isLandscape ? 'landscape' : 'portrait',
+    hover: true,
+    id: item._id,
+    tilt: !selecting,
+    quick: [
+      { icon: 'note', label: item.noteText || 'Add a note', action: 'note' },
+      { icon: 'trash', label: 'Remove from list', action: 'remove', danger: true },
+    ],
+  })).join('');
 
-  if (canReorder && visibleItems.length > 1) {
-    listSortable = Sortable.create(container, {
-      animation: 150,
+  if (canReorder && visible.length > 1) {
+    sortable = Sortable.create(container, {
+      animation: 180,
       ghostClass: 'sortable-ghost',
+      draggable: '.card',
       onEnd: async () => {
-        const newOrder = [...container.querySelectorAll('.list-poster-item')].map(el => {
-          return list.items.find(item => item._id === Number(el.dataset.itemId));
-        }).filter(Boolean);
-        await store.reorderList(listId, newOrder);
-        await renderItems();
-      }
+        const order = [...container.querySelectorAll('.card')]
+          .map(element => list.items.find(item => item._id === Number(element.dataset.cardId)))
+          .filter(Boolean);
+
+        await store.reorderList(listId, order);
+        await paintItems();
+      },
     });
   }
 
-  container.querySelectorAll('[data-pos-input]').forEach(inp => {
-    inp.addEventListener('click', event => event.stopPropagation());
-    inp.addEventListener('change', async () => {
-      if (inp.disabled) return;
-      const row = inp.closest('.list-poster-item');
-      await store.moveListItemTo(listId, Number(row.dataset.itemId), parseInt(inp.value, 10));
-      await renderItems();
+  container.querySelectorAll('[data-card-action="remove"]').forEach(button => {
+    button.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      await store.removeListItemById(listId, Number(button.dataset.cardId));
+      showToast('Removed from list', 'info');
+      await refreshPage();
     });
   });
 
-  container.querySelectorAll('[data-remove-id]').forEach(btn => {
-    btn.addEventListener('click', async event => {
+  container.querySelectorAll('[data-card-action="note"]').forEach(button => {
+    button.addEventListener('click', async event => {
       event.preventDefault();
-      await store.removeListItemById(listId, Number(btn.dataset.removeId));
-      showToast('Removed', 'success');
-      await refreshListPage();
-    });
-  });
+      event.stopPropagation();
 
-  container.querySelectorAll('[data-note-id]').forEach(btn => {
-    btn.addEventListener('click', async event => {
-      event.preventDefault();
-      const itemId = Number(btn.dataset.noteId);
-      const currentList = await store.getList(listId);
-      const item = currentList.items.find(entry => entry._id === itemId);
-      showModal('Note', `<textarea class="form-textarea" id="note-text">${escapeHtml(item?.notes || '')}</textarea>`, `<button class="btn" id="mc">Cancel</button><button class="btn btn--primary" id="ms">Save</button>`);
-      document.getElementById('mc')?.addEventListener('click', hideModal);
-      document.getElementById('ms')?.addEventListener('click', async () => {
+      const itemId = Number(button.dataset.cardId);
+      const current = await store.getList(listId);
+      const item = current.items.find(row => row._id === itemId);
+
+      showModal(
+        'Note',
+        `<textarea class="textarea" id="note-text" autofocus>${escapeHtml(item?.notes || '')}</textarea>`,
+        `<button class="btn" data-modal-cancel>Cancel</button>
+         <button class="btn btn--primary" data-save-note>Save</button>`
+      );
+
+      document.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
+      document.querySelector('[data-save-note]')?.addEventListener('click', async () => {
         await store.updateListItemNoteById(itemId, document.getElementById('note-text').value);
         hideModal();
-        showToast('Saved', 'success');
-        await renderItems();
+        showToast('Note saved', 'success');
+        await paintItems();
       });
     });
   });
 
-  // Selection mode: apply selecting class and bind clicks
-  if (isSelecting) {
-    container.classList.add('selecting');
-    container.querySelectorAll('.list-poster-item').forEach(el => {
-      if (selectedIds.has(el.dataset.itemId)) el.classList.add('selected');
-      el.addEventListener('click', handleSelectClick);
+  if (selecting) {
+    container.querySelectorAll('.card').forEach(element => {
+      if (selected.has(element.dataset.cardId)) element.classList.add('is-picked');
+      element.addEventListener('click', onSelectClick);
     });
-  } else {
-    container.classList.remove('selecting');
   }
+
+  enhance(container);
 }
 
-function matchesFilters(item) {
-  if (searchQ && !item.searchText.includes(searchQ)) return false;
-  if (!activeTypes.has(item.mediaType)) return false;
-  if (activeGenres.size > 0 && !item.filterGenres.some(genre => activeGenres.has(genre))) return false;
-  if (yearRange.min !== null) {
-    const hasConstrainedYearRange = availableYearBounds.min !== null && availableYearBounds.max !== null &&
-      (yearRange.min !== availableYearBounds.min || yearRange.max !== availableYearBounds.max);
-    if (item.filterYearNumber === null) return !hasConstrainedYearRange;
-    if (item.filterYearNumber < yearRange.min || item.filterYearNumber > yearRange.max) return false;
-  }
-  return true;
-}
-
-function sortItemDetails(items) {
-  const sorted = [...items];
-  if (sortMode === 'rating') {
-    sorted.sort((a, b) => {
-      const ratingA = a.rating ?? -1;
-      const ratingB = b.rating ?? -1;
-      return ratingB - ratingA || a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }) || a.position - b.position;
-    });
-    return sorted;
-  }
-  if (sortMode === 'alpha') {
-    sorted.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }) || a.position - b.position);
-    return sorted;
-  }
-  sorted.sort((a, b) => a.position - b.position);
-  return sorted;
-}
-
-function getFilterMeta(itemDetails) {
-  const years = [...new Set(itemDetails.map(item => item.filterYearNumber).filter(year => Number.isFinite(year)))].sort((a, b) => a - b);
-  return {
-    availableTypes: [...new Set(itemDetails.map(item => item.mediaType))],
-    genres: [...new Set(itemDetails.flatMap(item => item.filterGenres))].sort((a, b) => a.localeCompare(b)),
-    minYear: years.length > 0 ? years[0] : null,
-    maxYear: years.length > 0 ? years[years.length - 1] : null,
-  };
-}
-
-async function getListSummary(list) {
+async function summarise(list) {
   const history = await store.getHistory();
-  let totalRuntime = 0;
-  let watchedCount = 0;
-  let trackableCount = 0;
+  let runtime = 0;
+  let watched = 0;
+  let trackable = 0;
 
   for (const item of list.items) {
     if (item.mediaType === 'person') continue;
-    trackableCount++;
+    trackable++;
 
     if (item.mediaType === 'episode') {
-      totalRuntime += 45;
+      runtime += 45;
     } else if (item.mediaType === 'season') {
-      totalRuntime += await store.getSeasonRuntimeMinutes(item.showTmdbId || item.tmdbId, item.seasonNumber);
+      runtime += await store.getSeasonRuntimeMinutes(item.showTmdbId || item.tmdbId, item.seasonNumber);
     } else if (item.mediaType === 'tv') {
-      totalRuntime += await store.getTvTotalRuntimeMinutes(item.tmdbId);
+      runtime += await store.getTvTotalRuntimeMinutes(item.tmdbId);
     } else {
       const cached = await store.getCached(item.tmdbId, item.mediaType);
-      if (cached?.runtime) totalRuntime += cached.runtime;
-      else totalRuntime += 120;
+      runtime += cached?.runtime || 120;
     }
 
-    if (item.mediaType === 'episode') {
-      if (history.some(entry => entry.showTmdbId == (item.showTmdbId || item.tmdbId) && entry.seasonNumber === item.seasonNumber && entry.episodeNumber === item.episodeNumber)) {
-        watchedCount++;
-      }
-    } else if (history.some(entry => entry.tmdbId == item.tmdbId)) {
-      watchedCount++;
-    }
+    const seen = item.mediaType === 'episode'
+      ? history.some(entry =>
+        entry.showTmdbId == (item.showTmdbId || item.tmdbId)
+        && entry.seasonNumber === item.seasonNumber
+        && entry.episodeNumber === item.episodeNumber)
+      : history.some(entry => entry.tmdbId == item.tmdbId);
+
+    if (seen) watched++;
   }
 
   return {
-    totalRuntime,
-    watchedCount,
-    pctComplete: trackableCount > 0 ? Math.round((watchedCount / trackableCount) * 100) : 0,
+    runtime,
+    watched,
+    trackable,
+    percent: trackable > 0 ? Math.round((watched / trackable) * 100) : 0,
   };
 }
 
-async function getListItemDetails(items) {
-  const details = [];
-  for (const item of items) details.push(await buildListItemDetail(item));
-  return details;
-}
+/* ==================== add items ==================== */
 
-async function openAddItemsModal() {
-  const currentList = await store.getList(listId);
-  const existingKeys = new Set((currentList?.items || []).map(item => `${item.mediaType}_${item.tmdbId}`));
+async function openAddItems() {
+  const list = await store.getList(listId);
+  const existing = new Set((list?.items || []).map(item => `${item.mediaType}_${item.tmdbId}`));
+
   const overlay = showModal(
-    'Add Items',
-    `<div class="form-group">
-      <label class="form-label">Search movies, shows, and people</label>
-      <input class="form-input" id="list-add-search" placeholder="Start typing a title or person..." autofocus>
-    </div>
-    <div class="list-add-search-results" id="list-add-results">
-      <div class="list-add-search-hint">Type at least 2 characters. Click any result to add it to this list.</div>
-    </div>`,
-    `<button class="btn" id="mc">Close</button>`
+    'Add to this list',
+    `<div class="field">
+       <input class="input" id="add-search" placeholder="Search films, shows and people…" autofocus>
+     </div>
+     <div id="add-results" style="min-height:220px">
+       <p class="muted" style="text-align:center;padding:40px 0;font-size:13px">
+         Type at least two characters. Every result comes straight from TMDB.
+       </p>
+     </div>`,
+    `<button class="btn" data-modal-cancel>Done</button>`,
+    { size: 'wide' }
   );
-  document.getElementById('mc')?.addEventListener('click', hideModal);
 
-  const input = overlay.querySelector('#list-add-search');
-  const resultsEl = overlay.querySelector('#list-add-results');
-  const latestResults = new Map();
-  let searchToken = 0;
+  overlay.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
 
-  const bindResultClicks = () => {
-    resultsEl.querySelectorAll('[data-add-key]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const key = btn.dataset.addKey;
-        if (existingKeys.has(key)) {
-          showToast('Already in this list', 'info');
-          return;
-        }
+  const input = overlay.querySelector('#add-search');
+  const results = overlay.querySelector('#add-results');
+  const cache = new Map();
+  let token = 0;
 
-        const result = latestResults.get(key);
+  const paint = (items, term) => {
+    cache.clear();
+    for (const item of items) cache.set(`${item.media_type}_${item.id}`, item);
+
+    if (term.length < 2) return;
+
+    if (items.length === 0) {
+      results.innerHTML = `<p class="muted" style="text-align:center;padding:40px 0">No results for “${escapeHtml(term)}”.</p>`;
+      return;
+    }
+
+    results.innerHTML = items.slice(0, 12).map(item => {
+      const key = `${item.media_type}_${item.id}`;
+      const isPerson = item.media_type === 'person';
+      const title = item.title || item.name || 'Untitled';
+      const year = getFilterYear(item.release_date || item.first_air_date);
+
+      const art = isPerson
+        ? (item.profile_path ? tmdb.IMG.profile(item.profile_path, 'w185') : null)
+        : (item.poster_path ? tmdb.IMG.posterThumb(item.poster_path) : null);
+
+      return `<button type="button" class="row" style="width:100%;text-align:left"
+                      data-add="${key}" ${existing.has(key) ? 'disabled' : ''}>
+        <span class="row__art ${isPerson ? 'row__art--round' : ''}">
+          ${art ? `<img src="${art}" alt="" loading="lazy">` : '<span class="noart">?</span>'}
+        </span>
+        <span class="row__body">
+          <span class="row__title">${escapeHtml(title)}</span>
+          <span class="row__meta">
+            <span class="badge badge--${item.media_type}">${item.media_type}</span>
+            ${year || (isPerson ? escapeHtml(item.known_for_department || '') : '')}
+            ${item.vote_average ? `· ★ ${item.vote_average.toFixed(1)}` : ''}
+          </span>
+        </span>
+        <span class="badge ${existing.has(key) ? 'badge--watched' : ''}">
+          ${existing.has(key) ? 'Added' : 'Add'}
+        </span>
+      </button>`;
+    }).join('');
+
+    results.querySelectorAll('[data-add]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const key = button.dataset.add;
+        const result = cache.get(key);
         if (!result) return;
 
         const mediaType = result.media_type;
         const tmdbId = Number(result.id);
-        const title = result.title || result.name || '';
-        const beforeCount = currentList?.items.length || 0;
-        const cached = await store.getCached(tmdbId, mediaType);
-        if (!cached) await store.setCache(tmdbId, mediaType, result);
 
-        const updatedList = await store.addToList(listId, { tmdbId, mediaType, title });
-        if ((updatedList?.items.length || 0) <= beforeCount) {
-          existingKeys.add(key);
-          btn.disabled = true;
-          btn.querySelector('.list-add-search-result__state')?.replaceChildren(buildAddedBadge());
-          showToast('Already in this list', 'info');
-          return;
+        if (!await store.getCached(tmdbId, mediaType)) {
+          await store.setCache(tmdbId, mediaType, result);
         }
 
-        hideModal();
-        showToast('Added!', 'success');
-        await refreshListPage();
+        await store.addToList(listId, {
+          tmdbId,
+          mediaType,
+          title: result.title || result.name || '',
+        });
+
+        existing.add(key);
+        button.disabled = true;
+        button.querySelector('.badge:last-child').textContent = 'Added';
+        button.querySelector('.badge:last-child').classList.add('badge--watched');
+
+        showToast('Added to list', 'success', 1600);
+        keepStateOnInit = true;
       });
     });
   };
 
-  const renderResults = (items, query) => {
-    latestResults.clear();
-    for (const item of items) latestResults.set(`${item.media_type}_${item.id}`, item);
+  const search = debounce(async raw => {
+    const term = raw.trim();
+    token += 1;
+    const current = token;
 
-    if (query.length < 2) {
-      resultsEl.innerHTML = '<div class="list-add-search-hint">Type at least 2 characters. Click any result to add it to this list.</div>';
-      return;
-    }
+    if (term.length < 2) { paint([], term); return; }
 
-    if (items.length === 0) {
-      resultsEl.innerHTML = `<div class="list-add-search-hint">No results found for "${escapeHtml(query)}".</div>`;
-      return;
-    }
-
-    resultsEl.innerHTML = items.slice(0, 10).map(item => {
-      const key = `${item.media_type}_${item.id}`;
-      const title = item.title || item.name || 'Untitled';
-      const year = getFilterYear(item.release_date || item.first_air_date);
-      const poster = item.media_type === 'person'
-        ? (item.profile_path ? api.IMG.profile(item.profile_path, 'w185') : '')
-        : (item.poster_path ? api.IMG.poster(item.poster_path, 'w92') : '');
-      const added = existingKeys.has(key);
-      const metaSuffix = item.media_type === 'person' ? (item.known_for_department || '') : year;
-
-      return `<button type="button" class="list-add-search-result" data-add-key="${key}" ${added ? 'disabled' : ''}>
-        ${poster ? `<img src="${poster}" class="list-add-search-result__poster" loading="lazy" alt="${escapeHtml(title)}">` : '<div class="list-add-search-result__poster no-poster">?</div>'}
-        <div class="list-add-search-result__body">
-          <div class="list-add-search-result__title">${escapeHtml(title)}</div>
-          <div class="list-add-search-result__meta"><span class="badge badge--${item.media_type}">${item.media_type}</span>${metaSuffix ? `<span>${escapeHtml(metaSuffix)}</span>` : ''}</div>
-        </div>
-        <div class="list-add-search-result__state">${added ? buildAddedBadge().outerHTML : '<span class="badge">Add</span>'}</div>
-      </button>`;
-    }).join('');
-
-    bindResultClicks();
-  };
-
-  const runSearch = debounce(async rawQuery => {
-    const query = rawQuery.trim();
-    searchToken += 1;
-    const token = searchToken;
-
-    if (query.length < 2) {
-      renderResults([], query);
-      return;
-    }
-
-    resultsEl.innerHTML = '<div class="list-add-search-hint">Searching...</div>';
+    results.innerHTML = '<div class="loading"><span class="spinner"></span> Searching TMDB…</div>';
 
     try {
-      const results = await api.searchMulti(query);
-      if (token !== searchToken) return;
-      renderResults(results, query);
+      const items = await tmdb.searchMulti(term);
+      if (current !== token) return;
+      paint(items, term);
     } catch {
-      if (token !== searchToken) return;
-      resultsEl.innerHTML = '<div class="list-add-search-hint">Search failed. Please try again.</div>';
+      if (current !== token) return;
+      results.innerHTML = '<p class="muted" style="text-align:center;padding:40px 0">Search failed. Try again.</p>';
     }
-  }, 300);
+  }, 280);
 
-  input?.addEventListener('input', () => runSearch(input.value));
-  input?.focus();
+  input?.addEventListener('input', () => search(input.value));
+
+  overlay.querySelector('[data-modal-close]')?.addEventListener('click', () => refreshPage());
+  overlay.querySelector('[data-modal-cancel]')?.addEventListener('click', () => refreshPage());
 }
 
-function buildAddedBadge() {
-  const badge = document.createElement('span');
-  badge.className = 'badge badge--watched';
-  badge.textContent = 'Added';
-  return badge;
-}
+/* ==================== selection mode ==================== */
 
-function teardownSortable() {
-  if (!listSortable) return;
-  listSortable.destroy();
-  listSortable = null;
-}
-
-async function refreshListPage() {
-  preserveStateOnNextInit = true;
-  teardownSortable();
-  const main = document.querySelector('.main-content');
-  if (!main) {
-    preserveStateOnNextInit = false;
-    return;
-  }
-  main.innerHTML = await render({ id: listId });
-  await init({ id: listId });
-}
-
-/* ===== SELECTION MODE ===== */
 function toggleSelectMode() {
-  if (isSelecting) {
-    exitSelectMode();
-  } else {
-    isSelecting = true;
-    selectedIds.clear();
-    const btn = document.getElementById('toggle-select');
-    if (btn) { btn.textContent = '✕ Cancel'; btn.classList.add('btn--primary'); }
-    const container = document.getElementById('list-items');
-    container?.classList.add('selecting');
-    // Re-bind item clicks for selection
-    container?.querySelectorAll('.list-poster-item').forEach(el => {
-      el.addEventListener('click', handleSelectClick);
-    });
-    updateSelectBar();
+  selecting ? exitSelectMode() : enterSelectMode();
+}
+
+function enterSelectMode() {
+  selecting = true;
+  selected.clear();
+
+  const button = document.getElementById('toggle-select');
+  if (button) {
+    button.innerHTML = `${icon('close')} Cancel`;
+    button.classList.add('is-on');
   }
+
+  paintItems().then(paintSelectBar);
 }
 
 function exitSelectMode() {
-  isSelecting = false;
-  selectedIds.clear();
-  const btn = document.getElementById('toggle-select');
-  if (btn) { btn.textContent = '☐ Select'; btn.classList.remove('btn--primary'); }
-  const container = document.getElementById('list-items');
-  container?.classList.remove('selecting');
-  container?.querySelectorAll('.list-poster-item.selected').forEach(el => el.classList.remove('selected'));
-  removeSelectBar();
-}
+  selecting = false;
+  selected.clear();
 
-function handleSelectClick(e) {
-  e.preventDefault();
-  e.stopPropagation();
-  const el = e.currentTarget;
-  const id = el.dataset.itemId;
-  if (selectedIds.has(id)) {
-    selectedIds.delete(id);
-    el.classList.remove('selected');
-  } else {
-    selectedIds.add(id);
-    el.classList.add('selected');
+  const button = document.getElementById('toggle-select');
+  if (button) {
+    button.innerHTML = `${icon('checkCircle')} Select`;
+    button.classList.remove('is-on');
   }
-  updateSelectBar();
+
+  document.getElementById('select-bar')?.remove();
+  document.getElementById('list-items')?.classList.remove('is-selecting');
+  document.querySelectorAll('.card.is-picked').forEach(element => element.classList.remove('is-picked'));
 }
 
-function updateSelectBar() {
-  removeSelectBar();
-  if (!isSelecting) return;
-  const count = selectedIds.size;
+function onSelectClick(event) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  const element = event.currentTarget;
+  const id = element.dataset.cardId;
+
+  if (selected.has(id)) {
+    selected.delete(id);
+    element.classList.remove('is-picked');
+  } else {
+    selected.add(id);
+    element.classList.add('is-picked');
+  }
+
+  paintSelectBar();
+}
+
+function paintSelectBar() {
+  document.getElementById('select-bar')?.remove();
+  if (!selecting) return;
+
   const bar = document.createElement('div');
-  bar.className = 'list-select-bar';
-  bar.id = 'list-select-bar';
+  bar.className = 'select-bar';
+  bar.id = 'select-bar';
   bar.innerHTML = `
-    <div class="list-select-bar__count">${count} item${count !== 1 ? 's' : ''} selected</div>
-    <button class="btn btn--sm" id="sel-all">Select All</button>
-    <button class="btn btn--sm" id="sel-copy" ${count === 0 ? 'disabled' : ''}>Copy to…</button>
-    <button class="btn btn--sm btn--primary" id="sel-move" ${count === 0 ? 'disabled' : ''}>Move to…</button>
-    <button class="btn btn--sm" id="sel-cancel">Cancel</button>
-  `;
+    <span class="select-bar__count">${plural(selected.size, 'item')} selected</span>
+    <button class="btn btn--sm" data-select-all>Select all</button>
+    <button class="btn btn--sm" data-bulk="copy" ${selected.size ? '' : 'disabled'}>Copy to…</button>
+    <button class="btn btn--sm btn--primary" data-bulk="move" ${selected.size ? '' : 'disabled'}>Move to…</button>
+    <button class="btn btn--sm btn--danger" data-bulk-remove ${selected.size ? '' : 'disabled'}>Remove</button>
+    <button class="btn btn--sm btn--ghost" data-select-cancel>${icon('close')}</button>`;
+
   document.body.appendChild(bar);
-  bar.querySelector('#sel-cancel')?.addEventListener('click', exitSelectMode);
-  bar.querySelector('#sel-all')?.addEventListener('click', selectAll);
-  bar.querySelector('#sel-copy')?.addEventListener('click', () => openBulkModal('copy'));
-  bar.querySelector('#sel-move')?.addEventListener('click', () => openBulkModal('move'));
-}
 
-function removeSelectBar() {
-  document.getElementById('list-select-bar')?.remove();
-}
+  bar.querySelector('[data-select-cancel]')?.addEventListener('click', exitSelectMode);
 
-function selectAll() {
-  const container = document.getElementById('list-items');
-  container?.querySelectorAll('.list-poster-item').forEach(el => {
-    selectedIds.add(el.dataset.itemId);
-    el.classList.add('selected');
+  bar.querySelector('[data-select-all]')?.addEventListener('click', () => {
+    document.querySelectorAll('#list-items .card').forEach(element => {
+      selected.add(element.dataset.cardId);
+      element.classList.add('is-picked');
+    });
+
+    paintSelectBar();
   });
-  updateSelectBar();
+
+  bar.querySelectorAll('[data-bulk]').forEach(button => {
+    button.addEventListener('click', () => openBulkModal(button.dataset.bulk));
+  });
+
+  bar.querySelector('[data-bulk-remove]')?.addEventListener('click', async () => {
+    const ok = await confirmModal({
+      title: `Remove ${plural(selected.size, 'item')}?`,
+      message: 'They leave this list only.',
+      confirmLabel: 'Remove',
+      danger: true,
+    });
+
+    if (!ok) return;
+
+    for (const id of selected) await store.removeListItemById(listId, Number(id));
+
+    showToast('Removed', 'info');
+    exitSelectMode();
+    await refreshPage();
+  });
 }
 
 async function openBulkModal(mode) {
-  const allLists = await store.getLists();
-  const otherLists = allLists.filter(l => l.id !== listId);
-  if (otherLists.length === 0) {
-    showToast('No other lists available. Create one first.', 'info');
+  const lists = await store.getLists();
+  const others = lists.filter(list => list.id !== listId);
+
+  if (others.length === 0) {
+    showToast('Create another list first', 'info');
     return;
   }
-  const count = selectedIds.size;
+
   const verb = mode === 'move' ? 'Move' : 'Copy';
-  showModal(
-    `${verb} ${count} item${count !== 1 ? 's' : ''} to…`,
-    otherLists.map(l => `<div class="media-row" style="cursor:pointer" data-target-list="${l.id}"><div class="media-row__info"><div class="media-row__title">${escapeHtml(l.name)}</div><div class="media-row__meta">${l.items.length} items</div></div></div>`).join(''),
-    `<button class="btn" id="mc">Cancel</button>`
+
+  const overlay = showModal(
+    `${verb} ${plural(selected.size, 'item')} to…`,
+    others.map(list => `<button type="button" class="row" style="width:100%;text-align:left" data-target="${list.id}">
+      <span class="row__body">
+        <span class="row__title">${escapeHtml(list.name)}</span>
+        <span class="row__meta">${plural(list.items.length, 'item')}</span>
+      </span>
+      ${icon('arrowRight')}
+    </button>`).join(''),
+    `<button class="btn" data-modal-cancel>Cancel</button>`
   );
-  document.getElementById('mc')?.addEventListener('click', hideModal);
-  document.querySelectorAll('[data-target-list]').forEach(el => {
-    el.addEventListener('click', async () => {
-      const targetId = el.dataset.targetList;
-      const ids = [...selectedIds];
-      let moved = 0;
-      if (mode === 'move') {
-        moved = await store.moveItemsToList(listId, ids, targetId);
-      } else {
-        moved = await store.copyItemsToList(listId, ids, targetId);
-      }
+
+  overlay.querySelector('[data-modal-cancel]')?.addEventListener('click', () => hideModal());
+
+  overlay.querySelectorAll('[data-target]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const ids = [...selected];
+
+      const moved = mode === 'move'
+        ? await store.moveItemsToList(listId, ids, button.dataset.target)
+        : await store.copyItemsToList(listId, ids, button.dataset.target);
+
       hideModal();
-      const targetList = otherLists.find(l => l.id === targetId);
-      showToast(`${verb === 'Move' ? 'Moved' : 'Copied'} ${moved} item${moved !== 1 ? 's' : ''} to ${targetList?.name || 'list'}`, 'success');
+      showToast(`${mode === 'move' ? 'Moved' : 'Copied'} ${plural(moved, 'item')}`, 'success');
       exitSelectMode();
-      await refreshListPage();
+      await refreshPage();
     });
   });
+}
+
+/* ==================== plumbing ==================== */
+
+function teardownSortable() {
+  sortable?.destroy();
+  sortable = null;
+}
+
+async function refreshPage() {
+  keepStateOnInit = true;
+  teardownSortable();
+
+  const main = document.querySelector('.main');
+  if (!main) { keepStateOnInit = false; return; }
+
+  main.innerHTML = await render({ id: listId });
+  await init({ id: listId });
+  enhance(main);
 }
