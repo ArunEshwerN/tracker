@@ -363,7 +363,8 @@ a.highlight-card:hover { border-color: var(--accent-line); transform: translateY
 .month-bar[disabled] { cursor: default; }
 
 /* ---- legacy heatmap / histogram used by the review pages ---- */
-.heatmap { display: flex; gap: 3px; overflow-x: auto; padding: 4px 0; }
+.heatmap { display: flex; gap: 3px; overflow-x: auto; overflow-y: hidden; padding: 4px 0; scrollbar-width: none; }
+.heatmap::-webkit-scrollbar { display: none; }
 .heatmap__week { display: flex; flex-direction: column; gap: 3px; }
 .heatmap__day {
   width: 14px; height: 14px;
@@ -380,7 +381,8 @@ a.highlight-card:hover { border-color: var(--accent-line); transform: translateY
 .heatmap-frame { display: flex; gap: 8px; }
 .heatmap-dows { display: flex; flex-direction: column; gap: 3px; padding-top: 18px; flex-shrink: 0; }
 .heatmap-dows span { height: 14px; line-height: 14px; font-family: var(--mono); font-size: 8.5px; color: var(--text-3); }
-.heatmap-scroll { overflow-x: auto; padding-bottom: 4px; }
+.heatmap-scroll { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; scrollbar-width: none; }
+.heatmap-scroll::-webkit-scrollbar { display: none; }
 .heatmap-months { display: flex; height: 15px; margin-bottom: 3px; font-family: var(--mono); font-size: 9px; color: var(--text-3); }
 .heatmap-legend { display: flex; align-items: center; gap: 5px; margin-top: 12px; font-family: var(--mono); font-size: 10px; color: var(--text-3); }
 .heatmap-legend .heatmap__day:hover { transform: none; }

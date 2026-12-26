@@ -23,10 +23,10 @@
   --r-pill: 999px;
 
   /* --- rhythm --- */
-  --header-h: 66px;
-  --max-w: 1520px;
-  --pad: clamp(16px, 3vw, 34px);
-  --gap: 14px;
+  --header-h: 56px;
+  --max-w: 1440px;
+  --pad: clamp(14px, 2.4vw, 28px);
+  --gap: 12px;
 
   /* --- motion --- */
   --ease: cubic-bezier(.32, .72, .28, 1);

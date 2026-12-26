@@ -184,44 +184,48 @@
   display: flex;
   gap: 16px;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x proximity;
   scroll-padding-left: 2px;
-  padding: 6px 2px 18px;
-  scrollbar-width: thin;
+  padding: 12px 4px 14px;
+  scrollbar-width: none;
 }
+.rail::-webkit-scrollbar { display: none; }
 .rail > * { scroll-snap-align: start; flex: 0 0 auto; }
-.rail .card--portrait { width: 172px; }
-.rail .card--landscape { width: 288px; }
-.rail .card--square { width: 152px; }
+.rail .card--portrait { width: 148px; }
+.rail .card--landscape { width: 248px; }
+.rail .card--square { width: 134px; }
 
 .rail-nav {
   position: absolute;
-  top: calc(50% - 24px);
+  top: 10px;
   z-index: 5;
-  width: 40px; height: 40px;
+  width: 34px; height: 34px;
   display: grid; place-items: center;
   border-radius: 50%;
   background: var(--glass);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-2);
   color: var(--text);
   box-shadow: var(--sh-2);
   opacity: 0;
-  transition: opacity var(--t), transform var(--t);
+  pointer-events: none;
+  transition: opacity var(--t), transform var(--t), background var(--t-fast), color var(--t-fast);
 }
-.rail-wrap:hover .rail-nav { opacity: 1; }
-.rail-nav:hover { transform: scale(1.1); }
-.rail-nav[disabled] { opacity: 0 !important; pointer-events: none; }
-.rail-nav--prev { left: -6px; }
-.rail-nav--next { right: -6px; }
+.rail-wrap.is-scrollable .rail-nav { opacity: .92; pointer-events: auto; }
+.rail-wrap.is-scrollable .rail-nav:hover { opacity: 1; transform: scale(1.08); background: var(--surface); }
+.rail-wrap.is-scrollable .rail-nav[disabled] { opacity: .28; pointer-events: none; }
+.rail-nav--prev { right: 46px; }
+.rail-nav--next { right: 6px; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
 }
-.grid--wide { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-.grid--tight { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 13px; }
+.grid--wide { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); }
+.grid--tight { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 11px; }
 
 /* ==================== LIST ROW ==================== */
 .row {
@@ -278,7 +282,15 @@
 .row.sortable-ghost { opacity: .35; background: var(--accent-soft); }
 
 /* ==================== CAST ==================== */
-.cast-rail { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 16px; scrollbar-width: thin; }
+.cast-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 4px 12px;
+  scrollbar-width: none;
+}
+.cast-rail::-webkit-scrollbar { display: none; }
 .cast {
   flex: 0 0 104px;
   text-align: center;

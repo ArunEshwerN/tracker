@@ -5,7 +5,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  font-size: 15px;
+  font-size: 13px;
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
@@ -95,7 +95,7 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
 .main {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 30px var(--pad) 110px;
+  padding: 22px var(--pad) 80px;
 }
 .main--bleed { max-width: none; padding-inline: 0; }
 .main--bleed > .page > *:not(.hero):not(.marquee):not(.bleed) {
@@ -108,35 +108,35 @@ h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 26px;
+  margin-bottom: 20px;
 }
 .page-title {
   font-family: var(--font-editorial);
-  font-size: clamp(34px, 5vw, 54px);
+  font-size: clamp(28px, 4vw, 44px);
   font-weight: 400;
   letter-spacing: -.015em;
   line-height: 1;
 }
 .page-title em { font-style: italic; color: var(--accent); }
-.page-sub { color: var(--text-2); font-size: 14px; margin-top: 8px; max-width: 62ch; }
+.page-sub { color: var(--text-2); font-size: 13px; margin-top: 6px; max-width: 62ch; }
 
 /* --- section --- */
-.section { margin-bottom: 46px; }
+.section { margin-bottom: 36px; }
 .section__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 13px;
 }
 .section__title {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: .09em;
   text-transform: uppercase;

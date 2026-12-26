@@ -1,4 +1,37 @@
 const routes = [];
+const SCROLL_STORAGE_KEY = 'whu:scroll-positions';
+const scrollPositions = loadScrollPositions();
+let activeKey = null;
+let keySeq = Date.now();
+
+function loadScrollPositions() {
+  try {
+    const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+    return raw ? new Map(Object.entries(JSON.parse(raw))) : new Map();
+  } catch {
+    return new Map();
+  }
+}
+
+function saveScrollPosition(key, y) {
+  if (!key) return;
+  scrollPositions.set(key, y);
+  try {
+    // Keep only the most recent 60 entries in sessionStorage.
+    if (scrollPositions.size > 60) {
+      const oldest = scrollPositions.keys().next().value;
+      scrollPositions.delete(oldest);
+    }
+    sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify(Object.fromEntries(scrollPositions)));
+  } catch {
+    // Ignore storage quota errors.
+  }
+}
+
+function nextScrollKey() {
+  keySeq += 1;
+  return `whu-${keySeq}`;
+}
 
 export function addRoute(path, handler) {
   const paramNames = [];
@@ -36,8 +69,21 @@ export function getQuery() {
 }
 
 export function init() {
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+
+  if (!window.history.state?.whuKey) {
+    window.history.replaceState({ ...(window.history.state || {}), whuKey: nextScrollKey() }, '');
+  }
+  activeKey = window.history.state.whuKey;
+
+  window.addEventListener('scroll', () => {
+    if (activeKey) saveScrollPosition(activeKey, window.scrollY);
+  }, { passive: true });
+
   window.addEventListener('hashchange', () => handleRoute());
-  handleRoute();
+  handleRoute({ initial: true });
 }
 
 export async function refreshRoute(options = {}) {
@@ -46,7 +92,25 @@ export async function refreshRoute(options = {}) {
 
 async function handleRoute(options = {}) {
   const preserveScroll = options.preserveScroll === true;
-  const scrollY = window.scrollY;
+  const currentScrollY = window.scrollY;
+
+  if (activeKey && !options.initial) {
+    saveScrollPosition(activeKey, currentScrollY);
+  }
+
+  let targetY = 0;
+  if (preserveScroll) {
+    targetY = currentScrollY;
+  } else if (window.history.state?.whuKey) {
+    activeKey = window.history.state.whuKey;
+    targetY = scrollPositions.get(activeKey) ?? 0;
+  } else {
+    activeKey = nextScrollKey();
+    window.history.replaceState({ ...(window.history.state || {}), whuKey: activeKey }, '');
+    saveScrollPosition(activeKey, 0);
+    targetY = 0;
+  }
+
   const path = getCurrentPath();
   const query = getQuery();
 
@@ -60,7 +124,10 @@ async function handleRoute(options = {}) {
     });
 
     await route.handler(params);
-    window.scrollTo({ top: preserveScroll ? scrollY : 0, behavior: 'instant' });
+    window.scrollTo({ top: targetY, behavior: 'instant' });
+    if (targetY > 0) {
+      requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: 'instant' }));
+    }
     return;
   }
 

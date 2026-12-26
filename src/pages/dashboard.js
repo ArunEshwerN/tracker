@@ -372,23 +372,6 @@ export async function render() {
   const genreMax = genres[0]?.count || 1;
 
   /* ---------- trending ---------- */
-  let trendingCards = '';
-  try {
-    const trending = await tmdb.getTrending('all', 'week');
-
-    trendingCards = trending
-      .filter(item => item.media_type !== 'person' && item.poster_path)
-      .slice(0, 16)
-      .map(item => card({
-        href: item.media_type === 'movie' ? `#/movie/${item.id}` : `#/show/${item.id}`,
-        image: tmdb.IMG.posterCard(item.poster_path),
-        title: item.title || item.name,
-        sub: `${getYear(item.release_date || item.first_air_date)} · ★ ${item.vote_average?.toFixed(1) || '—'}`,
-        blurb: item.overview,
-        hover: true,
-      })).join('');
-  } catch { /* offline is fine, the shelf just disappears */ }
-
   return `<div class="page">
     ${marquee}
 
@@ -473,13 +456,6 @@ export async function render() {
         </div>
       </div>
     </section>
-
-    ${trendingCards ? section({
-      title: 'Trending this week',
-      link: '#/discover',
-      linkLabel: 'Discover more',
-      body: rail(trendingCards),
-    }) : ''}
   </div>`;
 }
 

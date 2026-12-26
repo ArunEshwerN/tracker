@@ -128,6 +128,8 @@ export function initRails(root = document) {
     if (!prev || !next) return;
 
     const sync = () => {
+      const hasOverflow = rail.scrollWidth > rail.clientWidth + 4;
+      wrap.classList.toggle('is-scrollable', hasOverflow);
       const max = rail.scrollWidth - rail.clientWidth - 4;
       prev.disabled = rail.scrollLeft <= 4;
       next.disabled = rail.scrollLeft >= max;
