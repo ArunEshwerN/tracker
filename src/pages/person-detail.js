@@ -3,23 +3,28 @@ import * as tmdb from '../services/tmdb.js';
 import { formatDate, escapeHtml, getYear, plural } from '../core/utils.js';
 import { tmdbUrl } from '../core/links.js';
 import { card, rail, section, emptyState } from '../ui/card.js';
-import { renderHero, initHero, score, extLinks } from '../ui/hero.js';
 import { icon } from '../ui/icons.js';
 import { applyArtAccent } from '../core/palette.js';
 import { enhance } from '../ui/motion.js';
-import { openListPicker } from './movie-detail.js';
+import { openListPicker, openMediaMenu } from '../ui/actions/media.js';
+import { moreButton } from '../ui/layout/detail.js';
 
 const SORTS = [
-  { value: 'latest', label: 'Newest first' },
-  { value: 'oldest', label: 'Oldest first' },
-  { value: 'popularity', label: 'Most popular' },
-  { value: 'rating', label: 'Highest rated' },
-  { value: 'votes', label: 'Most voted' },
+  { value: 'latest', label: 'Newest First' },
+  { value: 'oldest', label: 'Oldest First' },
+  { value: 'popularity', label: 'Most Popular' },
+  { value: 'rating', label: 'Highest Rated' },
+  { value: 'votes', label: 'Most Voted' },
 ];
 
 let credits = [];
+let watchedKeys = new Set();
 let sortMode = 'latest';
-let filterMode = 'all';
+let typeFilter = 'all';
+let roleFilter = 'all';
+
+const titleKey = item => `${item.mediaType}_${item.id}`;
+const titleHref = item => (item.mediaType === 'movie' ? `#/movie/${item.id}` : `#/show/${item.id}`);
 
 export async function render(params) {
   const id = Number(params.id);
@@ -37,75 +42,90 @@ export async function render(params) {
   }
 
   sortMode = 'latest';
-  filterMode = 'all';
+  typeFilter = 'all';
+  roleFilter = 'all';
   credits = mergeCredits(person.combined_credits);
 
-  const lists = await store.getLists();
-  const inLists = lists.filter(list =>
-    list.items.some(item => item.tmdbId == id && item.mediaType === 'person'));
+  const [history, ratings] = await Promise.all([store.getHistory(), store.getRatings()]);
+  watchedKeys = new Set(history.map(entry => (entry.mediaType === 'episode'
+    ? `tv_${entry.showTmdbId}`
+    : `movie_${entry.tmdbId}`)));
 
-  const acting = credits.filter(item => item.characters.length > 0);
-  const crew = credits.filter(item => item.jobs.length > 0);
+  const watched = credits.filter(item => watchedKeys.has(titleKey(item)));
+  const favourite = credits
+    .map(item => ({ item, rating: ratings[titleKey(item)]?.rating }))
+    .filter(entry => entry.rating)
+    .sort((a, b) => b.rating - a.rating)[0];
 
-  // A person page has no backdrop, so borrow the most popular title's.
-  const backdropSource = [...credits]
-    .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
-    .find(item => item.backdrop_path);
+  const roles = [...new Set(credits.flatMap(item => item.departments))].sort();
+  const hasActing = credits.some(item => item.characters.length);
 
   const profile = person.profile_path ? tmdb.IMG.profileDetail(person.profile_path) : '';
-
   const life = [
     person.birthday ? `Born ${formatDate(person.birthday)}` : '',
     person.deathday ? `Died ${formatDate(person.deathday)}` : '',
-    person.place_of_birth || '',
-  ].filter(Boolean);
+    person.place_of_birth ? escapeHtml(person.place_of_birth) : '',
+  ].filter(Boolean).join(' · ');
+
+  const yours = [
+    watched.length ? `You’ve watched ${plural(watched.length, 'of their titles', 'of their titles')}` : '',
+    favourite
+      ? `your top rating: <a href="${titleHref(favourite.item)}">${escapeHtml(favourite.item.title)}</a> (${favourite.rating} / 10)`
+      : '',
+  ].filter(Boolean).join(' · ');
+
+  const biography = person.biography || '';
+  const roleOptions = [
+    ['all', 'All Roles'],
+    ...(hasActing ? [['Acting', 'Acting']] : []),
+    ...roles.filter(role => role !== 'Acting').map(role => [role, role]),
+  ];
 
   return `<div class="page">
-    ${renderHero({
-      backdrop: backdropSource ? tmdb.IMG.backdropFull(backdropSource.backdrop_path) : '',
-      poster: profile,
-      title: person.name || 'Unknown',
-      facts: [
-        person.known_for_department || '',
-        ...life,
-        plural(credits.length, 'credit'),
-      ],
-      scores: [
-        score('Acting', acting.length ? `${acting.length}` : ''),
-        score('Crew', crew.length ? `${crew.length}` : ''),
-        score('Popularity', Number.isFinite(person.popularity) ? person.popularity.toFixed(0) : ''),
-      ].join(''),
-      actions: `<button class="btn btn--primary btn--lg" id="add-person-to-list">
-        ${icon('plus')} Add to a list
-      </button>`,
-      overview: person.biography || 'TMDB has no biography for this person yet.',
-      note: inLists.length
-        ? `In ${inLists.map(list => `<a href="#/lists/${list.id}">${escapeHtml(list.name)}</a>`).join(', ')}`
-        : '',
-      editable: false,
-    })}
-
-    <div class="section" data-reveal>
-      ${extLinks([
-        { kind: 'imdb', label: 'IMDb', href: person.external_ids?.imdb_id ? `https://www.imdb.com/name/${person.external_ids.imdb_id}/` : '' },
-        { kind: 'tmdb', label: 'TMDB', href: tmdbUrl('person', id) },
-      ])}
-    </div>
+    <header class="person-head">
+      <div class="person-head__photo">
+        ${profile
+          ? `<img src="${profile}" alt="${escapeHtml(person.name || '')}">`
+          : `<div class="noart">${escapeHtml((person.name || '?').slice(0, 1))}</div>`}
+      </div>
+      <div class="person-head__body">
+        <h1 class="compact-head__title">${escapeHtml(person.name || 'Unknown')}</h1>
+        <div class="compact-head__meta">${[
+          escapeHtml(person.known_for_department || ''),
+          plural(credits.length, 'title'),
+        ].filter(Boolean).join(' · ')}</div>
+        ${life ? `<div class="compact-head__meta">${life}</div>` : ''}
+        ${yours ? `<p class="person-head__yours">${yours}</p>` : ''}
+        ${biography
+          ? `<p class="person-head__bio is-clamped" id="person-bio">${escapeHtml(biography)}</p>
+             ${biography.length > 280
+               ? '<button type="button" class="link-btn" id="bio-toggle" aria-expanded="false" aria-controls="person-bio">Read more</button>'
+               : ''}`
+          : ''}
+        <div class="compact-head__actions">
+          <button type="button" class="btn" id="add-person-to-list">${icon('plus')} Add to List</button>
+          ${moreButton()}
+        </div>
+      </div>
+    </header>
 
     ${knownForRail(credits)}
 
     <section class="section" data-reveal>
       <div class="section__head">
         <h2 class="section__title">Filmography<span class="section__count" id="credit-count">${credits.length}</span></h2>
-        <div class="btn-row">
-          <div class="tabs" id="credit-filter" style="margin:0">
-            <button class="tab is-active" data-filter="all">All</button>
-            <button class="tab" data-filter="movie">Movies</button>
-            <button class="tab" data-filter="tv">TV</button>
-            <button class="tab" data-filter="acting">Acting</button>
-            <button class="tab" data-filter="crew">Crew</button>
-          </div>
-          <select class="select" id="credit-sort" style="width:auto">
+      </div>
+      <div class="filmography-bar">
+        <div class="tabs" id="credit-filter" role="group" aria-label="Type">
+          <button type="button" class="tab is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="tab" data-filter="movie" aria-pressed="false">Movies</button>
+          <button type="button" class="tab" data-filter="tv" aria-pressed="false">TV</button>
+        </div>
+        <div class="filmography-bar__selects">
+          <select class="select" id="credit-role" aria-label="Role">
+            ${roleOptions.map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('')}
+          </select>
+          <select class="select" id="credit-sort" aria-label="Sort by">
             ${SORTS.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}
           </select>
         </div>
@@ -113,6 +133,16 @@ export async function render(params) {
       <div class="grid" id="credit-grid"></div>
     </section>
   </div>`;
+}
+
+function creditCard(item, sub) {
+  return card({
+    href: titleHref(item),
+    image: item.poster_path ? tmdb.IMG.posterCard(item.poster_path) : null,
+    title: item.title,
+    sub,
+    badge: watchedKeys.has(titleKey(item)) ? `${icon('check')} Watched` : '',
+  });
 }
 
 function knownForRail(items) {
@@ -124,30 +154,32 @@ function knownForRail(items) {
   if (top.length === 0) return '';
 
   return section({
-    title: 'Known for',
-    body: rail(top.map(item => card({
-      href: item.mediaType === 'movie' ? `#/movie/${item.id}` : `#/show/${item.id}`,
-      image: tmdb.IMG.posterCard(item.poster_path),
-      title: item.title,
-      sub: [getYear(item.releaseDate), item.vote_average ? `★ ${item.vote_average.toFixed(1)}` : '']
-        .filter(Boolean).join(' · '),
-      blurb: item.roles,
-      hover: true,
-    })).join('')),
+    title: 'Known For',
+    body: rail(top.map(item => creditCard(item, item.releaseDate ? getYear(item.releaseDate) : '')).join('')),
   });
 }
 
 export async function init(params) {
   const id = Number(params.id);
   const person = await store.getCached(id, 'person');
+  if (!person) return;
 
-  if (person?.profile_path) {
-    applyArtAccent(tmdb.IMG.profile(person.profile_path, 'w185'));
-  }
-
-  initHero({ kind: 'person', tmdbId: id, mediaKey: id, storeType: 'person', title: person?.name || '' });
+  if (person.profile_path) applyArtAccent(tmdb.IMG.profile(person.profile_path, 'w185'));
 
   paintCredits();
+
+  document.getElementById('bio-toggle')?.addEventListener('click', event => {
+    const button = event.currentTarget;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    document.getElementById('person-bio').classList.toggle('is-clamped', !open);
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Show less' : 'Read more';
+  });
+
+  document.getElementById('credit-role')?.addEventListener('change', event => {
+    roleFilter = event.target.value;
+    paintCredits();
+  });
 
   document.getElementById('credit-sort')?.addEventListener('change', event => {
     sortMode = event.target.value;
@@ -158,15 +190,30 @@ export async function init(params) {
     const tab = event.target.closest('[data-filter]');
     if (!tab) return;
 
-    filterMode = tab.dataset.filter;
-    document.querySelectorAll('#credit-filter .tab').forEach(item =>
-      item.classList.toggle('is-active', item === tab));
+    typeFilter = tab.dataset.filter;
+    document.querySelectorAll('#credit-filter .tab').forEach(item => {
+      item.classList.toggle('is-active', item === tab);
+      item.setAttribute('aria-pressed', String(item === tab));
+    });
 
     paintCredits();
   });
 
-  document.getElementById('add-person-to-list')?.addEventListener('click', () =>
-    openListPicker({ tmdbId: id, mediaType: 'person', title: person?.name || '' }));
+  const item = { tmdbId: id, mediaType: 'person', title: person.name || '' };
+
+  document.getElementById('add-person-to-list')?.addEventListener('click', () => openListPicker(item));
+  document.getElementById('more-btn')?.addEventListener('click', event => openMediaMenu(event.currentTarget, {
+    log: false,
+    rate: false,
+    watchlist: false,
+    links: [
+      {
+        label: 'IMDb',
+        href: person.external_ids?.imdb_id ? `https://www.imdb.com/name/${person.external_ids.imdb_id}/` : '',
+      },
+      { label: 'TMDB', href: tmdbUrl('person', id) },
+    ],
+  }));
 }
 
 function paintCredits() {
@@ -174,11 +221,10 @@ function paintCredits() {
   if (!grid) return;
 
   const filtered = credits.filter(item => {
-    if (filterMode === 'movie') return item.mediaType === 'movie';
-    if (filterMode === 'tv') return item.mediaType === 'tv';
-    if (filterMode === 'acting') return item.characters.length > 0;
-    if (filterMode === 'crew') return item.jobs.length > 0;
-    return true;
+    if (typeFilter !== 'all' && item.mediaType !== typeFilter) return false;
+    if (roleFilter === 'all') return true;
+    if (roleFilter === 'Acting') return item.characters.length > 0;
+    return item.departments.includes(roleFilter);
   });
 
   const sorted = sortCredits(filtered, sortMode);
@@ -187,18 +233,10 @@ function paintCredits() {
 
   grid.innerHTML = sorted.length === 0
     ? emptyState({ title: 'Nothing here', text: 'No credits match this filter.', iconName: 'film' })
-    : sorted.map(item => card({
-      href: item.mediaType === 'movie' ? `#/movie/${item.id}` : `#/show/${item.id}`,
-      image: item.poster_path ? tmdb.IMG.posterCard(item.poster_path) : null,
-      title: item.title,
-      sub: [
-        getYear(item.releaseDate),
-        `<span class="badge badge--${item.mediaType}">${item.mediaType}</span>`,
-      ].filter(Boolean).join(' '),
-      blurb: item.roles,
-      rating: item.vote_average ? item.vote_average.toFixed(1) : null,
-      hover: true,
-    })).join('');
+    : sorted.map(item => creditCard(item, [
+      item.releaseDate ? getYear(item.releaseDate) : '',
+      escapeHtml(item.roles),
+    ].filter(Boolean).join(' · '))).join('');
 
   enhance(grid);
 }
@@ -214,21 +252,21 @@ function mergeCredits(combined = {}) {
       id: item.id,
       mediaType: item.media_type,
       title: item.title || item.name || 'Untitled',
-      poster_path: item.poster_path || '',
-      backdrop_path: item.backdrop_path || '',
-      releaseDate: item.release_date || item.first_air_date || '',
-      vote_average: item.vote_average || 0,
-      vote_count: item.vote_count || 0,
-      popularity: item.popularity || 0,
+      poster_path: '',
+      releaseDate: '',
+      vote_average: 0,
+      vote_count: 0,
+      popularity: 0,
       characters: [],
       jobs: [],
+      departments: [],
     };
 
     if (item.character && !existing.characters.includes(item.character)) existing.characters.push(item.character);
     if (item.job && !existing.jobs.includes(item.job)) existing.jobs.push(item.job);
+    if (item.department && !existing.departments.includes(item.department)) existing.departments.push(item.department);
 
     existing.poster_path ||= item.poster_path || '';
-    existing.backdrop_path ||= item.backdrop_path || '';
     existing.releaseDate ||= item.release_date || item.first_air_date || '';
     existing.vote_average = Math.max(existing.vote_average, item.vote_average || 0);
     existing.vote_count = Math.max(existing.vote_count, item.vote_count || 0);

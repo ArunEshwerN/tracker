@@ -4,6 +4,7 @@
    swapping html[data-theme] swaps the entire mood.
    ============================================================== */
 
+@import '@fontsource-variable/inter/index.css';
 @import './tokens.css';
 @import './base.css';
 @import './motion.css';
@@ -12,3 +13,8 @@
 @import './cards.css';
 @import './pages.css';
 @import './reviews.css';
+@import './detail.css';
+@import './primitives.css';
+@import './library.css';
+@import './discover.css';
+@import './insights.css';

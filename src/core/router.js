@@ -3,6 +3,17 @@ const SCROLL_STORAGE_KEY = 'whu:scroll-positions';
 const scrollPositions = loadScrollPositions();
 let activeKey = null;
 let keySeq = Date.now();
+let persistTimer = null;
+
+function flushScrollPositions() {
+  clearTimeout(persistTimer);
+  persistTimer = null;
+  try {
+    sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify(Object.fromEntries(scrollPositions)));
+  } catch {
+    // Ignore storage quota errors.
+  }
+}
 
 function loadScrollPositions() {
   try {
@@ -13,19 +24,20 @@ function loadScrollPositions() {
   }
 }
 
-function saveScrollPosition(key, y) {
+function saveScrollPosition(key, y, immediate = false) {
   if (!key) return;
   scrollPositions.set(key, y);
-  try {
-    // Keep only the most recent 60 entries in sessionStorage.
-    if (scrollPositions.size > 60) {
-      const oldest = scrollPositions.keys().next().value;
-      scrollPositions.delete(oldest);
-    }
-    sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify(Object.fromEntries(scrollPositions)));
-  } catch {
-    // Ignore storage quota errors.
+  // Keep only the most recent 60 entries in sessionStorage.
+  if (scrollPositions.size > 60) {
+    const oldest = scrollPositions.keys().next().value;
+    scrollPositions.delete(oldest);
   }
+  if (immediate) {
+    flushScrollPositions();
+    return;
+  }
+  if (persistTimer) return;
+  persistTimer = setTimeout(flushScrollPositions, 180);
 }
 
 function nextScrollKey() {
@@ -81,6 +93,7 @@ export function init() {
   window.addEventListener('scroll', () => {
     if (activeKey) saveScrollPosition(activeKey, window.scrollY);
   }, { passive: true });
+  window.addEventListener('pagehide', flushScrollPositions);
 
   window.addEventListener('hashchange', () => handleRoute());
   handleRoute({ initial: true });
@@ -95,7 +108,7 @@ async function handleRoute(options = {}) {
   const currentScrollY = window.scrollY;
 
   if (activeKey && !options.initial) {
-    saveScrollPosition(activeKey, currentScrollY);
+    saveScrollPosition(activeKey, currentScrollY, true);
   }
 
   let targetY = 0;

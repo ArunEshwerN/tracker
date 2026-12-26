@@ -1,7 +1,7 @@
 /* "Where to watch" — TMDB ships JustWatch availability with every title. */
 
 import { IMG } from '../services/tmdb.js';
-import * as store from '../core/store.js';
+import { getRegion, regionName } from '../core/catalog.js';
 import { escapeHtml } from '../core/utils.js';
 import { justWatchUrl } from '../core/links.js';
 import { icon } from './icons.js';
@@ -30,12 +30,11 @@ export async function providerStrip(item, title) {
   const results = item?.['watch/providers']?.results;
   if (!results) return '';
 
-  const fallbackRegion =
-    (navigator.language?.split('-')[1] || 'US').toUpperCase();
-  const region = (await store.getSetting('discover.region', fallbackRegion)) || fallbackRegion;
+  const region = await getRegion();
+  const place = regionName(region);
 
-  const forRegion = results[region] || results.US;
-  if (!forRegion) return '';
+  // Never substitute another country's availability for the viewer's own.
+  const forRegion = results[region] || {};
 
   const blocks = GROUPS
     .map(group => {
@@ -49,12 +48,18 @@ export async function providerStrip(item, title) {
     })
     .filter(Boolean);
 
-  if (blocks.length === 0) return '';
+  if (blocks.length === 0) {
+    return `<section class="section" data-reveal>
+      <div class="section__head"><h2 class="section__title">Where to watch</h2></div>
+      <p class="muted">No streaming information for ${escapeHtml(place)}.
+        <a href="#/settings">Change region</a></p>
+    </section>`;
+  }
 
   return `<section class="section" data-reveal>
     <div class="section__head">
-      <h2 class="section__title">Where to watch <span class="section__count">${region}</span></h2>
-      <a class="section__link" href="${forRegion.link || justWatchUrl(title)}" target="_blank" rel="noopener">
+      <h2 class="section__title">Where to watch <span class="section__count">${escapeHtml(place)}</span></h2>
+      <a class="section__link" href="${forRegion.link || justWatchUrl(title, region === 'GB' ? 'uk' : region.toLowerCase())}" target="_blank" rel="noopener">
         JustWatch ${icon('external')}
       </a>
     </div>

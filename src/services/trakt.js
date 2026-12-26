@@ -26,7 +26,8 @@ export async function saveConfig(patch) {
 }
 
 export async function disconnect() {
-  await fetch('/api/trakt/config', { method: 'DELETE' });
+  const response = await fetch('/api/trakt/config', { method: 'DELETE' });
+  if (!response.ok) throw new Error('Could not disconnect Trakt');
 }
 
 export async function requestDeviceCode() {

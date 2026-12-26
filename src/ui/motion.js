@@ -1,8 +1,11 @@
 /* Motion helpers — everything that makes the page feel alive.
    All of it degrades to "no animation" under prefers-reduced-motion. */
 
-const reduced = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { onCleanup } from '../core/lifecycle.js';
+
+export const reduced = () =>
+  document.documentElement.dataset.motion === 'reduced'
+  || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let revealObserver = null;
 
@@ -24,9 +27,13 @@ export function initReveal(root = document) {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add('is-in');
-        revealObserver.unobserve(entry.target);
+        revealObserver?.unobserve(entry.target);
       }
     }, { rootMargin: '240px 0px -4% 0px', threshold: 0.02 });
+    onCleanup(() => {
+      revealObserver?.disconnect();
+      revealObserver = null;
+    });
   }
 
   const groups = new Map();
@@ -35,84 +42,9 @@ export function initReveal(root = document) {
     const parent = el.parentElement;
     const index = groups.get(parent) ?? 0;
     groups.set(parent, index + 1);
-    el.style.setProperty('--reveal-delay', `${Math.min(index, 12) * 45}ms`);
+    el.style.setProperty('--reveal-delay', `${Math.min(index, 6) * 24}ms`);
     revealObserver.observe(el);
   });
-}
-
-/** Pointer-tracked 3D tilt for poster cards. */
-export function initTilt(root = document) {
-  if (reduced() || window.matchMedia('(pointer: coarse)').matches) return;
-
-  root.querySelectorAll('[data-tilt]:not([data-tilt-bound])').forEach(card => {
-    card.dataset.tiltBound = '1';
-    card.classList.add('card--tilted');
-
-    const strength = Number(card.dataset.tilt) || 8;
-
-    const move = event => {
-      const rect = card.getBoundingClientRect();
-      const px = (event.clientX - rect.left) / rect.width - 0.5;
-      const py = (event.clientY - rect.top) / rect.height - 0.5;
-
-      card.style.transform =
-        `perspective(900px) rotateX(${(-py * strength).toFixed(2)}deg) ` +
-        `rotateY(${(px * strength).toFixed(2)}deg) translateY(-8px) scale(1.02)`;
-    };
-
-    const reset = () => { card.style.transform = ''; };
-
-    card.addEventListener('pointermove', move);
-    card.addEventListener('pointerleave', reset);
-    card.addEventListener('blur', reset);
-  });
-}
-
-/** Animates [data-count] numbers up from zero when first seen. */
-export function initCounters(root = document) {
-  const nodes = root.querySelectorAll('[data-count]:not([data-counted])');
-  if (nodes.length === 0) return;
-
-  const run = el => {
-    el.dataset.counted = '1';
-
-    const target = Number(el.dataset.count);
-    if (!Number.isFinite(target)) return;
-
-    const decimals = Number(el.dataset.countDecimals) || 0;
-    const prefix = el.dataset.countPrefix || '';
-    const suffix = el.dataset.countSuffix || '';
-    const format = value =>
-      `${prefix}${value.toLocaleString(undefined, {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      })}${suffix}`;
-
-    if (reduced()) { el.textContent = format(target); return; }
-
-    const duration = Math.min(1100, 380 + Math.abs(target) * 1.4);
-    const start = performance.now();
-
-    const step = now => {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = format(target * eased);
-      if (t < 1) requestAnimationFrame(step);
-      else el.textContent = format(target);
-    };
-
-    requestAnimationFrame(step);
-  };
-
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      run(entry.target);
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.3 });
-
-  nodes.forEach(el => observer.observe(el));
 }
 
 /** Adds hover arrows + keyboard scrolling to horizontal rails. */
@@ -145,42 +77,18 @@ export function initRails(root = document) {
     prev.addEventListener('click', () => page(-1));
     next.addEventListener('click', () => page(1));
     rail.addEventListener('scroll', sync, { passive: true });
-    new ResizeObserver(sync).observe(rail);
+    const observer = new ResizeObserver(sync);
+    observer.observe(rail);
+    onCleanup(() => observer.disconnect());
     sync();
   });
 }
 
-/** Slow parallax drift on hero backdrops while scrolling. */
-export function initParallax(root = document) {
-  const layers = [...root.querySelectorAll('[data-parallax]')];
-  if (layers.length === 0 || reduced()) return;
-
-  let ticking = false;
-
-  const update = () => {
-    ticking = false;
-    const y = window.scrollY;
-
-    for (const layer of layers) {
-      const rate = Number(layer.dataset.parallax) || 0.22;
-      layer.style.transform = `translate3d(0, ${(y * rate).toFixed(1)}px, 0)`;
-    }
-  };
-
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  update();
-}
-
-/** Rotating backdrop marquee used on the dashboard. */
+/** Rotating featured hero used on the dashboard. */
 export function initMarquee(root = document) {
-  const marquee = root.querySelector('[data-marquee]');
+  const marquee = root.querySelector('[data-marquee]:not([data-marquee-bound])');
   if (!marquee) return;
+  marquee.dataset.marqueeBound = '1';
 
   const slides = [...marquee.querySelectorAll('.marquee__slide')];
   const dots = [...marquee.querySelectorAll('.marquee__dot')];
@@ -212,6 +120,8 @@ export function initMarquee(root = document) {
   dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
   marquee.addEventListener('pointerenter', stop);
   marquee.addEventListener('pointerleave', start);
+  marquee.addEventListener('focusin', stop);
+  onCleanup(stop);
 
   show(0);
   start();
@@ -220,9 +130,6 @@ export function initMarquee(root = document) {
 /** Runs every enhancer over a freshly rendered subtree. */
 export function enhance(root = document) {
   initReveal(root);
-  initTilt(root);
-  initCounters(root);
   initRails(root);
-  initParallax(root);
   initMarquee(root);
 }

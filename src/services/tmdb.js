@@ -186,14 +186,50 @@ export const discover = (mediaType, params = {}) =>
     ...params,
   });
 
-export const getGenres = mediaType =>
-  get(`/genre/${mediaType === 'tv' ? 'tv' : 'movie'}/list`).then(d => d.genres || []);
+/* Browsing responses are kept briefly in memory, so going back to Discover
+   paints straight away and keeps its scroll position. */
+const BROWSE_TTL = 10 * 60 * 1000;
+const browseCache = new Map();
 
-export const getWatchProviders = (mediaType, region = 'US') =>
-  get(`/watch/providers/${mediaType === 'tv' ? 'tv' : 'movie'}`, { watch_region: region })
-    .then(d => (d.results || []).sort(
-      (a, b) => (a.display_priority ?? 999) - (b.display_priority ?? 999)
-    ));
+function browseKey(endpoint, params) {
+  const entries = Object.entries(params)
+    .filter(([, value]) => value !== undefined && value !== null && value !== '')
+    .sort(([a], [b]) => a.localeCompare(b));
+  return `${endpoint}?${new URLSearchParams(entries)}`;
+}
+
+/** The cached response, or null if it would need a request. */
+export function peek(endpoint, params = {}) {
+  const hit = browseCache.get(browseKey(endpoint, params));
+  return hit?.data && Date.now() - hit.at < BROWSE_TTL ? hit.data : null;
+}
+
+export function browse(endpoint, params = {}) {
+  const key = browseKey(endpoint, params);
+  const hit = browseCache.get(key);
+  if (hit && Date.now() - hit.at < BROWSE_TTL) return hit.promise;
+
+  const entry = { at: Date.now(), data: null };
+  entry.promise = get(endpoint, params).then(
+    data => { entry.data = data; return data; },
+    error => { browseCache.delete(key); throw error; }
+  );
+  browseCache.set(key, entry);
+
+  if (browseCache.size > 120) browseCache.delete(browseCache.keys().next().value);
+  return entry.promise;
+}
+
+export const getGenres = mediaType =>
+  browse(`/genre/${mediaType === 'tv' ? 'tv' : 'movie'}/list`).then(d => d.genres || []);
+
+/** Every service TMDB lists for the region, in that region's own order. */
+export const getWatchProviders = (mediaType, region = 'US') => {
+  const priority = provider => provider.display_priorities?.[region] ?? provider.display_priority ?? 999;
+
+  return browse(`/watch/providers/${mediaType === 'tv' ? 'tv' : 'movie'}`, { watch_region: region })
+    .then(d => [...(d.results || [])].sort((a, b) => priority(a) - priority(b)));
+};
 
 export const getProviderRegions = () =>
-  get('/watch/providers/regions').then(d => d.results || []);
+  browse('/watch/providers/regions').then(d => d.results || []);

@@ -21,11 +21,15 @@ function stored() {
 
 function paintMeta(theme) {
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#07080c' : '#f4f2ef');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#080808' : '#f5f5f7');
 }
 
 export function getTheme() {
   return normalize(document.documentElement.dataset.theme) || 'dark';
+}
+
+export function getThemePreference() {
+  return stored() || 'system';
 }
 
 export function applyTheme(requested, { persist = false } = {}) {
@@ -37,7 +41,8 @@ export function applyTheme(requested, { persist = false } = {}) {
 
   if (persist) {
     try {
-      localStorage.setItem(STORAGE_KEY, theme);
+      if (requested === 'system') localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, theme);
     } catch {
       // The theme still applies for this session without storage.
     }
@@ -51,8 +56,32 @@ export function toggleTheme() {
   return applyTheme(getTheme() === 'dark' ? 'light' : 'dark', { persist: true });
 }
 
+const MOTION_KEY = 'whu_motion';
+
+export function getMotionPreference() {
+  try {
+    return localStorage.getItem(MOTION_KEY) === 'reduced' ? 'reduced' : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+export function applyMotion(preference = getMotionPreference(), { persist = false } = {}) {
+  if (preference === 'reduced') document.documentElement.dataset.motion = 'reduced';
+  else delete document.documentElement.dataset.motion;
+
+  if (!persist) return;
+  try {
+    if (preference === 'reduced') localStorage.setItem(MOTION_KEY, preference);
+    else localStorage.removeItem(MOTION_KEY);
+  } catch {
+    // Applies for this session without storage.
+  }
+}
+
 export function initTheme() {
   applyTheme(stored() || systemTheme());
+  applyMotion();
 
   if (listenersBound) return;
   listenersBound = true;

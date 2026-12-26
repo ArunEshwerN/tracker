@@ -187,11 +187,12 @@ export async function refreshExportFiles() {
     { name: 'imdb-watchlist.csv', content: imdbWatchlistCsv(watchlist) },
   ];
 
-  await fetch('/api/exports', {
+  const response = await fetch('/api/exports', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ files }),
   });
+  if (!response.ok) throw new Error(`Could not write the export files (${response.status})`);
 
   return {
     letterboxdRows: movies.length,

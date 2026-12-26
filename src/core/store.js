@@ -120,6 +120,16 @@ export async function getHistory() {
   return db.history.orderBy('watchedAt').reverse().toArray();
 }
 
+/** Watches without a date are absent from the watchedAt index. */
+export async function getUndatedHistory() {
+  return db.history.filter(entry => entry.watchedAt === undefined || entry.watchedAt === null).toArray();
+}
+
+export async function updateWatchDate(id, watchedAt) {
+  await db.history.where('id').equals(id).modify({ watchedAt });
+  scheduleSave();
+}
+
 export async function addWatch(entry) {
   const record = {
     ...entry,
@@ -1013,6 +1023,22 @@ export async function importAll(data) {
     }
   });
   await normalizeListPositions();
+}
+
+/** Also overwrites the saved file, otherwise the next boot would re-import it. */
+export async function eraseAll() {
+  clearTimeout(saveTimer);
+  await db.delete();
+  await db.open();
+  settingsCache.clear();
+  metadataMemo.clear();
+
+  const res = await fetch('/api/data', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(await exportAll()),
+  });
+  if (!res.ok) throw new Error('Erased here, but the saved file was not updated');
 }
 
 /* ===== MIGRATE FROM LOCALSTORAGE ===== */

@@ -9,6 +9,7 @@ import * as store from '../core/store.js';
 import { showModal, hideModal } from './modal.js';
 import { showToast } from './toast.js';
 import { escapeHtml } from '../core/utils.js';
+import { languageName } from '../core/catalog.js';
 
 const TAB_META = {
   poster: { label: 'Posters', grid: 'poster', size: p => tmdb.IMG.poster(p, 'w342'), full: p => tmdb.IMG.posterFull(p) },
@@ -56,16 +57,29 @@ async function loadGalleries(target) {
   };
 }
 
-function tile(image, tabKey, isCurrent) {
+/** The TMDB image a title shows when no custom artwork is set. */
+async function defaultArtwork({ kind, tmdbId, showId, seasonNumber }, isBackground) {
+  const media = await store.getCached(showId || tmdbId, kind === 'movie' ? 'movie' : 'tv');
+
+  if (isBackground) {
+    return media?.backdrop_path && kind !== 'episode' ? tmdb.IMG.backdropFull(media.backdrop_path) : '';
+  }
+
+  const season = media?.seasons?.find(item => item.season_number === seasonNumber);
+  const path = (kind === 'season' && season?.poster_path) || media?.poster_path;
+  return path ? tmdb.IMG.posterFull(path) : '';
+}
+
+function tile(image, tabKey, selected, isCurrent) {
   const meta = TAB_META[tabKey];
   const language = (image.iso_639_1 || '—').toUpperCase();
 
   return `<button type="button"
-                  class="artpick__item ${isCurrent ? 'is-on' : ''}"
+                  class="artpick__item ${selected ? 'is-on' : ''}"
                   data-pick="${escapeHtml(image.file_path)}"
                   data-tab="${tabKey}">
     <img src="${meta.size(image.file_path)}" alt="" loading="lazy" decoding="async">
-    <span class="artpick__tag">${image.width}×${image.height} · ${language}</span>
+    <span class="artpick__tag">${isCurrent ? 'Current · ' : ''}${image.width}×${image.height} · ${language}</span>
   </button>`;
 }
 
@@ -123,54 +137,111 @@ export async function openArtworkPicker(target, slot, onApply) {
     return;
   }
 
+  const PAGE = 60;
+  const slotKey = isBackground ? 'background' : 'poster';
+  const currentUrl = (await store.getCustomMedia(target.mediaKey, target.storeType))?.[slotKey]
+    || await defaultArtwork(target, isBackground);
+
   let activeTab = tabs[0];
+  let language = 'all';
+  let shown = PAGE;
   let chosen = null;
 
+  const isCurrent = (image, tabKey) => TAB_META[tabKey].full(image.file_path) === currentUrl;
+
+  const paintPreview = () => {
+    const url = chosen ? TAB_META[chosen.tab].size(chosen.path) : currentUrl;
+    const preview = body.querySelector('.artpick__preview');
+    preview.hidden = !url;
+    preview.className = `artpick__preview artpick__preview--${slotKey}`;
+    preview.innerHTML = url
+      ? `<img src="${escapeHtml(url)}" alt="">
+         <figcaption>${chosen ? 'Preview' : `Current ${slotKey}`}</figcaption>`
+      : '';
+  };
+
   const drawGrid = () => {
-    const images = galleries[activeTab] || [];
     const meta = TAB_META[activeTab];
+    const images = (galleries[activeTab] || [])
+      .filter(image => language === 'all' || (image.iso_639_1 || 'none') === language);
+    images.sort((a, b) => isCurrent(b, activeTab) - isCurrent(a, activeTab));
 
-    body.querySelector('.artpick__grid')?.remove();
+    const host = body.querySelector('[data-art-grid]');
+    host.innerHTML = `<div class="artpick__grid artpick__grid--${meta.grid}">
+        ${images.length
+          ? images.slice(0, shown).map(image => tile(
+            image,
+            activeTab,
+            chosen ? image.file_path === chosen.path : isCurrent(image, activeTab),
+            isCurrent(image, activeTab)
+          )).join('')
+          : '<div class="artpick__empty">Nothing in this language.</div>'}
+      </div>
+      ${images.length > shown
+        ? `<button type="button" class="btn artpick__more">Show More (${images.length - shown} left)</button>`
+        : ''}`;
+  };
 
-    const grid = document.createElement('div');
-    grid.className = `artpick__grid artpick__grid--${meta.grid}`;
-    grid.innerHTML = images.length
-      ? images.slice(0, 120).map(image => tile(image, activeTab, image.file_path === chosen?.path)).join('')
-      : '<div class="artpick__empty">Nothing in this gallery.</div>';
-
-    body.querySelector('[data-art-tabs]').after(grid);
-
-    grid.addEventListener('click', event => {
-      const button = event.target.closest('[data-pick]');
-      if (!button) return;
-
-      grid.querySelectorAll('.artpick__item').forEach(item => item.classList.remove('is-on'));
-      button.classList.add('is-on');
-
-      chosen = { path: button.dataset.pick, tab: button.dataset.tab };
-      saveButton.disabled = false;
-    });
+  const paintLanguages = () => {
+    const codes = [...new Set((galleries[activeTab] || []).map(image => image.iso_639_1 || 'none'))].sort();
+    if (!codes.includes(language)) language = 'all';
+    body.querySelector('[data-art-language]').innerHTML = [['all', 'All Languages'],
+      ...codes.map(code => [code, code === 'none' ? 'No Text' : languageName(code)])]
+      .map(([value, label]) => `<option value="${escapeHtml(value)}"
+        ${value === language ? 'selected' : ''}>${escapeHtml(label)}</option>`).join('');
   };
 
   body.innerHTML = `<div class="artpick">
-    <div class="tabs" data-art-tabs>
-      ${tabs.map((key, index) => `
-        <button type="button" class="tab ${index === 0 ? 'is-active' : ''}" data-art-tab="${key}">
-          ${TAB_META[key].label} <span class="muted">${(galleries[key] || []).length}</span>
-        </button>`).join('')}
+    <figure class="artpick__preview" hidden></figure>
+    <div class="artpick__bar">
+      <div class="tabs" data-art-tabs>
+        ${tabs.map((key, index) => `
+          <button type="button" class="tab ${index === 0 ? 'is-active' : ''}" data-art-tab="${key}">
+            ${TAB_META[key].label} <span class="muted">${(galleries[key] || []).length}</span>
+          </button>`).join('')}
+      </div>
+      <select class="select" data-art-language aria-label="Artwork language"></select>
     </div>
+    <div data-art-grid></div>
     ${urlFallbackHtml(target.title)}
   </div>`;
 
+  paintPreview();
+  paintLanguages();
   drawGrid();
+
+  body.querySelector('[data-art-grid]').addEventListener('click', event => {
+    if (event.target.closest('.artpick__more')) {
+      shown += PAGE;
+      drawGrid();
+      return;
+    }
+
+    const button = event.target.closest('[data-pick]');
+    if (!button) return;
+
+    body.querySelectorAll('.artpick__item').forEach(item => item.classList.toggle('is-on', item === button));
+    chosen = { path: button.dataset.pick, tab: button.dataset.tab };
+    saveButton.disabled = false;
+    paintPreview();
+    body.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  body.querySelector('[data-art-language]').addEventListener('change', event => {
+    language = event.target.value;
+    shown = PAGE;
+    drawGrid();
+  });
 
   body.querySelector('[data-art-tabs]').addEventListener('click', event => {
     const button = event.target.closest('[data-art-tab]');
     if (!button) return;
 
     activeTab = button.dataset.artTab;
+    shown = PAGE;
     body.querySelectorAll('[data-art-tab]').forEach(tab =>
       tab.classList.toggle('is-active', tab.dataset.artTab === activeTab));
+    paintLanguages();
     drawGrid();
   });
 
@@ -192,7 +263,7 @@ export async function openArtworkPicker(target, slot, onApply) {
 
 function urlFallbackHtml(title) {
   return `<details class="field" style="margin:0">
-    <summary style="cursor:pointer;font-size:12.5px;color:var(--text-3);padding:6px 0">
+    <summary style="cursor:pointer;font-size:var(--type-meta);color:var(--text-3);padding:6px 0">
       …or paste an image URL from anywhere
     </summary>
     <div class="field-row" style="margin-top:10px">

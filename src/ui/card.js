@@ -22,7 +22,6 @@ export function card({
   progress = null,
   shape = 'portrait',
   hover = false,
-  tilt = true,
   quick = [],
   id = '',
   className = '',
@@ -49,23 +48,23 @@ export function card({
                 aria-label="${escapeHtml(action.label || '')}">${icon(action.icon)}</button>`).join('')}</div>`
     : '';
 
-  return `<a class="card card--${shape} ${className}"
-             href="${href}"
-             ${id ? `data-card-id="${id}"` : ''}
-             ${tilt ? 'data-tilt="7"' : ''}
-             ${reveal ? 'data-reveal' : ''}>
-    <div class="card__art">
+  const inner = `<div class="card__art">
       ${art}
       ${hover ? '<div class="card__veil"></div>' : ''}
       ${rank !== null ? `<span class="card__chip card__chip--tl card__chip--rank">${rank}</span>` : ''}
       ${badge ? `<span class="card__chip card__chip--tl">${badge}</span>` : ''}
-      ${rating ? `<span class="card__chip card__chip--tr card__chip--star">★ ${rating}</span>` : ''}
-      ${quickHtml}
+      ${rating ? `<span class="card__chip card__chip--tr card__chip--star" title="Your rating">★ ${rating}</span>` : ''}
       ${hover ? `<div class="card__hoverbody">${caption}</div>` : ''}
       ${progress !== null ? `<div class="card__progress"><i style="width:${Math.max(0, Math.min(100, progress))}%"></i></div>` : ''}
     </div>
-    ${hover ? '' : `<div class="card__body">${caption}</div>`}
-  </a>`;
+    ${hover ? '' : `<div class="card__body">${caption}</div>`}`;
+
+  const attrs = `class="card card--${shape} ${className}" ${id ? `data-card-id="${id}"` : ''} ${reveal ? 'data-reveal' : ''}`;
+
+  // Buttons must not nest inside a link, so cards with actions wrap both.
+  return quickHtml
+    ? `<div ${attrs}><a class="card__link" href="${href}">${inner}</a>${quickHtml}</div>`
+    : `<a ${attrs} href="${href}">${inner}</a>`;
 }
 
 /** A horizontally scrolling shelf with hover arrows. */
@@ -99,8 +98,11 @@ export function emptyState({ title, text = '', iconName = 'film', action = '' })
 }
 
 export function stat({ label, value, sub = '', tone = 'accent', count = null, decimals = 0, prefix = '', suffix = '' }) {
-  const valueHtml = count !== null
-    ? `<span data-count="${count}" data-count-decimals="${decimals}" data-count-prefix="${prefix}" data-count-suffix="${suffix}">0</span>`
+  const valueHtml = count !== null && Number.isFinite(Number(count))
+    ? `${prefix}${Number(count).toLocaleString(undefined, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })}${suffix}`
     : value;
 
   return `<div class="stat stat--${tone}" data-reveal>
@@ -117,13 +119,7 @@ export function ring(percent, size = 54, stroke = 5) {
   const offset = circumference * (1 - Math.max(0, Math.min(100, percent)) / 100);
 
   return `<div class="ring" style="--ring-circumference:${circumference.toFixed(1)}">
-    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-      <defs>
-        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="var(--art)"/>
-          <stop offset="1" stop-color="var(--accent-2)"/>
-        </linearGradient>
-      </defs>
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
       <circle class="ring__track" cx="${size / 2}" cy="${size / 2}" r="${radius}" stroke-width="${stroke}"/>
       <circle class="ring__value" cx="${size / 2}" cy="${size / 2}" r="${radius}"
               stroke-width="${stroke}" stroke-dashoffset="${offset.toFixed(1)}"/>

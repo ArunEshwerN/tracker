@@ -13,10 +13,14 @@ const SETTING_AUTO = 'sync.auto';
 const SETTING_INTERVAL = 'sync.intervalMinutes';
 const SETTING_LAST = 'sync.lastRunAt';
 const SETTING_PULL = 'sync.pullFromTrakt';
+const SETTING_SUCCESS = 'sync.lastSuccessAt';
+const SETTING_ERRORS = 'sync.lastErrors';
 
 let running = false;
 let timer = null;
+let kickOffTimer = null;
 let debounceTimer = null;
+let listening = false;
 
 /* ---------- status pill ---------- */
 
@@ -258,6 +262,8 @@ export async function syncNow({ manual = false } = {}) {
 
     const now = new Date().toISOString();
     await store.setSetting(SETTING_LAST, now);
+    await store.setSetting(SETTING_ERRORS, report.errors);
+    if (!report.errors.length) await store.setSetting(SETTING_SUCCESS, now);
     if (status.configured) await trakt.saveConfig({ lastSyncAt: now }).catch(() => {});
 
     setStatus(report.errors.length ? 'offline' : 'live', report.errors.length ? 'SYNC ISSUE' : 'SYNCED');
@@ -273,7 +279,10 @@ export async function syncNow({ manual = false } = {}) {
 }
 
 /** Boots the scheduler: interval, change-triggered, and manual. */
-export async function startSync() {
+function bindListeners() {
+  if (listening) return;
+  listening = true;
+
   window.addEventListener('whu:sync-now', () => syncNow({ manual: true }));
 
   window.addEventListener('whu:data-saved', () => {
@@ -285,6 +294,10 @@ export async function startSync() {
       } catch { /* the local endpoint is simply unavailable */ }
     }, 8000);
   });
+}
+
+export async function startSync() {
+  bindListeners();
 
   const auto = await store.getSetting(SETTING_AUTO, true);
   if (!auto) return;
@@ -298,7 +311,8 @@ export async function startSync() {
   // library and would otherwise fight the first page render for the
   // main thread.
   const kickOff = () => syncNow();
-  setTimeout(() => {
+  clearTimeout(kickOffTimer);
+  kickOffTimer = setTimeout(() => {
     if (typeof requestIdleCallback === 'function') {
       requestIdleCallback(kickOff, { timeout: 20000 });
     } else {
@@ -310,6 +324,7 @@ export async function startSync() {
 export async function restartSchedule() {
   if (timer) clearInterval(timer);
   timer = null;
+  clearTimeout(kickOffTimer);
   await startSync();
 }
 
@@ -318,4 +333,6 @@ export const SYNC_SETTINGS = {
   INTERVAL: SETTING_INTERVAL,
   LAST: SETTING_LAST,
   PULL: SETTING_PULL,
+  SUCCESS: SETTING_SUCCESS,
+  ERRORS: SETTING_ERRORS,
 };

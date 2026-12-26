@@ -1,8 +1,4 @@
-/* The cinematic hero shared by every detail page.
-
-   Backdrop → parallax + Ken Burns, poster → tilt, and the artwork's own
-   dominant colour becomes --art so buttons, meters and section rules all
-   pick up the film's palette. */
+/* The cinematic hero shared by every detail page. */
 
 import { escapeHtml } from '../core/utils.js';
 import { applyArtAccent } from '../core/palette.js';
@@ -25,12 +21,13 @@ export function renderHero({
   progress = '',
   note = '',
   editable = true,
+  showPoster = true,
 } = {}) {
   const factsHtml = facts.filter(Boolean).join('<span class="dot"></span>');
 
-  return `<header class="hero" id="hero">
+  return `<header class="hero ${showPoster ? '' : 'hero--clean'}" id="hero">
     ${backdrop
-      ? `<div class="hero__bg" data-parallax="0.14" style="background-image:url('${backdrop}')"></div>`
+      ? `<div class="hero__bg" style="background-image:url('${backdrop}')"></div>`
       : '<div class="hero__bg" style="background:linear-gradient(160deg,var(--surface),var(--bg))"></div>'}
     <div class="hero__scrim"></div>
     <div class="hero__bloom"></div>
@@ -41,14 +38,14 @@ export function renderHero({
     </button>` : ''}
 
     <div class="hero__inner">
-      <div class="hero__poster" data-tilt="6">
+      ${showPoster ? `<div class="hero__poster">
         ${poster
           ? `<img src="${poster}" alt="${escapeHtml(title)} poster" fetchpriority="high" id="hero-poster-img">`
           : `<div class="noart" style="aspect-ratio:2/3">${escapeHtml(title)}</div>`}
         ${editable ? `<button type="button" class="art-edit art-edit--poster" data-art="poster">
           ${icon('image')} Change poster
         </button>` : ''}
-      </div>
+      </div>` : ''}
 
       <div class="hero__meta">
         ${crumbs ? `<div class="hero__crumbs">${crumbs}</div>` : ''}
@@ -56,7 +53,7 @@ export function renderHero({
           ? `<img class="hero__logo" src="${logo}" alt="${escapeHtml(title)}">`
           : `<h1 class="hero__title">${escapeHtml(title)}${titleSuffix ? ` <small>${titleSuffix}</small>` : ''}</h1>`}
         ${logo ? `<h1 class="sr-only">${escapeHtml(title)}</h1>` : ''}
-        ${tagline ? `<p class="hero__tagline">“${escapeHtml(tagline)}”</p>` : ''}
+        ${tagline ? `<p class="hero__tagline">${escapeHtml(tagline)}</p>` : ''}
         ${factsHtml ? `<div class="hero__facts">${factsHtml}</div>` : ''}
         ${scores ? `<div class="hero__scores">${scores}</div>` : ''}
         ${genres ? `<div class="hero__genres">${genres}</div>` : ''}

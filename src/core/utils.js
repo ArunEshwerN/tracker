@@ -177,16 +177,6 @@ export function yearRangeLabel(show) {
   return end && end !== start ? `${start}–${end}` : `${start}–`;
 }
 
-/** Time-of-day greeting used on the dashboard. */
-export function greeting(date = new Date()) {
-  const hour = date.getHours();
-  if (hour < 5) return 'Still up';
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  if (hour < 22) return 'Good evening';
-  return 'Good night';
-}
-
 export function chunk(array, size) {
   const out = [];
   for (let i = 0; i < array.length; i += size) out.push(array.slice(i, i + size));

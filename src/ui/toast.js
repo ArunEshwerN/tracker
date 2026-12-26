@@ -1,7 +1,7 @@
 import { icon } from './icons.js';
 
 const ICONS = {
-  success: 'checkCircle',
+  success: 'check',
   error: 'alert',
   info: 'info',
 };
@@ -21,18 +21,17 @@ function stack() {
 }
 
 /** Toasts stack rather than replacing each other, so a burst of saves reads. */
-export function showToast(message, type = 'info', duration = 3200) {
+export function showToast(message, type = 'info', duration = 3200, action = null) {
   const host = stack();
 
-  // Keep the stack short enough to stay out of the way.
-  while (host.children.length >= 4) host.firstElementChild?.remove();
+  while (host.children.length >= 3) host.firstElementChild?.remove();
 
   const toast = document.createElement('div');
   toast.className = `toast toast--${type}`;
   toast.innerHTML = `
     <span class="toast__icon">${icon(ICONS[type] || ICONS.info)}</span>
     <span class="toast__text"></span>
-    <span class="toast__life" style="animation-duration:${duration}ms"></span>`;
+    ${action ? '<button type="button" class="toast__action"></button>' : ''}`;
 
   toast.querySelector('.toast__text').textContent = message;
   host.appendChild(toast);
@@ -44,8 +43,28 @@ export function showToast(message, type = 'info', duration = 3200) {
     setTimeout(() => toast.remove(), 230);
   };
 
-  const timer = setTimeout(dismiss, duration);
-  toast.addEventListener('click', () => { clearTimeout(timer); dismiss(); });
+  const lifetime = action ? Math.max(duration, 6000) : duration;
+  let timer = setTimeout(dismiss, lifetime);
+  const hold = () => clearTimeout(timer);
+  const release = () => { hold(); timer = setTimeout(dismiss, lifetime); };
+
+  toast.addEventListener('pointerenter', hold);
+  toast.addEventListener('pointerleave', release);
+  toast.addEventListener('focusin', hold);
+  toast.addEventListener('focusout', release);
+
+  const button = toast.querySelector('.toast__action');
+  if (button) {
+    button.textContent = action.label;
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      hold();
+      dismiss();
+      action.run();
+    });
+  }
+
+  toast.addEventListener('click', () => { hold(); dismiss(); });
 
   return toast;
 }
