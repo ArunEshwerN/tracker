@@ -27,7 +27,7 @@
 
 .brand { display: flex; align-items: center; gap: .55rem; flex-shrink: 0; color: var(--text); }
 .brand:hover { color: var(--text); }
-.brand__mark { width: 1.9rem; height: 1.9rem; border-radius: var(--r-sm); }
+.brand__mark { width: 1.9rem; height: 1.9rem; display: block; }
 .brand b { font-size: var(--type-title); font-weight: 750; letter-spacing: -.04em; }
 
 .nav { display: flex; gap: .25rem; min-width: 0; }
@@ -255,7 +255,7 @@
   animation: fadeIn .3s ease both;
 }
 .farewell__inner { display: grid; gap: 14px; justify-items: center; animation: popIn .28s var(--ease-out) both; }
-.farewell__mark { width: 84px; height: 84px; border-radius: var(--r-xl); }
+.farewell__mark { width: 84px; height: 84px; }
 .farewell__title { font-size: var(--type-page); font-weight: 700; letter-spacing: -.04em; }
 .farewell__text { color: var(--text-3); font-size: var(--type-body); max-width: 42ch; }
 

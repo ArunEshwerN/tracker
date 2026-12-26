@@ -171,10 +171,10 @@ export function episodeCode(seasonNumber, episodeNumber) {
 export function yearRangeLabel(show) {
   const start = show?.first_air_date?.slice(0, 4) || '';
   if (!start) return '';
-  const end = show?.status === 'Ended' || show?.status === 'Canceled'
-    ? show?.last_air_date?.slice(0, 4) || ''
-    : '';
-  return end && end !== start ? `${start}–${end}` : `${start}–`;
+  const isEnded = show?.status === 'Ended' || show?.status === 'Canceled';
+  const end = isEnded ? show?.last_air_date?.slice(0, 4) || '' : '';
+  if (isEnded && (!end || end === start)) return start;
+  return end && end !== start ? `${start} — ${end}` : `${start} — *`;
 }
 
 export function chunk(array, size) {

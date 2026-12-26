@@ -327,7 +327,7 @@ export async function render() {
         : `#/movie/${entry.tmdbId}`,
       image: poster ? tmdb.IMG.posterCard(poster) : null,
       title: display.itemTitle,
-      sub: `${display.detailLabel ? `${escapeHtml(display.detailLabel)} · ` : ''}${relativeDay(entry.watchedAt)}`,
+      sub: display.detailLabel ? escapeHtml(display.detailLabel) : '',
       rating,
     }));
   }

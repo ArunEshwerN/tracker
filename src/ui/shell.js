@@ -54,7 +54,7 @@ export function renderShell() {
   return `<button type="button" class="skip-link" data-skip-main>Skip to content</button>
   <header class="topbar" id="topbar">
     <a href="#/" class="brand" aria-label="Watch History Ultimatum, home">
-      <img src="/icon.svg" class="brand__mark" alt="">
+      <img src="/icon-192.png" class="brand__mark" alt="">
       <b>WHU</b>
     </a>
 
@@ -182,7 +182,7 @@ export async function quitApp() {
   farewell.className = 'farewell';
   farewell.innerHTML = `
     <div class="farewell__inner">
-      <img src="/icon.svg" class="farewell__mark" alt="">
+      <img src="/icon-192.png" class="farewell__mark" alt="">
       <div class="farewell__title">That's a wrap.</div>
       <div class="farewell__text">
         WHU has stopped. Everything you logged is saved on this machine.

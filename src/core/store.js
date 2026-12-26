@@ -1,5 +1,6 @@
 import Dexie from 'dexie';
 import * as api from '../services/tmdb.js';
+import { yearRangeLabel } from './utils.js';
 
 /* ===== DATABASE SETUP ===== */
 const db = new Dexie('WatchHistoryUltimatum');
@@ -188,12 +189,7 @@ export async function getShowWatchedEpisodes(showId) {
 function getHistoryYearLabel(cached) {
   if (!cached) return '';
   const isShow = !!cached.first_air_date || !!cached.last_air_date;
-  if (isShow) {
-    const startYear = cached.first_air_date?.slice(0, 4) || '';
-    if (!startYear) return '';
-    const endYear = cached.status === 'Ended' ? (cached.last_air_date?.slice(0, 4) || '') : '';
-    return `${startYear}${endYear ? `–${endYear}` : '–'}`;
-  }
+  if (isShow) return yearRangeLabel(cached);
   return cached.release_date?.slice(0, 4) || '';
 }
 

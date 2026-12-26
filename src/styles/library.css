@@ -146,7 +146,6 @@
 .list-detail__summary { font-size: var(--type-meta); color: var(--text-2); margin-top: .5rem; }
 .list-detail__filters { margin-bottom: 1.5rem; }
 
-.lib-grid { align-items: start; }
 /* Stills take two poster columns so manual order survives mixed media. */
 @media (min-width: 34rem) {
   .lib-grid > .card--landscape { grid-column: span 2; }

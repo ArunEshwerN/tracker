@@ -127,9 +127,65 @@ export function initMarquee(root = document) {
   start();
 }
 
+function fitTitle(el) {
+  el.style.fontSize = '';
+  el.classList.remove('card__t--wrap');
+  if (el.clientWidth <= 0 || el.scrollWidth <= el.clientWidth) return;
+
+  const baseSize = parseFloat(getComputedStyle(el).fontSize);
+  const minSize = 9.5;
+  const ratio = el.clientWidth / el.scrollWidth;
+  const fitted = Math.floor(baseSize * ratio * 10) / 10;
+
+  if (fitted >= minSize) {
+    el.style.fontSize = `${fitted}px`;
+    if (el.scrollWidth > el.clientWidth && fitted - 0.5 >= minSize) {
+      el.style.fontSize = `${(fitted - 0.5).toFixed(1)}px`;
+    }
+    if (el.scrollWidth <= el.clientWidth) return;
+  }
+
+  el.style.fontSize = `${minSize}px`;
+  el.classList.add('card__t--wrap');
+}
+
+/** Shrinks long card titles to fit on one line, wrapping cleanly at a readable floor. */
+export function initCardTitles(root = document) {
+  const titles = [...root.querySelectorAll('.card__body .card__t')];
+  if (titles.length === 0) return;
+
+  const lastWidths = new WeakMap();
+  const byContainer = new Map();
+  for (const title of titles) {
+    const parent = title.parentElement;
+    if (!parent) continue;
+    let list = byContainer.get(parent);
+    if (!list) { list = []; byContainer.set(parent, list); }
+    list.push(title);
+  }
+
+  for (const [container, list] of byContainer) {
+    lastWidths.set(container, container.clientWidth);
+    list.forEach(fitTitle);
+  }
+
+  const observer = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const container = entry.target;
+      const width = container.clientWidth;
+      if (width === lastWidths.get(container)) continue;
+      lastWidths.set(container, width);
+      byContainer.get(container)?.forEach(fitTitle);
+    }
+  });
+  byContainer.forEach((_, container) => observer.observe(container));
+  onCleanup(() => observer.disconnect());
+}
+
 /** Runs every enhancer over a freshly rendered subtree. */
 export function enhance(root = document) {
   initReveal(root);
   initRails(root);
   initMarquee(root);
+  initCardTitles(root);
 }

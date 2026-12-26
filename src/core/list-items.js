@@ -1,5 +1,6 @@
 import * as store from './store.js';
 import * as api from '../services/tmdb.js';
+import { yearRangeLabel } from './utils.js';
 
 export function getFilterYear(dateStr) {
   return dateStr ? dateStr.slice(0, 4) : '';
@@ -8,7 +9,9 @@ export function getFilterYear(dateStr) {
 export function getListItemMetaLabel(item) {
   const parts = [];
   if (item.displayYear) parts.push(item.displayYear);
-  parts.push(item.mediaType);
+  if (item.mediaType !== 'tv' && item.mediaType !== 'movie' && item.mediaType !== 'person') {
+    parts.push(item.mediaType);
+  }
   if (item.metaSuffix) parts.push(item.metaSuffix);
   if (item.plays > 0) parts.push(`×${item.plays}`);
   return parts.join(' · ');
@@ -36,7 +39,7 @@ export async function buildListItemDetail(item) {
       displayYear: '',
       filterYearNumber: null,
       filterGenres: [],
-      metaSuffix: department,
+      metaSuffix: '',
       searchText: `${title} ${department} ${searchTitles.join(' ')}`.toLowerCase(),
     };
   }
@@ -68,13 +71,16 @@ export async function buildListItemDetail(item) {
   const title = isEpisode
     ? (item.title || `${cached?.name || 'Episode'} ${item.seasonNumber}x${String(item.episodeNumber || 0).padStart(2, '0')}`)
     : (isSeason ? (item.title || `Season ${item.seasonNumber}`) : (cached?.title || cached?.name || item.title || `#${item.tmdbId}`));
-  const displayYear = getFilterYear(
+  const filterYear = getFilterYear(
     item.mediaType === 'movie'
       ? cached?.release_date
       : item.mediaType === 'tv'
         ? cached?.first_air_date
         : seasonMeta?.air_date || cached?.first_air_date
   );
+  const displayYear = item.mediaType === 'tv'
+    ? (yearRangeLabel(cached) || filterYear)
+    : filterYear;
   const route = isEpisode
     ? `/episode/${showId}/${item.seasonNumber}/${item.episodeNumber}`
     : (isSeason ? `/show/${showId}/season/${item.seasonNumber}` : (item.mediaType === 'movie' ? `/movie/${item.tmdbId}` : `/show/${item.tmdbId}`));
@@ -95,7 +101,7 @@ export async function buildListItemDetail(item) {
     plays,
     noteText,
     displayYear,
-    filterYearNumber: displayYear ? Number(displayYear) : null,
+    filterYearNumber: filterYear ? Number(filterYear) : null,
     filterGenres: genres,
     metaSuffix: '',
     searchText: `${title} ${cached?.title || ''} ${cached?.name || ''} ${genres.join(' ')}`.toLowerCase(),

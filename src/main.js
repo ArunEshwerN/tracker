@@ -10,6 +10,7 @@ import { escapeHtml } from './core/utils.js';
 import { renderShell, renderTabbar, initShell, updateShell, initShortcuts } from './ui/shell.js';
 import { renderSubnav } from './ui/layout/subnav.js';
 import { initDropdowns } from './ui/primitives/dropdown.js';
+import { initDatePickers } from './ui/primitives/datepicker.js';
 import { closePopover } from './ui/primitives/popover.js';
 import { enhance, reduced } from './ui/motion.js';
 import { startSync } from './services/sync.js';
@@ -170,6 +171,7 @@ addRoute('/yearly-review/:year', params => renderPage(yearlyReview, params));
 async function boot() {
   await initStore();
   initDropdowns();
+  initDatePickers();
   initShortcuts();
   initRouter();
   startSync();

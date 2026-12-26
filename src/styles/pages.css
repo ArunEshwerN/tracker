@@ -345,7 +345,7 @@
 .day__date { font-size: var(--type-title); font-weight: 650; }
 .day__rel { font-size: var(--type-meta); color: var(--text-3); font-weight: 500; margin-left: 10px; letter-spacing: 0; }
 .day__sum { font-size: var(--type-meta); color: var(--text-2); display: flex; gap: 12px; }
-.day__items { display: flex; gap: var(--gap); flex-wrap: wrap; }
+.day__items { display: flex; align-items: stretch; gap: var(--gap); flex-wrap: wrap; }
 .day__items > * { width: var(--poster-w); max-width: 100%; }
 .day__items > .card--landscape { width: var(--landscape-w); }
 
